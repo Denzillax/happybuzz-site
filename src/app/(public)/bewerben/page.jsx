@@ -1,7 +1,6 @@
 "use client";
 
-// Mitarbeiter-Bewerbung fuer Angemeldete. Beta-Tester bewerben sich NICHT:
-// jeder mit Konto ist automatisch Tester (Hinweisbox oben, Link /beta).
+// Mitarbeiter-Bewerbung fuer Angemeldete.
 // Es gilt: nur EINE offene Bewerbung pro Person (DB-Index applications_one_open).
 // Der Klick legt eine applications-Zeile an und benachrichtigt den Owner.
 // Eine Bewerbung schaltet NIE selbst eine Rolle frei; die Vergabe macht der
@@ -107,7 +106,7 @@ export default function BewerbenPage() {
     <div style={{ background: K.paper, minHeight: "100vh" }}>
       <div className="bd-seite-schmal">
         <p style={{ fontFamily: MONO, fontSize: 12, letterSpacing: ".14em", textTransform: "uppercase", color: K.petrol, margin: "0 0 10px" }}>
-          Beta-Crew · Bewerbung
+          Bewerbung
         </p>
         <h1 style={{ fontFamily: HEAD, fontSize: "clamp(26px, 4vw, 34px)", fontWeight: 700, color: K.ink, margin: "0 0 10px", letterSpacing: "-0.01em" }}>
           Mitarbeiter werden.
@@ -116,20 +115,6 @@ export default function BewerbenPage() {
           Ein Klick genügt. Du bist angemeldet, wir wissen wer du bist: Denis
           bekommt deine Bewerbung direkt aufs Pult und meldet sich bei dir.
         </p>
-
-        {/* ── Hinweis: Tester bewerben sich nicht, die sind es schon ── */}
-        <div style={{ display: "flex", gap: 14, alignItems: "flex-start", padding: "16px 18px", background: "#FDF6E3", border: "1px solid #E5E8EC", marginBottom: 30 }}>
-          <span style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", width: 34, height: 34, background: K.honey, border: "1px solid #E5E8EC", flexShrink: 0 }}>
-            <Sparkles size={17} color={K.ink} />
-          </span>
-          <div style={{ fontFamily: BODY, fontSize: 13.5, color: K.ink, lineHeight: 1.6 }}>
-            <strong>Beta-Tester?</strong> Da gibt es nichts zu bewerben: wer ein Konto hat, testet automatisch mit.
-            Einfach die Seite benutzen und melden, was klemmt.{" "}
-            <Link href="/beta" style={{ color: K.petrol, fontWeight: 700, textDecoration: "none", whiteSpace: "nowrap" }}>
-              So funktioniert die Beta <ArrowRight size={12} style={{ verticalAlign: "-1px" }} />
-            </Link>
-          </div>
-        </div>
 
         {/* ── Mitarbeiter: eine Stelle pro Person ── */}
         <p style={{ fontFamily: MONO, fontSize: 11, fontWeight: 700, letterSpacing: ".12em", textTransform: "uppercase", color: K.ink, margin: "0 0 10px" }}>

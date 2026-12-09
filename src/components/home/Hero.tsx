@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { supabase } from '@/lib/supabase/supabase'
 import { TYP_STREIFEN } from '@/lib/constants'
-import { ArrowRight, Plus, MessageSquareHeart, Flower2 } from 'lucide-react'
+import { ArrowRight, Plus, Flower2 } from 'lucide-react'
 
 // Hero mit der Megafon-Biene (Denis 09.12.2026: "mit den Bienen etwas Witziges, so ähnlich wie die mit Megafon", Wahl: Fassung A).
 // Rechts steht die Foto-Biene (public/bee-megafon-foto.webp, dieselbe wie in der Challenge) auf einer flachen gelben Scheibe und
@@ -73,7 +73,6 @@ export function Hero() {
         .ht-zeile { display: flex; align-items: center; gap: 8px 22px; flex-wrap: wrap; margin: 22px 0 0; font-size: 13px; font-weight: 600; color: #4A433B; animation: htAuf .8s cubic-bezier(.2,.7,.2,1) .4s both; }
         .ht-live { display: inline-flex; align-items: center; gap: 8px; }
         .ht-punkt { width: 8px; height: 8px; border-radius: 50%; background: #3D6B3C; flex-shrink: 0; }
-        .ht-betalink { display: inline-flex; align-items: center; gap: 6px; color: #4A433B; text-decoration: underline; text-underline-offset: 3px; }
         @keyframes htAuf { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
         /* Bühne: Scheibe, Biene und Zettel. Alle Masse in Prozent der Bühne (Entwurf 870 x 470) */
         .hb { position: relative; flex: 1 1 0; min-width: 0; max-width: 800px; aspect-ratio: 870 / 470; container-type: inline-size; margin-right: -24px; }
@@ -117,10 +116,7 @@ export function Hero() {
             <Link href="/listings/new" className="ht-knopf haupt cta-pill"><Plus size={17} strokeWidth={2.4} /> Inserieren</Link>
             <Link href="/search" className="ht-knopf cta-pill">Stöbern <ArrowRight size={16} strokeWidth={2.4} /></Link>
           </div>
-          <p className="ht-zeile">
-            {online > 0 && <span className="ht-live"><span className="ht-punkt" /> {online.toLocaleString('de-CH')} Inserate gerade online</span>}
-            <Link href="/beta" className="ht-betalink"><MessageSquareHeart size={14} /> Geschlossene Beta: so testest du mit</Link>
-          </p>
+          {online > 0 && <p className="ht-zeile"><span className="ht-live"><span className="ht-punkt" /> {online.toLocaleString('de-CH')} Inserate gerade online</span></p>}
         </div>
         <div className="hb">
           <div className="hb-kopf">
