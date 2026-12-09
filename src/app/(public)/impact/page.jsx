@@ -18,7 +18,7 @@ const HEAD = "'General Sans', 'Manrope', system-ui, sans-serif";
 const BODY = "'Manrope', system-ui, sans-serif";
 
 const PROJECTS = [
-  { icon: TreePine, title: "Waldschutz Schweiz", desc: "Aufforstung und Schutz einheimischer Wälder in den Voralpen. Über 2'000 Bäume gepflanzt.", status: "Aktiv", color: MOSS },
+  { icon: TreePine, title: "Waldschutz Schweiz", desc: "Aufforstung und Schutz einheimischer Wälder in den Voralpen.", status: "Aktiv", color: MOSS },
   { icon: Droplets, title: "Gewässerschutz Mittelland", desc: "Renaturierung von Bächen und Feuchtgebieten im Schweizer Mittelland.", status: "Geplant", color: PETROL },
   { icon: Bird, title: "Biodiversität Alpenraum", desc: "Schutz bedrohter Tier- und Pflanzenarten in den Schweizer Alpen.", status: "Geplant", color: "#8A5A00" },
 ];
