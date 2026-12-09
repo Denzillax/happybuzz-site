@@ -1659,3 +1659,92 @@ body:has(.wl) { background: #0A0A0A; }
   .lt-satz { flex: 0 0 100%; }
   .lt-kachel:last-child { grid-column: 1 / -1; }
 }
+
+/* ── MEIN HIVE (hv-*, Denis 09.12.2026: attraktiver) ───────────────────────
+   Oben eine dunkle Bühne mit dem Weg durch die fünf Level als Waben, darunter drei Stände mit Farbstreifen
+   (Streak, Blüten, Nektar). Balken sind gelb auf Grau, Erfolge sind Waben. Gelb gehört hier dem Fortschritt. */
+.hv-buehne { background: #191615; color: #fff; border-radius: 8px; padding: 28px 28px 22px; margin-bottom: 16px; }
+.hv-kopf { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; }
+.hv-eyebrow { margin: 0 0 6px; font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #F4C03F; }
+.hv-level { margin: 0; font-size: clamp(32px, 5.4vw, 52px); font-weight: 800; letter-spacing: -.03em; line-height: 1; color: #fff; }
+.hv-naechst { margin: 10px 0 0; font-size: 15px; color: rgba(255,255,255,.72); }
+.hv-naechst b { color: #fff; }
+.hv-pollen { text-align: right; flex-shrink: 0; }
+.hv-pollen b { display: block; font-size: clamp(28px, 4.4vw, 44px); font-weight: 800; letter-spacing: -.03em; line-height: 1; color: #F4C03F; font-variant-numeric: tabular-nums; }
+.hv-pollen span { font-size: 13px; font-weight: 600; color: rgba(255,255,255,.72); }
+.hv-pfad { list-style: none; margin: 30px 0 0; padding: 0; display: flex; }
+.hv-stufe { position: relative; flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 3px; text-align: center; }
+.hv-linie { position: absolute; top: 24px; right: 50%; width: 100%; height: 4px; background: rgba(255,255,255,.14); }
+.hv-linie span { display: block; height: 100%; background: #F4C03F; }
+.hv-wabe { position: relative; z-index: 1; width: 46px; height: 52px; margin-bottom: 5px; display: flex; align-items: center; justify-content: center; clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); background: #3A3532; color: rgba(255,255,255,.5); }
+.hv-stufe.erreicht .hv-wabe { background: #F4C03F; color: #191615; }
+.hv-stufe.jetzt .hv-wabe { width: 58px; height: 66px; margin-top: -7px; margin-bottom: -2px; background: #F4C03F; color: #191615; }
+.hv-stufenname { font-size: 13px; font-weight: 700; color: rgba(255,255,255,.6); }
+.hv-stufe.erreicht .hv-stufenname, .hv-stufe.jetzt .hv-stufenname { color: #fff; }
+.hv-stufe.jetzt .hv-stufenname { font-weight: 800; }
+.hv-ab { font-size: 11.5px; color: rgba(255,255,255,.5); font-variant-numeric: tabular-nums; }
+.hv-perk { display: flex; align-items: center; gap: 8px; margin: 22px 0 0; padding-top: 16px; border-top: 1px solid rgba(255,255,255,.14); font-size: 13.5px; color: rgba(255,255,255,.8); }
+.hv-perk svg { color: #F4C03F; flex-shrink: 0; }
+
+.hv-drei { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 12px; }
+.hv-stand { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; background: #fff; border: 1px solid #E5E8EC; border-radius: 8px; padding: 22px 18px 16px; box-shadow: inset 0 6px 0 var(--hv-streifen); }
+.hv-standkopf { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: #5B616B; }
+.hv-standzahl { font-size: 34px; font-weight: 800; letter-spacing: -.03em; line-height: 1.05; font-variant-numeric: tabular-nums; }
+.hv-standzahl small { font-size: 16px; font-weight: 700; letter-spacing: 0; }
+.hv-standtext { font-size: 12.5px; line-height: 1.45; color: #5B616B; }
+.hv-knopf { display: inline-flex; align-items: center; justify-content: center; margin-top: 6px; padding: 9px 14px; border-radius: 8px; border: 1px solid #191615; background: #fff; color: #191615; font-family: inherit; font-size: 13px; font-weight: 800; text-decoration: none; cursor: pointer; }
+.hv-knopf:hover:not(:disabled) { background: #F5F6F8; }
+.hv-knopf:disabled { opacity: .55; cursor: default; }
+
+.hv-erklaer { margin-bottom: 16px; border: 1px solid #E5E8EC; border-radius: 8px; background: #fff; }
+.hv-erklaer summary { cursor: pointer; padding: 13px 18px; font-size: 14px; font-weight: 700; list-style-position: inside; }
+.hv-erklaer-drei { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; padding: 2px 18px 16px; }
+.hv-erklaer-drei p { margin: 0; font-size: 13px; line-height: 1.55; color: #5B616B; }
+.hv-erklaer-drei b { color: #191615; }
+
+.hv-rechts { display: inline-flex; align-items: center; gap: 5px; font-size: 12.5px; font-weight: 600; color: #5B616B; }
+.hv-rechts.stark { font-weight: 800; color: #191615; }
+.hv-balken { height: 10px; border-radius: 999px; background: #ECEEF1; overflow: hidden; }
+.hv-balken span { display: block; height: 100%; border-radius: 999px; background: #F4C03F; transition: width .6s ease-out; }
+.hv-balken.duenn { height: 6px; }
+.hv-raster2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.hv-raster3 { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+.hv-challenge { border: 1px solid #E5E8EC; border-radius: 8px; padding: 14px 16px; }
+.hv-challenge.fertig { background: #E7F3E4; border-color: #C9E2C4; }
+.hv-challenge.fertig .hv-balken span { background: #3D6B3C; }
+.hv-lohn, .hv-preis { display: inline-flex; align-items: center; gap: 3px; flex-shrink: 0; padding: 2px 8px; border-radius: 999px; background: #FFF4D6; color: #8A5A00; font-size: 12px; font-weight: 800; white-space: nowrap; }
+.hv-lohnkarte { display: flex; flex-direction: column; gap: 5px; border: 1px solid #E5E8EC; border-radius: 8px; padding: 14px 16px; background: #fff; }
+.hv-lohnkarte.drin { border-color: #191615; box-shadow: 0 0 0 1px #191615; }
+.hv-gruppe { font-size: 11.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #5B616B; }
+.hv-einloesen { margin-top: 6px; padding: 10px 0; border: none; border-radius: 8px; background: #F4C03F; color: #191615; font-family: inherit; font-size: 13.5px; font-weight: 800; cursor: pointer; }
+.hv-einloesen:hover { background: #EBB42E; }
+.hv-lohnkarte .hv-balken { margin-top: 6px; }
+
+.hv-erfolge { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 14px 16px; }
+.hv-erfolg { display: flex; gap: 12px; align-items: flex-start; }
+.hv-wabe.klein { width: 38px; height: 43px; margin: 0; flex-shrink: 0; background: #ECEEF1; color: #8A909A; }
+.hv-erfolg.offen .hv-wabe.klein { background: #F4C03F; color: #191615; }
+.hv-erfolg:not(.offen) p:first-child { color: #5B616B; }
+
+.hv-zwei { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 16px; align-items: start; margin-bottom: 16px; }
+.hv-rang { display: flex; align-items: center; gap: 12px; padding: 8px 10px; border-radius: 8px; }
+.hv-rang.ich { background: #FFF4D6; }
+.hv-platz { width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 13px; font-weight: 800; color: #5B616B; font-variant-numeric: tabular-nums; }
+.hv-rang.podest .hv-platz { background: #191615; color: #fff; }
+.hv-verlauf { display: flex; align-items: baseline; gap: 10px; padding: 7px 0; border-top: 1px solid #ECEEF1; font-size: 13.5px; }
+.hv-verlauf:first-child { border-top: none; padding-top: 0; }
+
+@media (max-width: 760px) {
+  .hv-buehne { padding: 22px 16px 18px; }
+  .hv-kopf { flex-direction: column; align-items: flex-start; gap: 14px; }
+  .hv-pollen { text-align: left; display: flex; align-items: baseline; gap: 8px; }
+  .hv-pfad { margin-top: 26px; }
+  .hv-wabe { width: 36px; height: 41px; }
+  .hv-stufe.jetzt .hv-wabe { width: 46px; height: 52px; margin-top: -6px; }
+  .hv-linie { top: 19px; height: 3px; }
+  .hv-stufenname { font-size: 11px; line-height: 1.2; }
+  .hv-ab { display: none; }
+  .hv-perk { align-items: flex-start; }
+  .hv-drei, .hv-erklaer-drei, .hv-raster2, .hv-zwei { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) { .hv-balken span { transition: none; } }

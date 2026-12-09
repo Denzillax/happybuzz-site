@@ -55,18 +55,18 @@ const K = { ink: "#191615", sand: "#F5F6F8", paper: "#FFFFFF", honey: "#F4C03F",
 const MONO = "'Manrope', sans-serif";
 const HEAD = "'General Sans','Manrope',sans-serif";
 
-function Card({ children, style }) {
+function Card({ children, style, id }) {
   return (
-    <div style={{ background: "#fff", borderRadius: 12, border: "1px solid #E5E8EC", padding: "20px 22px", ...style }}>
+    <div id={id} style={{ background: "#fff", borderRadius: 8, border: "1px solid #E5E8EC", padding: "20px 22px", ...style }}>
       {children}
     </div>
   );
 }
 function SectionTitle({ icon: Icon, children, right }) {
   return (
-    <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 14 }}>
-      <Icon size={18} color={K.petrol} />
-      <h2 style={{ margin: 0, fontSize: 16, fontWeight: 700, fontFamily: HEAD, color: K.ink, flex: 1 }}>{children}</h2>
+    <div style={{ display: "flex", alignItems: "center", gap: 9, marginBottom: 16 }}>
+      <Icon size={19} color={K.ink} />
+      <h2 style={{ margin: 0, fontSize: 18, fontWeight: 800, letterSpacing: "-0.01em", fontFamily: HEAD, color: K.ink, flex: 1 }}>{children}</h2>
       {right}
     </div>
   );
@@ -200,151 +200,138 @@ export default function HivePage() {
   const unlockedKeys = new Set(achievements.map(a => a.achievement_key));
   const streak = profile?.current_streak || 0;
 
+  const achTotal = Object.keys(ACHIEVEMENTS).length;
+  const zahl = (n) => Number(n || 0).toLocaleString("de-CH");
+
   return (
     <div style={{ fontFamily: fonts.body, background: "var(--bd-grund)", minHeight: "100vh", color: K.ink }}>
-      <div className="bd-seite">
+      <div className="bd-seite hv">
 
-        {/* Header */}
-        <div style={{ marginBottom: 20 }}>
-          <div style={{ fontSize: 10, fontWeight: 700, fontFamily: MONO, letterSpacing: ".18em", textTransform: "uppercase", color: K.petrol, marginBottom: 6 }}>Dein Bienenstock</div>
-          <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-            <BeeIcon size={26} color={colors.yellow} />
-            <h1 className="bd-seitentitel" style={{ margin: 0, fontSize: 26, fontWeight: 700, fontFamily: HEAD, letterSpacing: "-0.01em" }}>Dein Hive</h1>
+        {/* ── BÜHNE: Level, Pollen und der Weg durch die fünf Level als Waben ── */}
+        <section className="hv-buehne">
+          <div className="hv-kopf">
+            <div style={{ minWidth: 0 }}>
+              <p className="hv-eyebrow">Dein Hive</p>
+              <h1 className="hv-level">{level.name}</h1>
+              <p className="hv-naechst">
+                {next ? <>Noch <b>{zahl(toNext)} Pollen</b> bis {next.name}</> : "Höchstes Level erreicht."}
+              </p>
+            </div>
+            <div className="hv-pollen"><b>{zahl(xp)}</b><span>Pollen</span></div>
+          </div>
+          <ol className="hv-pfad" aria-label="Level">
+            {BEE_LEVELS.map((l, i) => {
+              const erreicht = i < lvlIdx, jetzt = i === lvlIdx;
+              const fuell = i <= lvlIdx ? 100 : i === lvlIdx + 1 ? progress : 0;
+              return (
+                <li key={l.key} className={"hv-stufe" + (erreicht ? " erreicht" : jetzt ? " jetzt" : "")} aria-current={jetzt ? "step" : undefined}>
+                  {i > 0 && <span className="hv-linie"><span style={{ width: `${fuell}%` }} /></span>}
+                  <span className="hv-wabe">
+                    {jetzt ? <BeeIcon size={24} color="#191615" /> : erreicht ? <Check size={16} strokeWidth={3} /> : <Lock size={14} />}
+                  </span>
+                  <span className="hv-stufenname">{l.name}</span>
+                  <span className="hv-ab">{l.minXp === 0 ? "Start" : `ab ${zahl(l.minXp)}`}</span>
+                </li>
+              );
+            })}
+          </ol>
+          {next && <p className="hv-perk"><Gift size={14} /> Mit {next.name} bekommst du: {next.perk}</p>}
+        </section>
+
+        {/* ── DREI STÄNDE: Streak, Blüten, Nektar ── */}
+        <div className="hv-drei">
+          <div className="hv-stand" style={{ "--hv-streifen": "#F4A26B" }}>
+            <span className="hv-standkopf"><Flame size={16} /> Streak</span>
+            <b className="hv-standzahl">{streak} <small>{streak === 1 ? "Tag" : "Tage"}</small></b>
+            <span className="hv-standtext">{streak > 0 ? "Komm morgen wieder, dann läuft er weiter." : "Sei heute aktiv, dann startet er."} Längster: {profile?.longest_streak || 0}.</span>
+          </div>
+          <div className="hv-stand" style={{ "--hv-streifen": "#84CC8C" }}>
+            <span className="hv-standkopf"><Flower2 size={16} /> Blüten</span>
+            <b className="hv-standzahl">{zahl(blueten)}</b>
+            <span className="hv-standtext">Dein Bienenschutz-Beitrag aus Verkäufen. {BLUETEN_PER_POLLEN} Blüten geben 1 Pollen.</span>
+            {convertiblePollen >= 1 ? (
+              <button onClick={convertAll} disabled={converting} className="hv-knopf eckig">
+                {converting ? "Wird umgewandelt" : `In ${zahl(convertiblePollen)} Pollen umwandeln`}
+              </button>
+            ) : (
+              <span className="hv-standtext">Noch {zahl(BLUETEN_PER_POLLEN - blueten)} bis zum ersten Pollen.</span>
+            )}
+            {convertMsg && <span role="status" style={{ fontSize: 12.5, fontWeight: 800, color: "#3D6B3C" }}>{convertMsg}</span>}
+          </div>
+          <div className="hv-stand" style={{ "--hv-streifen": "#F4C03F" }}>
+            <span className="hv-standkopf"><Droplets size={16} /> Nektar</span>
+            <b className="hv-standzahl">{zahl(nektar)}</b>
+            <span className="hv-standtext">Gibt es für Challenges. Damit holst du dir Boosts und Abzeichen.</span>
+            <a href="#belohnungen" className="hv-knopf">Belohnungen ansehen</a>
           </div>
         </div>
 
-        {/* ── LEVEL HERO ── */}
-        <Card style={{ background: `linear-gradient(135deg, ${level.color}14, #fff 60%)`, marginBottom: 16 }}>
-          <div style={{ display: "flex", alignItems: "center", gap: 16, marginBottom: 16 }}>
-            <div style={{ width: 58, height: 58, borderRadius: "50%", background: `${level.color}22`, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
-              <BeeIcon size={30} color={level.color} />
-            </div>
-            <div style={{ flex: 1 }}>
-              <p style={{ margin: 0, fontSize: 12, fontWeight: 700, color: colors.muted, textTransform: "uppercase", letterSpacing: ".06em" }}>Dein Level</p>
-              <p style={{ margin: "2px 0 0", fontSize: 24, fontWeight: 900, fontFamily: fonts.head, color: level.color }}>{level.name}</p>
-            </div>
-            <div style={{ textAlign: "right" }}>
-              <p style={{ margin: 0, fontSize: 26, fontWeight: 900, fontFamily: fonts.head, color: colors.dark }}>{xp.toLocaleString("de-CH")}</p>
-              <p style={{ margin: 0, fontSize: 11, color: colors.muted, fontWeight: 600 }}>Pollen gesamt</p>
-            </div>
+        {/* So hängt alles zusammen: zugeklappt, damit die Seite nicht mit einer Textwand beginnt */}
+        <details className="hv-erklaer">
+          <summary>So funktioniert dein Hive</summary>
+          <div className="hv-erklaer-drei">
+            <p><b>Pollen</b> sammelst du durch Aktivität: Inserate, Käufe, Logins, Challenges. Sie bestimmen dein Level. Ein höheres Level bringt das Abzeichen auf deinem Profil und ab Hive Builder einen Ranking-Boost für deine Inserate.</p>
+            <p><b>Blüten</b> sind dein Bienenschutz-Beitrag aus Verkäufen. Sie zahlen aufs Level ein. Ohne Verkäufe ist 0 Blüten völlig normal.</p>
+            <p><b>Nektar</b> verdienst du über Challenges und gibst ihn im Katalog aus: Inserat-Boosts, bessere Sichtbarkeit, Abzeichen.</p>
           </div>
-          {/* Progress */}
-          <div style={{ height: 12, borderRadius: 12, background: colors.borderLt, overflow: "hidden" }}>
-            <div style={{ height: "100%", borderRadius: 12, background: level.color, width: `${next ? progress : 100}%`, transition: "width .6s ease-out" }} />
-          </div>
-          <div style={{ display: "flex", justifyContent: "space-between", marginTop: 8, fontSize: 12 }}>
-            {next ? (
-              <>
-                <span style={{ color: colors.dark, fontWeight: 700 }}>Noch {toNext.toLocaleString("de-CH")} Pollen bis {next.name}</span>
-                <span style={{ color: colors.muted }}>Dann: {next.perk}</span>
-              </>
-            ) : (
-              <span style={{ color: level.color, fontWeight: 700 }}>Maximales Level erreicht. Legende.</span>
-            )}
-          </div>
+        </details>
 
-          {/* So haengt alles zusammen - kompakt erklaert
-              (Beta-Feedback Tacocat + Michael, 30.08.: Reihenfolge unklar) */}
-          <div style={{ marginTop: 14, padding: "12px 14px", borderRadius: 12, background: "#F5F6F8", fontSize: 12.5, color: colors.muted, lineHeight: 1.7 }}>
-            <b style={{ color: colors.dark }}>So funktioniert dein Hive, und was du davon hast:</b><br />
-            <b style={{ color: colors.dark }}>Pollen</b> sammelst du durch Aktivität (Inserate, Käufe, Logins, Challenges). Sie bestimmen dein Level, und ein höheres Level bringt dir sichtbare Vorteile: das Abzeichen auf deinem Profil und ab Hive Builder einen Ranking-Boost für deine Inserate.<br />
-            <b style={{ color: colors.dark }}>Blüten</b> sind dein Bienenschutz-Beitrag aus Verkäufen. Sie zahlen automatisch aufs Level ein (100 Blüten = 1 Pollen). Du musst nichts damit tun, und ohne Verkäufe ist 0 Blüten völlig normal.<br />
-            <b style={{ color: colors.dark }}>Nektar</b> verdienst du über Challenges und gibst ihn unten im Katalog für echte Vorteile aus: Inserat-Boosts, bessere Sichtbarkeit, Badges.
-          </div>
-
-          {/* Blüten-Balance + Umwandlung in Pollen */}
-          <div style={{
-            marginTop: 16, padding: "12px 14px", borderRadius: 12,
-            background: "#50804F12", border: `1px solid #50804F33`,
-          }}>
-            <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-              <div style={{ width: 34, height: 34, borderRadius: "50%", background: "#50804F22", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
-                <Flower2 size={18} color="#50804F" />
-              </div>
-              <div style={{ flex: 1, minWidth: 0 }}>
-                <p style={{ margin: 0, fontSize: 16, fontWeight: 900, color: colors.dark, fontFamily: fonts.head }}>{blueten.toLocaleString("de-CH")} Blüten</p>
-                <p style={{ margin: 0, fontSize: 11, color: colors.muted }}>Aus deinen Transaktionen. {BLUETEN_PER_POLLEN} Blüten = 1 Pollen.</p>
-              </div>
-              {convertMsg && <span style={{ fontSize: 12, fontWeight: 800, color: "#50804F", whiteSpace: "nowrap" }}>{convertMsg}</span>}
+        {/* ── CHALLENGES ── */}
+        <Card style={{ marginBottom: 16 }}>
+          <SectionTitle icon={Target} right={<span className="hv-rechts">Jede Woche neu</span>}>Challenges</SectionTitle>
+          {challenges.length === 0 ? (
+            <p style={{ fontSize: 13.5, color: colors.muted, margin: 0 }}>Diese Woche läuft keine Challenge. Schau am Montag wieder rein.</p>
+          ) : (
+            <div className="hv-raster2">
+              {challenges.map(c => {
+                const pct = Math.min(100, Math.round((c.progress / c.target_value) * 100));
+                return (
+                  <div key={c.id} className={"hv-challenge" + (c.done ? " fertig" : "")}>
+                    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 10 }}>
+                      <span style={{ fontSize: 14.5, fontWeight: 800 }}>{c.title}</span>
+                      <span className="hv-lohn"><Zap size={12} /> {c.xp_reward}</span>
+                    </div>
+                    <p style={{ margin: "3px 0 10px", fontSize: 12.5, color: colors.muted, lineHeight: 1.4 }}>{c.description}{c.category?.name ? ` · Kategorie: ${c.category.name}` : ""}</p>
+                    <div className="hv-balken"><span style={{ width: `${pct}%` }} /></div>
+                    <p style={{ margin: "5px 0 0", fontSize: 12, fontWeight: 700, color: c.done ? "#3D6B3C" : colors.muted }}>
+                      {c.claimed ? `Geschafft, +${c.xp_reward} Pollen gutgeschrieben` : c.done ? "Geschafft" : `${c.progress} von ${c.target_value}`}
+                    </p>
+                  </div>
+                );
+              })}
             </div>
-            {convertiblePollen >= 1 ? (
-              <button onClick={convertAll} disabled={converting} style={{
-                width: "100%", marginTop: 10, padding: "9px 0", borderRadius: 12, border: "none",
-                background: "#50804F", color: "#fff", fontSize: 13, fontWeight: 800, fontFamily: fonts.body,
-                cursor: converting ? "default" : "pointer", opacity: converting ? 0.6 : 1,
-              }}>
-                {converting ? "Wird umgewandelt..." : `${(convertiblePollen * BLUETEN_PER_POLLEN).toLocaleString("de-CH")} Blüten in ${convertiblePollen.toLocaleString("de-CH")} Pollen umwandeln`}
-              </button>
-            ) : (
-              <p style={{ margin: "10px 0 0", fontSize: 12, color: colors.muted }}>Noch {(BLUETEN_PER_POLLEN - blueten).toLocaleString("de-CH")} Blüten bis zur ersten Umwandlung.</p>
-            )}
-          </div>
-
-          {/* Nektar-Balance */}
-          <div style={{
-            display: "flex", alignItems: "center", gap: 10, marginTop: 12, padding: "12px 14px",
-            borderRadius: 12, background: "#E8A82014", border: `1px solid #E8A82033`,
-          }}>
-            <div style={{ width: 34, height: 34, borderRadius: "50%", background: "#E8A82022", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
-              <Droplets size={18} color="#C8860A" />
-            </div>
-            <div style={{ flex: 1 }}>
-              <p style={{ margin: 0, fontSize: 16, fontWeight: 900, color: colors.dark, fontFamily: fonts.head }}>{nektar.toLocaleString("de-CH")} Nektar</p>
-              <p style={{ margin: 0, fontSize: 11, color: colors.muted }}>Einlösbare Belohnung. Verdient bei Meilensteinen.</p>
-            </div>
-          </div>
+          )}
         </Card>
 
         {/* ── TAEGLICHE SPIELE (Denis 16.09.): Waben, Bienenflug, Bluetenpaar,
             jedes einmal pro Tag mit Pollen-Einsatz ── */}
         <Card style={{ marginBottom: 16 }}>
-          <SectionTitle icon={Gamepad2} right={<span style={{ fontSize: 11, fontWeight: 700, color: colors.muted }}>Jedes einmal pro Tag</span>}>Tägliche Spiele</SectionTitle>
+          <SectionTitle icon={Gamepad2} right={<span className="hv-rechts">Jedes einmal pro Tag</span>}>Tägliche Spiele</SectionTitle>
           <TaeglicheSpiele pollen={xp} onPollen={(n) => setProfile((p) => ({ ...p, xp_total: n }))} />
         </Card>
 
-        {/* ── POLLEN-VERLAUF ──
-            Direkt unter dem Level, damit jeder sieht, WOFUER es Pollen gab
-            (Beta-Feedback Michael 30.08.: Herkunft der Pollen unklar). */}
-        {history.length > 0 && (
-          <Card style={{ marginBottom: 16 }}>
-            <SectionTitle icon={TrendingUp}>Dafür gab es Pollen</SectionTitle>
-            <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
-              {history.map(h => (
-                <div key={h.id} style={{ display: "flex", alignItems: "center", gap: 10, fontSize: 13 }}>
-                  <span style={{ display: "inline-flex", alignItems: "center", gap: 3, fontWeight: 800, color: h.amount < 0 ? "#c62828" : "#50804F", minWidth: 54 }}>
-                    <Zap size={12} /> {h.amount < 0 ? `−${Math.abs(h.amount)}` : `+${h.amount}`}
-                  </span>
-                  <span style={{ flex: 1, color: colors.dark }}>{reasonLabel(h.reason)}</span>
-                  <span style={{ fontSize: 11, color: colors.muted, whiteSpace: "nowrap" }}>{new Date(h.created_at).toLocaleDateString("de-CH", { day: "numeric", month: "short" })}</span>
-                </div>
-              ))}
-            </div>
-          </Card>
-        )}
-
         {/* ── NEKTAR-BELOHNUNGEN (Katalog) ── */}
-        <Card style={{ marginBottom: 16 }}>
-          <SectionTitle icon={Gift} right={<span style={{ fontSize: 12, fontWeight: 800, color: "#A66700" }}>{nektar.toLocaleString("de-CH")} Nektar</span>}>Belohnungen einlösen</SectionTitle>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(220px, 1fr))", gap: 10 }}>
+        <Card style={{ marginBottom: 16, scrollMarginTop: 150 }} id="belohnungen">
+          <SectionTitle icon={Gift} right={<span className="hv-rechts stark"><Droplets size={13} /> {zahl(nektar)} Nektar</span>}>Belohnungen</SectionTitle>
+          <div className="hv-raster3">
             {NEKTAR_CATALOG.map(r => {
               const affordable = nektar >= r.cost;
+              const pct = Math.min(100, Math.round((nektar / r.cost) * 100));
               return (
-                <div key={r.key} style={{
-                  padding: "12px 14px", borderRadius: 12, border: `1px solid ${affordable ? "#E8A82055" : colors.borderLt}`,
-                  background: affordable ? "#E8A82010" : colors.surface, display: "flex", flexDirection: "column", gap: 4,
-                }}>
-                  <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8 }}>
-                    <span style={{ fontSize: 14, fontWeight: 800, color: colors.dark }}>{r.name}</span>
-                    <span style={{ fontSize: 12, fontWeight: 800, color: "#A66700", whiteSpace: "nowrap", display: "inline-flex", alignItems: "center", gap: 3 }}>
-                      <Droplets size={12} color="#C8860A" /> {r.cost}
-                    </span>
+                <div key={r.key} className={"hv-lohnkarte" + (affordable ? " drin" : "")}>
+                  <span className="hv-gruppe">{r.group}</span>
+                  <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: 8 }}>
+                    <span style={{ fontSize: 14.5, fontWeight: 800 }}>{r.name}</span>
+                    <span className="hv-preis"><Droplets size={12} /> {zahl(r.cost)}</span>
                   </div>
-                  <span style={{ fontSize: 11.5, color: colors.muted, lineHeight: 1.4, flex: 1 }}>{r.desc}</span>
-                  <span style={{ fontSize: 10, fontWeight: 800, textTransform: "uppercase", letterSpacing: ".05em", color: colors.mutedLt }}>{r.group}</span>
+                  <span style={{ fontSize: 12.5, color: colors.muted, lineHeight: 1.4, flex: 1 }}>{r.desc}</span>
                   {affordable ? (
-                    <button onClick={() => startRedeem(r)} style={{ marginTop: 6, padding: "8px 0", borderRadius: 12, border: "none", background: colors.yellow, color: colors.dark, fontSize: 12, fontWeight: 800, fontFamily: fonts.body, cursor: "pointer" }}>Einlösen</button>
+                    <button onClick={() => startRedeem(r)} className="hv-einloesen eckig">Einlösen</button>
                   ) : (
-                    <button disabled style={{ marginTop: 6, padding: "8px 0", borderRadius: 12, border: `1px solid ${colors.borderLt}`, background: colors.cream, color: colors.mutedLt, fontSize: 12, fontWeight: 700, fontFamily: fonts.body, cursor: "default" }}>Noch {(r.cost - nektar).toLocaleString("de-CH")} Nektar nötig</button>
+                    <>
+                      <div className="hv-balken duenn"><span style={{ width: `${pct}%` }} /></div>
+                      <span style={{ fontSize: 12, fontWeight: 600, color: colors.muted }}>Noch {zahl(r.cost - nektar)} Nektar</span>
+                    </>
                   )}
                 </div>
               );
@@ -352,84 +339,20 @@ export default function HivePage() {
           </div>
         </Card>
 
-        {/* ── STREAK + COMMUNITY (zwei Spalten) ── */}
-        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16, marginBottom: 16 }} className="hive-two-col">
-          <Card>
-            <SectionTitle icon={Flame}>Streak</SectionTitle>
-            <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-              <div style={{ position: "relative", display: "flex", alignItems: "center", justifyContent: "center" }}>
-                <Flame size={44} color={streak > 0 ? "#E8622A" : colors.border} fill={streak > 0 ? "#F4A100" : "none"} />
-              </div>
-              <div>
-                <p style={{ margin: 0, fontSize: 28, fontWeight: 900, fontFamily: fonts.head, color: colors.dark }}>{streak} {streak === 1 ? "Tag" : "Tage"}</p>
-                <p style={{ margin: "2px 0 0", fontSize: 12, color: colors.muted }}>Längster: {profile?.longest_streak || 0} {(profile?.longest_streak || 0) === 1 ? "Tag" : "Tage"}</p>
-              </div>
-            </div>
-            <p style={{ margin: "12px 0 0", fontSize: 12, color: colors.muted }}>
-              {streak > 0 ? "Komm morgen wieder, um deinen Streak zu halten." : "Sei heute aktiv und starte deinen Streak."}
-            </p>
-          </Card>
-          <Card>
-            <SectionTitle icon={Users}>Community-Hive</SectionTitle>
-            <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
-              <Stat label="Bienen-Impact gesamt" value={`CHF ${community.totalImpact.toLocaleString("de-CH", { minimumFractionDigits: 2 })}`} />
-              <Stat label="Aktive Hive-Mitglieder" value={community.hiveMembers.toLocaleString("de-CH")} />
-              <Stat label="Pollen diese Woche" value={community.weekXp.toLocaleString("de-CH")} />
-            </div>
-          </Card>
-        </div>
-
-        {/* ── CHALLENGES ── */}
+        {/* ── ERFOLGE als Waben ── */}
         <Card style={{ marginBottom: 16 }}>
-          <SectionTitle icon={Target} right={<span style={{ fontSize: 11, color: colors.muted }}>Wöchentlich</span>}>Challenges</SectionTitle>
-          {challenges.length === 0 ? (
-            <p style={{ fontSize: 13, color: colors.muted, margin: 0 }}>Aktuell keine aktiven Challenges.</p>
-          ) : (
-            <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
-              {challenges.map(c => {
-                const pct = Math.round((c.progress / c.target_value) * 100);
-                return (
-                  <div key={c.id}>
-                    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", marginBottom: 5 }}>
-                      <span style={{ fontSize: 14, fontWeight: 700, color: colors.dark }}>
-                        {c.done && <Check size={14} color="#50804F" style={{ verticalAlign: "-2px", marginRight: 4 }} />}
-                        {c.title}
-                      </span>
-                      <span style={{ fontSize: 12, fontWeight: 800, color: c.done ? "#50804F" : colors.teal, display: "inline-flex", alignItems: "center", gap: 3 }}>
-                        <Zap size={12} /> {c.claimed ? `+${c.xp_reward} Pollen gutgeschrieben` : `${c.xp_reward} Pollen`}
-                      </span>
-                    </div>
-                    <p style={{ margin: "0 0 6px", fontSize: 12, color: colors.muted }}>{c.description}{c.category?.name ? ` · Kategorie: ${c.category.name}` : ""}</p>
-                    <div style={{ height: 8, borderRadius: 12, background: colors.borderLt, overflow: "hidden" }}>
-                      <div style={{ height: "100%", borderRadius: 12, background: c.done ? "#50804F" : colors.teal, width: `${pct}%`, transition: "width .5s" }} />
-                    </div>
-                    <p style={{ margin: "4px 0 0", fontSize: 11, color: colors.muted, textAlign: "right" }}>{c.progress} / {c.target_value}</p>
-                  </div>
-                );
-              })}
-            </div>
-          )}
-        </Card>
-
-        {/* ── ACHIEVEMENTS ── */}
-        <Card style={{ marginBottom: 16 }}>
-          <SectionTitle icon={Trophy} right={<span style={{ fontSize: 11, color: colors.muted }}>{unlockedKeys.size}/{Object.keys(ACHIEVEMENTS).length}</span>}>Achievements</SectionTitle>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(150px, 1fr))", gap: 10 }}>
+          <SectionTitle icon={Trophy} right={<span className="hv-rechts stark">{unlockedKeys.size} von {achTotal}</span>}>Erfolge</SectionTitle>
+          <div className="hv-balken duenn" style={{ marginBottom: 16 }}><span style={{ width: `${Math.round((unlockedKeys.size / achTotal) * 100)}%` }} /></div>
+          <div className="hv-erfolge">
             {Object.entries(ACHIEVEMENTS).map(([key, a]) => {
               const unlocked = unlockedKeys.has(key);
               return (
-                <div key={key} style={{
-                  display: "flex", gap: 10, padding: "10px 12px", borderRadius: radius.md,
-                  border: `1px solid ${unlocked ? colors.yellow + "55" : colors.borderLt}`,
-                  background: unlocked ? colors.yellowSoft : "#F5F6F8", opacity: unlocked ? 1 : 0.7,
-                }}>
-                  <div style={{ flexShrink: 0, marginTop: 1 }}>
-                    {unlocked ? <Trophy size={18} color={colors.yellowDark} /> : <Lock size={16} color={colors.mutedLt} />}
-                  </div>
+                <div key={key} className={"hv-erfolg" + (unlocked ? " offen" : "")}>
+                  <span className="hv-wabe klein">{unlocked ? <Trophy size={17} /> : <Lock size={14} />}</span>
                   <div style={{ minWidth: 0 }}>
-                    <p style={{ margin: 0, fontSize: 13, fontWeight: 700, color: unlocked ? colors.dark : colors.muted }}>{a.name}</p>
-                    <p style={{ margin: "2px 0 0", fontSize: 11, color: colors.muted, lineHeight: 1.35 }}>{a.desc}</p>
-                    <p style={{ margin: "3px 0 0", fontSize: 11, fontWeight: 700, color: unlocked ? "#50804F" : colors.mutedLt }}>+{a.xp} Pollen</p>
+                    <p style={{ margin: 0, fontSize: 13.5, fontWeight: 800 }}>{a.name}</p>
+                    <p style={{ margin: "2px 0 0", fontSize: 12, color: colors.muted, lineHeight: 1.35 }}>{a.desc}</p>
+                    <p style={{ margin: "4px 0 0", fontSize: 12, fontWeight: 700, color: unlocked ? "#3D6B3C" : colors.muted }}>{unlocked ? "Geschafft · " : ""}+{a.xp} Pollen</p>
                   </div>
                 </div>
               );
@@ -437,33 +360,56 @@ export default function HivePage() {
           </div>
         </Card>
 
-        {/* ── LEADERBOARD ── */}
-        <Card style={{ marginBottom: 16 }}>
-          <SectionTitle icon={Crown} right={<span style={{ fontSize: 11, color: colors.muted }}>Diese Woche</span>}>Leaderboard</SectionTitle>
-          {leaderboard.length === 0 ? (
-            <p style={{ fontSize: 13, color: colors.muted, margin: 0 }}>Noch keine Pollen diese Woche. Sei der Erste.</p>
-          ) : (
-            <div style={{ display: "flex", flexDirection: "column" }}>
-              {leaderboard.map(row => {
-                const isMe = row.userId === me;
-                const medal = row.rank === 1 ? "#F4C03F" : row.rank === 2 ? "#B0B0B0" : row.rank === 3 ? "#CD7F32" : null;
-                return (
-                  <div key={row.userId} style={{
-                    display: "flex", alignItems: "center", gap: 12, padding: "9px 10px", borderRadius: 12,
-                    background: isMe ? colors.greenSoft : "transparent",
-                  }}>
-                    <span style={{ width: 24, textAlign: "center", fontSize: 14, fontWeight: 900, color: medal || colors.muted, fontFamily: fonts.head }}>{row.rank}</span>
-                    <div style={{ width: 30, height: 30, borderRadius: "50%", background: row.avatar_url ? `url(${row.avatar_url}) center/cover` : colors.yellowSoft, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 13, fontWeight: 800, color: colors.dark, flexShrink: 0 }}>
-                      {!row.avatar_url && (row.display_name || "?")[0].toUpperCase()}
+        {/* ── RANGLISTE links, Community und Pollen-Verlauf rechts ── */}
+        <div className="hv-zwei">
+          <Card>
+            <SectionTitle icon={Crown} right={<span className="hv-rechts">Diese Woche</span>}>Rangliste</SectionTitle>
+            {leaderboard.length === 0 ? (
+              <p style={{ fontSize: 13.5, color: colors.muted, margin: 0 }}>Noch keine Pollen diese Woche. Sei die Erste oder der Erste.</p>
+            ) : (
+              <div style={{ display: "flex", flexDirection: "column", gap: 2 }}>
+                {leaderboard.map(row => {
+                  const isMe = row.userId === me;
+                  return (
+                    <div key={row.userId} className={"hv-rang" + (isMe ? " ich" : "") + (row.rank <= 3 ? " podest" : "")}>
+                      <span className="hv-platz">{row.rank}</span>
+                      <div style={{ width: 30, height: 30, borderRadius: "50%", background: row.avatar_url ? `url(${row.avatar_url}) center/cover` : "#ECEEF1", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 13, fontWeight: 800, flexShrink: 0 }}>
+                        {!row.avatar_url && (row.display_name || "?")[0].toUpperCase()}
+                      </div>
+                      <span style={{ flex: 1, minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", fontSize: 14, fontWeight: isMe ? 800 : 600 }}>{row.display_name || "Benutzer"}{isMe && " (du)"}</span>
+                      <span style={{ fontSize: 13, fontWeight: 800, whiteSpace: "nowrap", fontVariantNumeric: "tabular-nums" }}>{zahl(row.weekXp)}</span>
                     </div>
-                    <span style={{ flex: 1, fontSize: 14, fontWeight: isMe ? 800 : 600, color: colors.dark }}>{row.display_name || "Benutzer"}{isMe && " (du)"}</span>
-                    <span style={{ fontSize: 13, fontWeight: 800, color: colors.teal }}>{row.weekXp.toLocaleString("de-CH")} Pollen</span>
-                  </div>
-                );
-              })}
-            </div>
-          )}
-        </Card>
+                  );
+                })}
+              </div>
+            )}
+          </Card>
+          <div style={{ display: "flex", flexDirection: "column", gap: 16, minWidth: 0 }}>
+            <Card>
+              <SectionTitle icon={Users}>Alle zusammen</SectionTitle>
+              <div style={{ display: "flex", flexDirection: "column", gap: 9 }}>
+                <Stat label="Für den Bienenschutz" value={`CHF ${community.totalImpact.toLocaleString("de-CH", { minimumFractionDigits: 2 })}`} />
+                <Stat label="Aktive Mitglieder" value={zahl(community.hiveMembers)} />
+                <Stat label="Pollen diese Woche" value={zahl(community.weekXp)} />
+              </div>
+            </Card>
+            {/* Beta-Feedback Michael 30.08.: Herkunft der Pollen war unklar, deshalb der Verlauf */}
+            {history.length > 0 && (
+              <Card>
+                <SectionTitle icon={TrendingUp}>Dafür gab es Pollen</SectionTitle>
+                <div style={{ display: "flex", flexDirection: "column" }}>
+                  {history.slice(0, 8).map(h => (
+                    <div key={h.id} className="hv-verlauf">
+                      <span style={{ fontWeight: 800, color: h.amount < 0 ? "#C62828" : "#3D6B3C", minWidth: 44, fontVariantNumeric: "tabular-nums" }}>{h.amount < 0 ? `−${Math.abs(h.amount)}` : `+${h.amount}`}</span>
+                      <span style={{ flex: 1, minWidth: 0 }}>{reasonLabel(h.reason)}</span>
+                      <span style={{ fontSize: 12, color: colors.muted, whiteSpace: "nowrap" }}>{new Date(h.created_at).toLocaleDateString("de-CH", { day: "numeric", month: "short" })}</span>
+                    </div>
+                  ))}
+                </div>
+              </Card>
+            )}
+          </div>
+        </div>
 
       </div>
 
@@ -500,7 +446,6 @@ export default function HivePage() {
         </div>
       )}
 
-      <style>{`@media (max-width: 640px) { .hive-two-col { grid-template-columns: 1fr !important; } }`}</style>
     </div>
   );
 }
@@ -508,8 +453,8 @@ export default function HivePage() {
 function Stat({ label, value }) {
   return (
     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline" }}>
-      <span style={{ fontSize: 12, color: colors.muted }}>{label}</span>
-      <span style={{ fontSize: 15, fontWeight: 800, color: colors.dark, fontFamily: fonts.head }}>{value}</span>
+      <span style={{ fontSize: 13.5, color: colors.muted }}>{label}</span>
+      <span style={{ fontSize: 16, fontWeight: 800, color: colors.dark, fontFamily: fonts.head, fontVariantNumeric: "tabular-nums" }}>{value}</span>
     </div>
   );
 }
