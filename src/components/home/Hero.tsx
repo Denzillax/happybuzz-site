@@ -77,7 +77,15 @@ export function Hero() {
         /* Bühne: Scheibe, Biene und Zettel. Alle Masse in Prozent der Bühne (Entwurf 870 x 470) */
         .hb { position: relative; flex: 1 1 0; min-width: 0; max-width: 800px; aspect-ratio: 870 / 470; container-type: inline-size; margin-right: -24px; }
         .hb-scheibe { position: absolute; left: 3.4%; top: 6.4%; width: 49.4%; aspect-ratio: 1; border-radius: 50%; background: #F8CA51; }
-        .hb-biene { position: absolute; left: 0; top: 2.1%; width: 52.9%; height: auto; display: block; pointer-events: none; user-select: none; animation: hbRuf 3.2s ease-in-out 1.4s infinite; transform-origin: 40% 60%; }
+        .hb-biene { position: absolute; left: 0; top: 2.1%; width: 52.9%; height: auto; display: block; pointer-events: none; user-select: none; animation: hbRuf 3.2s ease-in-out 1.4s infinite, hbSchweb 2.7s ease-in-out infinite; transform-origin: 40% 60%; }
+        /* Die Biene schwebt dauernd leicht auf und ab (translate), alle 3.2 s ruft sie: Ruck nach vorn (transform), die Scheibe
+           pulst mit und aus dem Megafon laufen drei Schallbögen. */
+        .hb-scheibe { animation: hbPuls 3.2s ease-out 1.4s infinite; }
+        .hb-schall { position: absolute; left: 51.2%; top: 33%; width: 7%; height: 26%; pointer-events: none; }
+        .hb-schall i { position: absolute; top: 50%; left: 0; aspect-ratio: .42; border: 2.5px solid transparent; border-right-color: #191615; border-radius: 50%; translate: 0 -50%; opacity: 0; transform-origin: 0 50%; animation: hbSchall 3.2s ease-out 1.4s infinite; }
+        .hb-schall i:nth-child(1) { height: 42%; }
+        .hb-schall i:nth-child(2) { height: 68%; left: 22%; animation-delay: 1.5s; }
+        .hb-schall i:nth-child(3) { height: 96%; left: 44%; animation-delay: 1.6s; }
         .hb-zettel { position: absolute; display: block; background: #fff; border: 1px solid #191615; border-radius: 3px; padding: .65em .95em .7em 1.1em; font-size: max(11.5px, 1.72cqw); font-weight: 800; line-height: 1.25; color: #191615; text-decoration: none; white-space: nowrap; overflow: hidden; animation: hbRaus .55s cubic-bezier(.2,1.3,.4,1) both; }
         .hb-zettel:hover { background: #F6F4EF; }
         .hb-streifen { position: absolute; left: 0; top: 0; bottom: 0; width: 6px; }
@@ -88,7 +96,10 @@ export function Hero() {
         .hb-zettel.n4 { left: 67.8%; top: 66%; rotate: 7deg; animation-delay: .86s; }
         .hb-zettel.n5 { left: 54%; top: 81.7%; rotate: 12deg; animation-delay: .98s; }
         @keyframes hbRaus { from { opacity: 0; transform: translateX(-60px) scale(.5); } to { opacity: 1; transform: none; } }
-        @keyframes hbRuf { 0%, 100% { transform: none; } 6% { transform: rotate(-2deg); } 12% { transform: rotate(1.2deg); } 18% { transform: none; } }
+        @keyframes hbRuf { 0%, 24%, 100% { transform: none; } 4% { transform: translateX(-1.2%) rotate(1.5deg) scale(.985); } 9% { transform: translateX(1.8%) rotate(-3deg) scale(1.035); } 15% { transform: translateX(.4%) rotate(1deg); } }
+        @keyframes hbSchweb { 0%, 100% { translate: 0 0; } 50% { translate: 0 -2.4%; } }
+        @keyframes hbPuls { 0%, 22%, 100% { scale: 1; } 9% { scale: 1.035; } }
+        @keyframes hbSchall { 0%, 5% { opacity: 0; transform: translateX(-30%) scale(.6); } 10% { opacity: .85; } 24%, 100% { opacity: 0; transform: translateX(60%) scale(1.15); } }
         /* Unter 1024 px: Text oben, Biene darunter, Zettel als umbrechende Reihe */
         /* Unter 1024: Text links, Biene rechts daneben, die Zettel als eine wischbare Reihe darunter.
            Unter 640: alles untereinander, die Biene kleiner. */
@@ -99,6 +110,7 @@ export function Hero() {
           .hb-kopf { position: relative; grid-column: 2; grid-row: 1; aspect-ratio: 1.12; }
           .hb-scheibe { left: 14%; top: 6%; width: 72%; }
           .hb-biene { left: 8%; top: 0; width: 80%; }
+          .hb-schall { left: 85.5%; top: 27%; width: 10%; height: 28%; }
           .hb-zettel-reihe { grid-column: 1 / -1; display: flex; gap: 8px; overflow-x: auto; margin: 0 -16px; padding: 2px 16px 24px; scrollbar-width: none; scroll-snap-type: x proximity; }
           .hb-zettel-reihe::-webkit-scrollbar { display: none; }
           .hb-zettel, .hb-zettel.n1, .hb-zettel.n2, .hb-zettel.n3, .hb-zettel.n4, .hb-zettel.n5 { position: relative; left: auto; top: auto; rotate: none; flex: 0 0 auto; font-size: 12.5px; max-width: 230px; scroll-snap-align: start; animation: none; }
@@ -110,7 +122,7 @@ export function Hero() {
         }
         @media (min-width: 1024px) { .hb-zettel-reihe { display: contents; } }
         @media (min-width: 1024px) { .hb-kopf { position: static; } }
-        @media (prefers-reduced-motion: reduce) { .hb-zettel, .hb-biene { animation: none; } }
+        @media (prefers-reduced-motion: reduce) { .hb-zettel, .hb-biene, .hb-scheibe, .hb-schall i { animation: none; } }
         @media (prefers-reduced-motion: reduce) { .ht-zweck, .ht-titel .z1, .ht-titel .z2, .ht-unter, .ht-knoepfe, .ht-zeile { animation: none; } }
       `}</style>
       <div className="ht-reihe">
@@ -133,6 +145,7 @@ export function Hero() {
             <span className="hb-scheibe" aria-hidden="true" />
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img className="hb-biene" src="/bee-megafon-foto.webp" width={1254} height={1254} alt="Eine Biene ruft durch ein Megafon." />
+            <span className="hb-schall" aria-hidden="true"><i /><i /><i /></span>
           </div>
           <div className="hb-zettel-reihe">
             {zettel.map((z, i) => (
