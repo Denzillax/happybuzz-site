@@ -6,9 +6,9 @@ import { colors, fonts, radius } from "@/lib/theme";
 import BeeIcon from "@/components/shared/BeeIcon";
 
 const MODI = [
-  { key: "live",    label: "Live",    Icon: Globe,  desc: "Seite für alle offen",                        color: "#2E7D32", bg: "#E8F5E9" },
+  { key: "live",    label: "Live",    Icon: Globe,  desc: "Seite für alle offen",                        color: "#3D6B3C", bg: "#E7F3E4" },
   { key: "beta",    label: "Beta",    Icon: Lock,   desc: "Nur freigegebene Test-Konten (Benutzer-Tab)", color: "#A66700", bg: "#FBF1D2" },
-  { key: "wartung", label: "Wartung", Icon: Wrench, desc: "Nur Staff, alle anderen sehen die Wartungsseite", color: "#c62828", bg: "#FFEBEE" },
+  { key: "wartung", label: "Wartung", Icon: Wrench, desc: "Nur Staff, alle anderen sehen die Wartungsseite", color: "#c62828", bg: "#FDECEA" },
 ];
 
 // Alte Tester-Keys bleiben lesbar (Alt-Datensätze), neu sind beta_tester
@@ -31,10 +31,10 @@ export function OverviewTab({ admin }) {
     <div>
       {/* ── Betriebsmodus (SiteGate) ─────────────────────────── */}
       <div style={{ background: "#fff", border: `1px solid ${colors.border}`, borderRadius: radius.lg, padding: "16px 18px", marginBottom: 14 }}>
-        <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap", marginBottom: 12, padding: "8px 12px", background: "#F5F6F8", borderRadius: 12 }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap", marginBottom: 12, padding: "8px 12px", background: "#F5F6F8", borderRadius: 8 }}>
           <span style={{ fontSize: 12.5, fontWeight: 700 }}>Automatische Freigabe</span>
           <span style={{ fontSize: 11.5, color: colors.muted, flex: 1, minWidth: 200 }}>KI prüft neue Inserate. Unauffällige gehen sofort live, Blocker und auffällige Inserate neuer Konten warten auf dich.</span>
-          <button type="button" onClick={toggleAutoReview} style={{ padding: "6px 14px", borderRadius: 999, border: "none", background: autoReview ? "#0B5E5C" : "#E5E8EC", color: autoReview ? "#fff" : colors.dark, fontSize: 12, fontWeight: 800, cursor: "pointer" }}>
+          <button type="button" onClick={toggleAutoReview} style={{ padding: "6px 14px", borderRadius: 8, border: "none", background: autoReview ? "#191615" : "#E5E8EC", color: autoReview ? "#fff" : colors.dark, fontSize: 12, fontWeight: 800, cursor: "pointer" }}>
             {autoReview ? "An" : "Aus"}
           </button>
         </div>
@@ -47,7 +47,7 @@ export function OverviewTab({ admin }) {
                 onClick={() => { if (!aktiv && confirm(`Modus auf "${m.label}" umstellen?`)) saveSiteMode(m.key, gateMsg.trim()); }}
                 style={{
                   flex: "1 1 180px", textAlign: "left", padding: "11px 13px", cursor: aktiv ? "default" : "pointer",
-                  border: aktiv ? `2px solid ${m.color}` : `1px solid ${colors.border}`, borderRadius: 12,
+                  border: aktiv ? `2px solid ${m.color}` : `1px solid ${colors.border}`, borderRadius: 8,
                   background: aktiv ? m.bg : "#fff", fontFamily: fonts.body,
                 }}>
                 <span style={{ display: "inline-flex", alignItems: "center", gap: 6, fontSize: 13, fontWeight: 800, color: m.color }}>
@@ -61,9 +61,9 @@ export function OverviewTab({ admin }) {
         {(siteMode?.mode || "live") !== "live" || gateMsg ? (
           <div style={{ display: "flex", gap: 8, marginTop: 10 }}>
             <input value={gateMsg} onChange={e => setGateMsg(e.target.value)} placeholder="Eigener Text auf der Sperrseite (optional)"
-              style={{ flex: 1, border: `1px solid ${colors.border}`, borderRadius: 12, padding: "8px 10px", fontSize: 12.5, fontFamily: fonts.body }} />
+              style={{ flex: 1, border: `1px solid ${colors.border}`, borderRadius: 8, padding: "8px 10px", fontSize: 12.5, fontFamily: fonts.body }} />
             <button onClick={() => saveSiteMode(siteMode?.mode || "live", gateMsg.trim())}
-              style={{ padding: "8px 14px", borderRadius: 12, border: "none", background: colors.dark, color: "#fff", fontSize: 12, fontWeight: 700, cursor: "pointer", fontFamily: fonts.body }}>
+              style={{ padding: "8px 14px", borderRadius: 8, border: "none", background: colors.dark, color: "#fff", fontSize: 12, fontWeight: 700, cursor: "pointer", fontFamily: fonts.body }}>
               Text speichern
             </button>
           </div>
@@ -90,21 +90,21 @@ export function OverviewTab({ admin }) {
                   // Bewusst KEIN Auto-Grant: der Sprung fuehrt in den
                   // Mitarbeiter-Tab, wo die Rolle manuell vergeben wird.
                   <button onClick={() => setTab("mitarbeiter")}
-                    style={{ padding: "5px 12px", borderRadius: 999, border: "none", background: "#E6F5F5", color: "#0B5E5C", fontSize: 11, fontWeight: 700, cursor: "pointer", fontFamily: fonts.body }}>
+                    style={{ padding: "5px 12px", borderRadius: 8, border: "none", background: "#F5F6F8", color: "#191615", fontSize: 11, fontWeight: 700, cursor: "pointer", fontFamily: fonts.body }}>
                     Rolle vergeben
                   </button>
                 ) : (
                   <button onClick={() => setBetaAccess(a.user_id, name, true)}
-                    style={{ padding: "5px 12px", borderRadius: 999, border: "none", background: "#FBF1D2", color: "#A66700", fontSize: 11, fontWeight: 700, cursor: "pointer", fontFamily: fonts.body }}>
+                    style={{ padding: "5px 12px", borderRadius: 8, border: "none", background: "#FBF1D2", color: "#A66700", fontSize: 11, fontWeight: 700, cursor: "pointer", fontFamily: fonts.body }}>
                     Beta-Zugang erteilen
                   </button>
                 )}
                 <button onClick={() => resolveApplication(a)}
-                  style={{ padding: "5px 12px", borderRadius: 999, border: "none", background: "#E8F5E9", color: "#2E7D32", fontSize: 11, fontWeight: 700, cursor: "pointer", fontFamily: fonts.body }}>
+                  style={{ padding: "5px 12px", borderRadius: 8, border: "none", background: "#E7F3E4", color: "#3D6B3C", fontSize: 11, fontWeight: 700, cursor: "pointer", fontFamily: fonts.body }}>
                   Erledigt
                 </button>
                 <button onClick={() => rejectApplication(a, (ROLLE_LABEL[a.role] || a.role).replace("Mitarbeiter: ", ""))}
-                  style={{ padding: "5px 12px", borderRadius: 999, border: "none", background: "#FBEAE6", color: "#B0472F", fontSize: 11, fontWeight: 700, cursor: "pointer", fontFamily: fonts.body }}>
+                  style={{ padding: "5px 12px", borderRadius: 8, border: "none", background: "#FBEAE6", color: "#B0472F", fontSize: 11, fontWeight: 700, cursor: "pointer", fontFamily: fonts.body }}>
                   Absagen
                 </button>
               </div>
@@ -114,10 +114,10 @@ export function OverviewTab({ admin }) {
       )}
 
       <div style={{ display: "flex", justifyContent: "flex-end", gap: 8, marginBottom: 14 }}>
-        <button onClick={openAnnouncement} style={{ display: "inline-flex", alignItems: "center", gap: 7, background: "#fff", color: colors.dark, border: `1px solid ${colors.border}`, borderRadius: 999, padding: "9px 16px", fontSize: 12, fontWeight: 700, cursor: "pointer", fontFamily: fonts.body }}>
+        <button onClick={openAnnouncement} style={{ display: "inline-flex", alignItems: "center", gap: 7, background: "#fff", color: colors.dark, border: `1px solid ${colors.border}`, borderRadius: 8, padding: "9px 16px", fontSize: 12, fontWeight: 700, cursor: "pointer", fontFamily: fonts.body }}>
           <Megaphone size={15} /> Banner
         </button>
-        <button onClick={() => setBroadcastOpen(true)} style={{ display: "inline-flex", alignItems: "center", gap: 7, background: colors.dark, color: "#fff", border: "none", borderRadius: 999, padding: "9px 16px", fontSize: 12, fontWeight: 700, cursor: "pointer", fontFamily: fonts.body }}>
+        <button onClick={() => setBroadcastOpen(true)} style={{ display: "inline-flex", alignItems: "center", gap: 7, background: colors.dark, color: "#fff", border: "none", borderRadius: 8, padding: "9px 16px", fontSize: 12, fontWeight: 700, cursor: "pointer", fontFamily: fonts.body }}>
           <Megaphone size={15} /> Ankündigung senden
         </button>
       </div>
@@ -133,7 +133,7 @@ export function OverviewTab({ admin }) {
             const [feeLabel, feeVal, feeImp] = FEE[feeView] || FEE.paid;
             return (
               <div key={i} style={{ gridColumn: "span 2", background: "#fff", border: `1px solid ${colors.border}`, borderRadius: radius.lg, padding: "17px 18px" }}>
-                <span style={{ width: 34, height: 34, borderRadius: 12, background: s.tint + "18", display: "inline-flex", alignItems: "center", justifyContent: "center" }}>
+                <span style={{ width: 34, height: 34, borderRadius: 8, background: s.tint + "18", display: "inline-flex", alignItems: "center", justifyContent: "center" }}>
                   <Receipt size={17} color={s.tint} />
                 </span>
                 <div style={{ fontSize: 27, fontWeight: 800, fontFamily: fonts.head, lineHeight: 1.05, marginTop: 13, color: colors.dark }}>CHF {fmtCHF(feeVal || 0)}</div>
@@ -141,7 +141,7 @@ export function OverviewTab({ admin }) {
                 <div style={{ fontSize: 11.5, color: colors.muted, marginTop: 3 }}>davon Bee-Impact CHF {fmtCHF(feeImp || 0)}</div>
                 <div style={{ display: "flex", background: colors.cream, borderRadius: 999, padding: 2, marginTop: 11 }}>
                   {[["paid", "Bezahlt"], ["open", "Offen"], ["accrued", "Aufgelaufen"], ["total", "Gesamt"]].map(([k, lbl]) => (
-                    <button key={k} onClick={() => setFeeView(k)} style={{ flex: 1, textAlign: "center", fontSize: 11, fontWeight: 600, padding: "5px 0", borderRadius: 999, border: "none", cursor: "pointer", background: feeView === k ? "#fff" : "transparent", color: feeView === k ? colors.dark : colors.muted, fontFamily: fonts.body }}>{lbl}</button>
+                    <button key={k} onClick={() => setFeeView(k)} style={{ flex: 1, textAlign: "center", fontSize: 11, fontWeight: 600, padding: "5px 0", borderRadius: 8, border: "none", cursor: "pointer", background: feeView === k ? "#fff" : "transparent", color: feeView === k ? colors.dark : colors.muted, fontFamily: fonts.body }}>{lbl}</button>
                   ))}
                 </div>
               </div>
@@ -149,7 +149,7 @@ export function OverviewTab({ admin }) {
           }
           return (
             <div key={i} style={{ background: "#fff", border: `1px solid ${colors.border}`, borderRadius: radius.lg, padding: "17px 18px" }}>
-              <span style={{ width: 34, height: 34, borderRadius: 12, background: s.tint + "18", display: "inline-flex", alignItems: "center", justifyContent: "center" }}>
+              <span style={{ width: 34, height: 34, borderRadius: 8, background: s.tint + "18", display: "inline-flex", alignItems: "center", justifyContent: "center" }}>
                 {s.Bee ? <BeeIcon size={17} color={s.tint} /> : <s.Icon size={17} color={s.tint} />}
               </span>
               <div style={{ fontSize: 27, fontWeight: 800, fontFamily: fonts.head, lineHeight: 1.05, marginTop: 13, color: s.danger ? "#C62828" : colors.dark }}>
@@ -194,7 +194,7 @@ export function OverviewTab({ admin }) {
               display: "flex", alignItems: "center", gap: 14, textAlign: "left", cursor: "pointer", fontFamily: fonts.body,
               background: "#fff", border: `1px solid ${a.n > 0 ? a.color + "55" : colors.border}`, borderRadius: radius.lg, padding: "16px 18px",
             }}>
-              <span style={{ width: 44, height: 44, borderRadius: 12, background: (a.n > 0 ? a.color : "#686E78") + "18", display: "inline-flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
+              <span style={{ width: 44, height: 44, borderRadius: 8, background: (a.n > 0 ? a.color : "#686E78") + "18", display: "inline-flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
                 <a.Icon size={21} color={a.n > 0 ? a.color : "#686E78"} />
               </span>
               <div style={{ minWidth: 0 }}>

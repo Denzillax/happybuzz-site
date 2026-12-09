@@ -7,9 +7,9 @@ import { pill } from "@/components/admin/adminStyles";
 
 // Meldungs-Workflow: offen → in_pruefung → erledigt/abgelehnt
 const REPORT_STATUS = {
-  offen:       { label: "Offen",      bg: "#FFEBEE", color: "#c62828" },
-  in_pruefung: { label: "In Prüfung", bg: "#FFF3E0", color: "#CD3800" },
-  erledigt:    { label: "Erledigt",   bg: "#E8F5E9", color: "#2E7D32" },
+  offen:       { label: "Offen",      bg: "#FDECEA", color: "#c62828" },
+  in_pruefung: { label: "In Prüfung", bg: "#FFF4D6", color: "#8A5A00" },
+  erledigt:    { label: "Erledigt",   bg: "#E7F3E4", color: "#3D6B3C" },
   abgelehnt:   { label: "Abgelehnt",  bg: "#F5F6F8", color: "#5B626C" },
 };
 const normStatus = (r) => (r.status && REPORT_STATUS[r.status] ? r.status : (r.is_resolved ? "erledigt" : "offen"));
@@ -35,11 +35,11 @@ export function ReportsTab({ admin }) {
               {/* Inserat + Status */}
               <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 4, flexWrap: "wrap" }}>
                 {r.listing_id && <Link href={`/listing/${r.listing_id}`} style={{ fontSize: 13, fontWeight: 700, color: colors.dark, textDecoration: "none" }}>{r.listingTitle}</Link>}
-                {pill("#FFF3E0", "#E65100", r.reason || "?")}
+                {pill("#FFF4D6", "#8A5A00", r.reason || "?")}
                 {pill(REPORT_STATUS[st].bg, REPORT_STATUS[st].color, REPORT_STATUS[st].label)}
                 <div style={{ flex: 1 }} />
                 <select value={st} onChange={e => setReportStatus(r.id, e.target.value)}
-                  style={{ border: `1px solid ${colors.border}`, borderRadius: 12, padding: "4px 8px", fontSize: 11, fontFamily: fonts.body, background: "#fff", cursor: "pointer", flexShrink: 0 }}>
+                  style={{ border: `1px solid ${colors.border}`, borderRadius: 8, padding: "4px 8px", fontSize: 11, fontFamily: fonts.body, background: "#fff", cursor: "pointer", flexShrink: 0 }}>
                   {Object.entries(REPORT_STATUS).map(([k, m]) => <option key={k} value={k}>{m.label}</option>)}
                 </select>
               </div>
@@ -51,8 +51,8 @@ export function ReportsTab({ admin }) {
               {/* Aktionen */}
               {!closed && (
                 <div style={{ display: "flex", gap: 4 }}>
-                  {r.listing_id && <button onClick={() => pauseReportedListing(r.id, r.listing_id)} style={{ padding: "4px 12px", borderRadius: 999, border: "none", background: "#FFF3E0", color: "#CD3800", fontSize: 10, fontWeight: 700, cursor: "pointer" }}>Inserat pausieren</button>}
-                  {r.listing_id && <Link href={`/listing/${r.listing_id}`} style={{ padding: "4px 12px", borderRadius: 999, background: colors.warm, color: colors.muted, fontSize: 10, fontWeight: 700, textDecoration: "none" }}>Ansehen</Link>}
+                  {r.listing_id && <button onClick={() => pauseReportedListing(r.id, r.listing_id)} style={{ padding: "4px 12px", borderRadius: 8, border: "none", background: "#FFF4D6", color: "#8A5A00", fontSize: 10, fontWeight: 700, cursor: "pointer" }}>Inserat pausieren</button>}
+                  {r.listing_id && <Link href={`/listing/${r.listing_id}`} style={{ padding: "4px 12px", borderRadius: 8, background: colors.warm, color: colors.muted, fontSize: 10, fontWeight: 700, textDecoration: "none" }}>Ansehen</Link>}
                 </div>
               )}
             </div>

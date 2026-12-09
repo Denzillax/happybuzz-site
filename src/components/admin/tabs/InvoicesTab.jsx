@@ -13,7 +13,7 @@ function BeeDetail({ r }) {
         <div style={{ display: "flex", justifyContent: "space-between", borderBottom: `1px solid ${colors.borderLt}` }}><span style={{ color: colors.muted }}>Käufer → Verkäufer</span><span style={{ fontWeight: 500 }}>{r.payer} → {r.payee}</span></div>
         <div style={{ display: "flex", justifyContent: "space-between" }}><span style={{ color: colors.muted }}>Betrag</span><span style={{ fontWeight: 600 }}>CHF {fmtCHF(r.amount)}</span></div>
       </div>
-      <a href={`/order/${r.id}/invoice`} target="_blank" rel="noopener noreferrer" style={{ display: "inline-block", marginTop: 10, fontSize: 11, fontWeight: 600, color: "#fff", background: colors.teal, borderRadius: 999, padding: "7px 16px", textDecoration: "none" }}>Volle Rechnung öffnen</a>
+      <a href={`/order/${r.id}/invoice`} target="_blank" rel="noopener noreferrer" style={{ display: "inline-block", marginTop: 10, fontSize: 11, fontWeight: 600, color: "#191615", background: "#F4C03F", borderRadius: 8, padding: "7px 16px", textDecoration: "none" }}>Volle Rechnung öffnen</a>
     </>
   );
 }
@@ -32,10 +32,10 @@ function FeeDetail({ inv, feeLedger, dunningTimeline, mahnButton, confirmAndReac
       {inv.status !== "paid" ? (
         <div style={{ display: "flex", gap: 6, marginTop: 10, flexWrap: "wrap", alignItems: "center" }}>
           {mahnButton(inv)}
-          <button onClick={(e) => { e.stopPropagation(); confirmAndReactivate(inv.id, inv.seller_id); }} style={{ padding: "7px 14px", borderRadius: 999, border: "none", background: "#E8F5E9", color: "#2E7D32", fontSize: 11, fontWeight: 700, cursor: "pointer", fontFamily: fonts.body }}>Bezahlt</button>
+          <button onClick={(e) => { e.stopPropagation(); confirmAndReactivate(inv.id, inv.seller_id); }} style={{ padding: "7px 14px", borderRadius: 8, border: "none", background: "#E7F3E4", color: "#3D6B3C", fontSize: 11, fontWeight: 700, cursor: "pointer", fontFamily: fonts.body }}>Bezahlt</button>
         </div>
-      ) : <p style={{ margin: "8px 0 0", fontSize: 11, color: "#2E7D32" }}>Bezahlt am {fmtDate(inv.paid_at)}</p>}
-      <a href={`/fees/invoice/${inv.id}`} target="_blank" rel="noopener noreferrer" style={{ display: "inline-block", marginTop: 12, fontSize: 11, fontWeight: 600, color: "#fff", background: colors.teal, borderRadius: 999, padding: "7px 16px", textDecoration: "none" }}>Volle Rechnung öffnen</a>
+      ) : <p style={{ margin: "8px 0 0", fontSize: 11, color: "#3D6B3C" }}>Bezahlt am {fmtDate(inv.paid_at)}</p>}
+      <a href={`/fees/invoice/${inv.id}`} target="_blank" rel="noopener noreferrer" style={{ display: "inline-block", marginTop: 12, fontSize: 11, fontWeight: 600, color: "#191615", background: "#F4C03F", borderRadius: 8, padding: "7px 16px", textDecoration: "none" }}>Volle Rechnung öffnen</a>
     </div>
   );
 }
@@ -54,8 +54,8 @@ export function InvoicesTab({ admin }) {
   });
 
   const feeProps = { feeLedger, dunningTimeline, mahnButton, confirmAndReactivate };
-  const statusOf = (r) => sc[r.status] || (r.status === "cancelled" ? { bg: "#FFEBEE", color: "#c62828", label: "Storniert" } : { bg: "#E3F2FD", color: "#1565C0", label: "Offen" });
-  const badgeOf = (r) => r.kind === "bee" ? pill("#E6F5F5", "#0B5E5C", "BEE") : pill("#FFF5D8", "#5c4708", "FEE");
+  const statusOf = (r) => sc[r.status] || (r.status === "cancelled" ? { bg: "#FDECEA", color: "#c62828", label: "Storniert" } : { bg: "#F5F6F8", color: "#191615", label: "Offen" });
+  const badgeOf = (r) => r.kind === "bee" ? pill("#F5F6F8", "#191615", "BEE") : pill("#FFF5D8", "#5c4708", "FEE");
 
   return (
     <div>
@@ -87,7 +87,7 @@ export function InvoicesTab({ admin }) {
               return [
                 <tr key={key} onClick={() => toggleInvoiceRow(r.kind, r.kind === "bee" ? r.id : r.inv)} className="adm-row"
                   style={{ borderBottom: `1px solid ${colors.borderLt}`, cursor: "pointer", background: isOpen ? "#F3FAFA" : undefined }}>
-                  <td style={{ ...td, fontFamily: "monospace", fontSize: 11, fontWeight: 600, color: isOpen ? "#0B5E5C" : colors.muted, whiteSpace: "nowrap" }}>{r.ref}</td>
+                  <td style={{ ...td, fontFamily: "monospace", fontSize: 11, fontWeight: 600, color: isOpen ? "#191615" : colors.muted, whiteSpace: "nowrap" }}>{r.ref}</td>
                   <td style={td}>{badgeOf(r)}</td>
                   <td style={{ ...td, color: colors.muted, maxWidth: 260, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{r.payer} → {r.payee}</td>
                   <td style={{ ...td, textAlign: "right", fontWeight: 600, whiteSpace: "nowrap" }}>CHF {fmtCHF(r.amount)}</td>

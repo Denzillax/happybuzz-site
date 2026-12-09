@@ -27,7 +27,7 @@ export function UsersTab({ admin }) {
       )}
 
       {visibleUsers.map(u => {
-        const rowTint = u.is_banned ? "#FFEBEE" : ((u.contact_violations || 0) > 0 ? "#FFFBF4" : "transparent");
+        const rowTint = u.is_banned ? "#FDECEA" : ((u.contact_violations || 0) > 0 ? "#FFFBF4" : "transparent");
         return (
           <div key={u.id} style={{ marginBottom: 10, background: colors.surface, borderRadius: radius.lg, border: `1px solid ${u.is_banned ? "#f0c9c9" : colors.border}`, overflow: "hidden" }}>
             <div onClick={() => openUserProfile(u.id)} style={{ display: "flex", alignItems: "center", gap: 12, padding: "14px 16px", cursor: "pointer", background: rowTint }}
@@ -38,20 +38,20 @@ export function UsersTab({ admin }) {
               </div>
               <div style={{ flex: 1, minWidth: 0 }}>
                 <p style={{ margin: 0, fontSize: 13, fontWeight: 700, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{u.display_name || "—"} <span style={{ fontWeight: 400, color: colors.muted, fontSize: 11 }}>@{u.username || "—"}</span>
-                  {u.id_verified && <span style={{ marginLeft: 5, fontSize: 9, padding: "1px 6px", borderRadius: 999, background: "#E6F5F5", color: "#0B5E5C", fontWeight: 700 }}>ID</span>}
-                  {u.id_document_url && !u.id_verified && <span style={{ marginLeft: 5, fontSize: 9, padding: "1px 6px", borderRadius: 999, background: "#FFF8E1", color: "#CD3800", fontWeight: 700 }}>ID?</span>}
+                  {u.id_verified && <span style={{ marginLeft: 5, fontSize: 9, padding: "1px 6px", borderRadius: 999, background: "#F5F6F8", color: "#191615", fontWeight: 700 }}>ID</span>}
+                  {u.id_document_url && !u.id_verified && <span style={{ marginLeft: 5, fontSize: 9, padding: "1px 6px", borderRadius: 999, background: "#FFF8E1", color: "#8A5A00", fontWeight: 700 }}>ID?</span>}
                   {u.is_banned && <span style={{ marginLeft: 5, fontSize: 9, padding: "1px 6px", borderRadius: 999, background: "#C62828", color: "#fff", fontWeight: 700 }}>GESPERRT</span>}
                 </p>
                 <p style={{ margin: "2px 0 0", fontSize: 11, color: colors.muted }}>{u.city || "—"} · {u.created_at ? fmtDate(u.created_at) : ""}</p>
               </div>
               {(u.contact_violations || 0) > 0 && !u.is_banned && (
-                <span style={{ flexShrink: 0, fontSize: 10, fontWeight: 700, color: "#C62828", background: "#FFEBEE", padding: "4px 10px", borderRadius: 999 }}>{u.contact_violations}× Kontakt</span>
+                <span style={{ flexShrink: 0, fontSize: 10, fontWeight: 700, color: "#C62828", background: "#FDECEA", padding: "4px 10px", borderRadius: 999 }}>{u.contact_violations}× Kontakt</span>
               )}
               <span className="admin-hide-narrow" style={{ flexShrink: 0 }}>{pill(colors.yellowSoft, colors.dark, u.bee_level || "starter")}</span>
               <span className="admin-hide-narrow" style={{ fontSize: 11, color: "#50804F", fontWeight: 600, minWidth: 64, textAlign: "right" }}>{(u.blueten || 0).toLocaleString("de-CH")}</span>
               <button onClick={(e) => { e.stopPropagation(); toggleBan(u); }} style={{
-                flexShrink: 0, padding: "6px 14px", borderRadius: 999, fontSize: 11, fontWeight: 700, cursor: "pointer", fontFamily: fonts.body, background: "#fff",
-                border: `1px solid ${u.is_banned ? "#aed8b0" : "#e6a6a6"}`, color: u.is_banned ? "#2E7D32" : "#C62828",
+                flexShrink: 0, padding: "6px 14px", borderRadius: 8, fontSize: 11, fontWeight: 700, cursor: "pointer", fontFamily: fonts.body, background: "#fff",
+                border: `1px solid ${u.is_banned ? "#aed8b0" : "#e6a6a6"}`, color: u.is_banned ? "#3D6B3C" : "#C62828",
               }}>{u.is_banned ? "Entsperren" : "Sperren"}</button>
             </div>
           </div>

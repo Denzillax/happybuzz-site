@@ -18,16 +18,16 @@ function OrderDetail({ o, det, deposit, setOrderDeposit, orderStatusPill, cancel
         <div style={{ display: "flex", justifyContent: "space-between" }}><span style={{ color: colors.muted }}>Status</span><span>{orderStatusPill(o.status)}</span></div>
       </div>
       <div style={{ display: "flex", gap: 7, marginTop: 12, flexWrap: "wrap", alignItems: "center" }}>
-        <a href={`/order/${o.id}`} target="_blank" rel="noopener noreferrer" style={{ fontSize: 11, fontWeight: 600, color: colors.muted, background: colors.cream, borderRadius: 999, padding: "6px 13px", textDecoration: "none" }}>Bestellung ansehen</a>
+        <a href={`/order/${o.id}`} target="_blank" rel="noopener noreferrer" style={{ fontSize: 11, fontWeight: 600, color: colors.muted, background: colors.cream, borderRadius: 8, padding: "6px 13px", textDecoration: "none" }}>Bestellung ansehen</a>
         {canDeposit && (
           <div style={{ display: "inline-flex", background: colors.cream, borderRadius: 999, padding: 2 }}>
             {[["Rechnung", false], ["Kaution", true]].map(([lbl, val]) => (
-              <button key={lbl} onClick={(e) => { e.stopPropagation(); setOrderDeposit(prev => ({ ...prev, [o.id]: val })); }} style={{ fontSize: 10, fontWeight: 600, padding: "4px 10px", borderRadius: 999, border: "none", cursor: "pointer", background: deposit === val ? "#fff" : "transparent", color: deposit === val ? colors.dark : colors.muted }}>{lbl}</button>
+              <button key={lbl} onClick={(e) => { e.stopPropagation(); setOrderDeposit(prev => ({ ...prev, [o.id]: val })); }} style={{ fontSize: 10, fontWeight: 600, padding: "4px 10px", borderRadius: 8, border: "none", cursor: "pointer", background: deposit === val ? "#fff" : "transparent", color: deposit === val ? colors.dark : colors.muted }}>{lbl}</button>
             ))}
           </div>
         )}
-        <a href={invoiceHref} target="_blank" rel="noopener noreferrer" style={{ fontSize: 11, fontWeight: 600, color: "#fff", background: colors.teal, borderRadius: 999, padding: "6px 13px", textDecoration: "none" }}>Volle Rechnung öffnen</a>
-        {o.status !== "cancelled" && <button onClick={(e) => { e.stopPropagation(); if (confirm(`${refText} stornieren?`)) cancelOrder(o.id, o.listing_id); }} style={{ fontSize: 11, fontWeight: 600, color: "#C62828", background: "#fff", border: "1px solid #e6a6a6", borderRadius: 999, padding: "6px 13px", cursor: "pointer" }}>Stornieren</button>}
+        <a href={invoiceHref} target="_blank" rel="noopener noreferrer" style={{ fontSize: 11, fontWeight: 600, color: "#191615", background: "#F4C03F", borderRadius: 8, padding: "6px 13px", textDecoration: "none" }}>Volle Rechnung öffnen</a>
+        {o.status !== "cancelled" && <button onClick={(e) => { e.stopPropagation(); if (confirm(`${refText} stornieren?`)) cancelOrder(o.id, o.listing_id); }} style={{ fontSize: 11, fontWeight: 600, color: "#C62828", background: "#fff", border: "1px solid #e6a6a6", borderRadius: 8, padding: "6px 13px", cursor: "pointer" }}>Stornieren</button>}
       </div>
     </>
   );
@@ -82,7 +82,7 @@ export function OrdersTab({ admin }) {
               return [
                 <tr key={o.id} onClick={() => toggleOrder(o.id)} className="adm-row"
                   style={{ borderBottom: `1px solid ${colors.borderLt}`, cursor: "pointer", background: isOpen ? "#F3FAFA" : undefined, opacity: o.status === "cancelled" ? 0.65 : 1 }}>
-                  <td style={{ ...td, fontFamily: "monospace", fontSize: 11, fontWeight: 600, color: isOpen ? "#0B5E5C" : colors.muted, whiteSpace: "nowrap" }}>{ref}</td>
+                  <td style={{ ...td, fontFamily: "monospace", fontSize: 11, fontWeight: 600, color: isOpen ? "#191615" : colors.muted, whiteSpace: "nowrap" }}>{ref}</td>
                   <td style={{ ...td, fontWeight: 600, maxWidth: 220, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{o.listingTitle}</td>
                   <td style={{ ...td, color: colors.muted, maxWidth: 200, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{o.buyerName} → {o.sellerName}</td>
                   <td style={{ ...td, color: colors.muted, whiteSpace: "nowrap" }}>{o.created_at ? fmtDate(o.created_at) : "…"}</td>

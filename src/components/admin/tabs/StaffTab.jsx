@@ -13,7 +13,7 @@ export function StaffTab({ admin }) {
   return (
     <div>
       <p style={{ fontSize: 13, color: colors.muted, margin: "0 0 14px" }}>Weise Nutzern eine Admin-Rolle zu. Sie sehen dann nur die Tabs ihrer Rolle. Firma und Mitarbeiter bleiben dir vorbehalten.</p>
-      <input value={q} onChange={e => setQ(e.target.value)} placeholder="Nutzer suchen…" style={{ width: "100%", maxWidth: 360, border: `1px solid ${colors.border}`, borderRadius: 999, padding: "9px 15px", fontSize: 13, fontFamily: fonts.body, outline: "none", marginBottom: 14, boxSizing: "border-box" }} />
+      <input value={q} onChange={e => setQ(e.target.value)} placeholder="Nutzer suchen…" style={{ width: "100%", maxWidth: 360, border: `1px solid ${colors.border}`, borderRadius: 8, padding: "9px 15px", fontSize: 13, fontFamily: fonts.body, outline: "none", marginBottom: 14, boxSizing: "border-box" }} />
       <div style={{ background: colors.surface, border: `1px solid ${colors.border}`, borderRadius: radius.lg, overflow: "hidden" }}>
         {list.slice(0, 50).map(u => {
           const role = staffRoles[u.id] || "";
@@ -22,9 +22,9 @@ export function StaffTab({ admin }) {
               <div style={{ width: 34, height: 34, borderRadius: "50%", background: role ? colors.yellowSoft : "#EEF0F3", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 700, fontSize: 13, color: colors.dark, flexShrink: 0 }}>{(u.display_name || "?")[0].toUpperCase()}</div>
               <div style={{ flex: 1, minWidth: 0 }}>
                 <div style={{ fontSize: 13, fontWeight: 600, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{u.display_name || "—"} <span style={{ fontWeight: 400, color: colors.muted, fontSize: 11 }}>@{u.username || "—"}</span></div>
-                {role && <div style={{ fontSize: 11, color: "#0B5E5C", fontWeight: 600 }}>{ROLE_LABELS[role]}</div>}
+                {role && <div style={{ fontSize: 11, color: "#191615", fontWeight: 600 }}>{ROLE_LABELS[role]}</div>}
               </div>
-              <select value={role} onChange={e => setStaffRole(u.id, e.target.value)} style={{ border: `1px solid ${colors.border}`, borderRadius: 12, padding: "7px 10px", fontSize: 12, fontFamily: fonts.body, background: "#fff", cursor: "pointer", flexShrink: 0 }}>
+              <select value={role} onChange={e => setStaffRole(u.id, e.target.value)} style={{ border: `1px solid ${colors.border}`, borderRadius: 8, padding: "7px 10px", fontSize: 12, fontFamily: fonts.body, background: "#fff", cursor: "pointer", flexShrink: 0 }}>
                 <option value="">Keine Rolle</option>
                 {roleEntries.map(r => <option key={r} value={r}>{ROLE_LABELS[r]}</option>)}
               </select>

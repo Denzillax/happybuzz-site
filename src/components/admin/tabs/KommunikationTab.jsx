@@ -28,7 +28,7 @@ const Field = ({ label, children, grow }) => (
 );
 
 const Toggle = ({ on, onChange }) => (
-  <button onClick={onChange} style={{ width: 46, height: 26, borderRadius: 12, border: "1px solid #E5E8EC", cursor: "pointer", background: on ? colors.yellow : "#E5E8EC", position: "relative", transition: "background .2s", flexShrink: 0, padding: 0 }}>
+  <button onClick={onChange} style={{ width: 46, height: 26, borderRadius: 8, border: "1px solid #E5E8EC", cursor: "pointer", background: on ? colors.yellow : "#E5E8EC", position: "relative", transition: "background .2s", flexShrink: 0, padding: 0 }}>
     <div style={{ width: 18, height: 18, background: on ? INK : "#fff", border: "1px solid #E5E8EC", position: "absolute", top: 2, left: on ? 23 : 2, transition: "left .2s", boxSizing: "border-box" }} />
   </button>
 );
@@ -64,7 +64,7 @@ const ColorPick = ({ bg, text, onPick, onBg, onText }) => (
     {[["Hintergrund", bg, onBg], ["Schrift", text, onText]].map(([l, val, on]) => (
       <label key={l} style={{ display: "inline-flex", alignItems: "center", gap: 7, cursor: "pointer" }}>
         <input type="color" value={/^#[0-9a-fA-F]{6}$/.test(val) ? val : "#000000"} onChange={e => on(e.target.value)}
-          style={{ width: 34, height: 34, padding: 0, border: "1px solid #E5E8EC", borderRadius: 12, cursor: "pointer", background: "none" }} />
+          style={{ width: 34, height: 34, padding: 0, border: "1px solid #E5E8EC", borderRadius: 8, cursor: "pointer", background: "none" }} />
         <span style={{ display: "flex", flexDirection: "column", lineHeight: 1.25 }}>
           <span style={{ fontFamily: MONO, fontSize: 9, fontWeight: 700, letterSpacing: ".08em", textTransform: "uppercase", color: colors.muted }}>{l}</span>
           <span style={{ fontFamily: MONO, fontSize: 11, color: colors.dark }}>{String(val || "").toUpperCase()}</span>
@@ -96,7 +96,7 @@ const PreviewBlock = ({ on, children }) => (
 const SaveBtn = ({ onClick, label }) => (
   <button onClick={onClick} style={{
     fontSize: 13.5, fontWeight: 700, color: INK, background: colors.yellow,
-    border: "1px solid #E5E8EC", borderRadius: 12, padding: "12px 30px",
+    border: "1px solid #E5E8EC", borderRadius: 8, padding: "12px 30px",
     cursor: "pointer", fontFamily: fonts.body, alignSelf: "flex-start",
     boxShadow: "0 2px 8px rgba(25,22,21,.15)",
   }}>
@@ -122,7 +122,7 @@ export function KommunikationTab({ admin }) {
   // Aktuelle Zustaende laden (sonst zeigen die Formulare nur Defaults)
   useEffect(() => {
     getAnnouncement().then(row => {
-      if (row) setAnn({ enabled: !!row.enabled, message: row.message || "", bg_color: row.bg_color || "#007C7C", text_color: row.text_color || "#FFFFFF", effect: row.effect || "none" });
+      if (row) setAnn({ enabled: !!row.enabled, message: row.message || "", bg_color: row.bg_color || "#191615", text_color: row.text_color || "#FFFFFF", effect: row.effect || "none" });
     });
     getTicker().then(row => {
       if (row) setTicker({ enabled: !!row.enabled, message: row.message || "", bg_color: row.bg_color || "#191615", text_color: row.text_color || "#F4C03F", placement: row.placement || "home", speed: row.speed || "normal" });
@@ -149,7 +149,7 @@ export function KommunikationTab({ admin }) {
           <button key={k} onClick={() => setBereich(k)} style={{
             display: "inline-flex", alignItems: "center", gap: 6,
             fontSize: 12.5, fontWeight: bereich === k ? 700 : 500, fontFamily: fonts.body,
-            padding: "8px 16px", borderRadius: 999, cursor: "pointer",
+            padding: "8px 16px", borderRadius: 8, cursor: "pointer",
             border: "1px solid #E5E8EC",
             background: bereich === k ? colors.dark : "#fff",
             color: bereich === k ? "#fff" : colors.dark,
@@ -171,11 +171,11 @@ export function KommunikationTab({ admin }) {
             <Field label="Status">
               <div style={{ display: "flex", alignItems: "center", gap: 10, height: 38 }}>
                 <Toggle on={ann.enabled} onChange={() => setAnn({ ...ann, enabled: !ann.enabled })} />
-                <span style={{ fontSize: 12.5, fontWeight: 600, color: ann.enabled ? "#0B5E5C" : colors.muted }}>{ann.enabled ? "Für alle sichtbar" : "Aus"}</span>
+                <span style={{ fontSize: 12.5, fontWeight: 600, color: ann.enabled ? "#191615" : colors.muted }}>{ann.enabled ? "Für alle sichtbar" : "Aus"}</span>
               </div>
             </Field>
             <Field label="Text" grow>
-              <input value={ann.message} onChange={e => setAnn({ ...ann, message: e.target.value })} placeholder="Text des Balkens…" style={{ ...bcInput, borderRadius: 12, border: "1px solid #E5E8EC", maxWidth: 620 }} />
+              <input value={ann.message} onChange={e => setAnn({ ...ann, message: e.target.value })} placeholder="Text des Balkens…" style={{ ...bcInput, borderRadius: 8, border: "1px solid #E5E8EC", maxWidth: 620 }} />
             </Field>
           </div>
           <Field label="Farbe">
@@ -206,11 +206,11 @@ export function KommunikationTab({ admin }) {
             <Field label="Status">
               <div style={{ display: "flex", alignItems: "center", gap: 10, height: 38 }}>
                 <Toggle on={ticker.enabled} onChange={() => setTicker({ ...ticker, enabled: !ticker.enabled })} />
-                <span style={{ fontSize: 12.5, fontWeight: 600, color: ticker.enabled ? "#0B5E5C" : colors.muted }}>{ticker.enabled ? "Für alle sichtbar" : "Aus"}</span>
+                <span style={{ fontSize: 12.5, fontWeight: 600, color: ticker.enabled ? "#191615" : colors.muted }}>{ticker.enabled ? "Für alle sichtbar" : "Aus"}</span>
               </div>
             </Field>
             <Field label="Text" grow>
-              <input value={ticker.message} onChange={e => setTicker({ ...ticker, message: e.target.value })} placeholder="Text der Laufschrift…" style={{ ...bcInput, borderRadius: 12, border: "1px solid #E5E8EC", maxWidth: 620 }} />
+              <input value={ticker.message} onChange={e => setTicker({ ...ticker, message: e.target.value })} placeholder="Text der Laufschrift…" style={{ ...bcInput, borderRadius: 8, border: "1px solid #E5E8EC", maxWidth: 620 }} />
             </Field>
           </div>
           <Field label="Farbe">
@@ -248,7 +248,7 @@ export function KommunikationTab({ admin }) {
             {[["alle", "Alle"], ["broadcast", "Rundruf"], ["announcement_bar", "Banner"], ["ticker", "Laufschrift"]].map(([k, l]) => (
               <button key={k} onClick={() => setHistFilter(k)} style={{
                 fontSize: 11.5, fontWeight: histFilter === k ? 700 : 500, fontFamily: fonts.body,
-                padding: "5px 13px", borderRadius: 999, border: `1px solid ${colors.border}`,
+                padding: "5px 13px", borderRadius: 8, border: `1px solid ${colors.border}`,
                 cursor: "pointer", background: histFilter === k ? colors.yellow : "#fff", color: colors.dark,
               }}>{l}</button>
             ))}
@@ -278,7 +278,7 @@ export function KommunikationTab({ admin }) {
                     ].filter(Boolean).join(" · ");
                 return (
                   <div key={i} style={{ display: "grid", gridTemplateColumns: "58px 130px 1fr", columnGap: 10, alignItems: "start", padding: "8px 0", borderBottom: i < histRows.length - 1 ? "1px solid rgba(20,17,13,.08)" : "none", fontSize: 12.5 }}>
-                    <span style={{ fontFamily: MONO, fontSize: 9.5, fontWeight: 700, letterSpacing: ".06em", padding: "2px 0", textAlign: "center", background: art === "RUF" ? "#007C7C" : colors.yellow, color: art === "RUF" ? "#fff" : colors.dark }}>{art}</span>
+                    <span style={{ fontFamily: MONO, fontSize: 9.5, fontWeight: 700, letterSpacing: ".06em", padding: "2px 0", textAlign: "center", background: art === "RUF" ? "#191615" : colors.yellow, color: art === "RUF" ? "#fff" : colors.dark }}>{art}</span>
                     <span style={{ color: colors.muted, fontFamily: MONO, fontSize: 11 }}>{new Date(h.created_at).toLocaleString("de-CH", { day: "2-digit", month: "2-digit", year: "2-digit", hour: "2-digit", minute: "2-digit" })}</span>
                     <span style={{ minWidth: 0 }}>
                       <b>{h.action === "broadcast" ? h.target_label : h.action === "ticker" ? "Laufschrift geändert" : "Balken geändert"}</b>

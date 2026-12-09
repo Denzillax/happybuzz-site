@@ -143,7 +143,7 @@ export function LiveOnline() {
   return (
     <div style={{ ...chartCard, marginBottom: 16 }}>
       <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-        <span style={{ width: 9, height: 9, borderRadius: "50%", background: "#2E7D32", boxShadow: "0 0 0 3px #2E7D3233", flexShrink: 0 }} />
+        <span style={{ width: 9, height: 9, borderRadius: "50%", background: "#3D6B3C", boxShadow: "0 0 0 3px #3D6B3C33", flexShrink: 0 }} />
         <span style={chartLabel}>Gerade online</span>
         <span style={{ marginLeft: "auto", fontSize: 12, color: colors.muted, fontFamily: fonts.body }}>
           {leute === null ? "verbinde…" : `${(leute || []).length} online · ${angemeldet.length} angemeldet${gaeste ? ` · ${gaeste} Gast${gaeste > 1 ? "e" : ""}` : ""}`}
@@ -168,7 +168,7 @@ export function LiveOnline() {
                 {p.avatar ? <img src={p.avatar} alt="" style={{ width: "100%", height: "100%", objectFit: "cover" }} /> : <User size={13} color={colors.yellow} />}
               </div>
               <span style={{ fontWeight: 700, color: colors.dark }}>{p.name}</span>
-              <span style={{ fontSize: 10, fontWeight: 700, textTransform: "uppercase", letterSpacing: ".04em", padding: "2px 8px", borderRadius: 999, background: "#E6F5F5", color: colors.tealDark }}>{seitenLabel(p.path)}</span>
+              <span style={{ fontSize: 10, fontWeight: 700, textTransform: "uppercase", letterSpacing: ".04em", padding: "2px 8px", borderRadius: 999, background: "#F5F6F8", color: colors.tealDark }}>{seitenLabel(p.path)}</span>
               <span style={{ marginLeft: "auto", color: colors.muted, fontSize: 11, whiteSpace: "nowrap" }}>{seitText(p.seit)}</span>
             </div>
           ))}

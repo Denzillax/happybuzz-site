@@ -54,7 +54,7 @@ export function useAdminData() {
   const [feeSeller, setFeeSeller] = useState({});
   const [refListings, setRefListings] = useState([]);
   const [annOpen, setAnnOpen] = useState(false);
-  const [ann, setAnn] = useState({ enabled: false, message: "", bg_color: "#007C7C", text_color: "#FFFFFF", effect: "none" });
+  const [ann, setAnn] = useState({ enabled: false, message: "", bg_color: "#191615", text_color: "#FFFFFF", effect: "none" });
   const [orderStatusFilter, setOrderStatusFilter] = useState("all");
   const [openOrder, setOpenOrder] = useState(null);
   const [orderDetail, setOrderDetail] = useState({});
@@ -541,7 +541,7 @@ export function useAdminData() {
 
   const openAnnouncement = async () => {
     const row = await getAnnouncement();
-    if (row) setAnn({ enabled: !!row.enabled, message: row.message || "", bg_color: row.bg_color || "#007C7C", text_color: row.text_color || "#FFFFFF", effect: row.effect || "none" });
+    if (row) setAnn({ enabled: !!row.enabled, message: row.message || "", bg_color: row.bg_color || "#191615", text_color: row.text_color || "#FFFFFF", effect: row.effect || "none" });
     setAnnOpen(true);
   };
   const saveAnnouncement = async () => {
@@ -884,16 +884,16 @@ export function useAdminData() {
     const _r = reports.find(x => x.id === reportId); logAdmin("report_pause_listing", "listing", _r?.listingTitle || listingId);
   };
 
-  const sc = { open: { color: "#CD3800", bg: "#FFF3E0", label: "Offen" }, pending_payment: { color: "#1565C0", bg: "#E3F2FD", label: "Gemeldet" }, paid: { color: "#2E7D32", bg: "#E8F5E9", label: "Bezahlt" }, overdue: { color: "#c62828", bg: "#FFEBEE", label: "Überfällig" } };
+  const sc = { open: { color: "#8A5A00", bg: "#FFF4D6", label: "Offen" }, pending_payment: { color: "#191615", bg: "#F5F6F8", label: "Gemeldet" }, paid: { color: "#3D6B3C", bg: "#E7F3E4", label: "Bezahlt" }, overdue: { color: "#c62828", bg: "#FDECEA", label: "Überfällig" } };
   const statusPill = (status) => {
-    const map = { active: ["#E8F5E9", "#2E7D32", "Aktiv"], draft: ["#F5F6F8", "#5B626C", "Entwurf"], pending_review: ["#FFF8E1", "#E65100", "Wartet auf Freigabe"], scheduled: ["#DCEFEE", "#0B5E5C", "Geplant"], paused: ["#FFF3E0", "#E65100", "Pausiert"], sold: ["#E3F2FD", "#1565C0", "Verkauft"], rented: ["#E3F2FD", "#1565C0", "Vermietet"], inactive: ["#F5F6F8", "#5B626C", "Inaktiv"], pending_pause: ["#FFEBEE", "#c62828", "Wird pausiert"], deleted: ["#FFEBEE", "#c62828", "Gelöscht"], expired: ["#F5F6F8", "#5B626C", "Abgelaufen"] };
+    const map = { active: ["#E7F3E4", "#3D6B3C", "Aktiv"], draft: ["#F5F6F8", "#5B626C", "Entwurf"], pending_review: ["#FFF8E1", "#8A5A00", "Wartet auf Freigabe"], scheduled: ["#DCEFEE", "#191615", "Geplant"], paused: ["#FFF4D6", "#8A5A00", "Pausiert"], sold: ["#F5F6F8", "#191615", "Verkauft"], rented: ["#F5F6F8", "#191615", "Vermietet"], inactive: ["#F5F6F8", "#5B626C", "Inaktiv"], pending_pause: ["#FDECEA", "#c62828", "Wird pausiert"], deleted: ["#FDECEA", "#c62828", "Gelöscht"], expired: ["#F5F6F8", "#5B626C", "Abgelaufen"] };
     const [bg, col, lbl] = map[status] || map.draft;
     return pill(bg, col, lbl);
   };
   const orderStatusPill = (s) => {
-    if (s === "cancelled") return pill("#FFEBEE", "#c62828", "Storniert");
-    if (orderStatusGroup(s) === "done") return pill("#E8F5E9", "#2E7D32", "Abgeschlossen");
-    return pill("#E3F2FD", "#1565C0", PURCHASE_STATUS[s]?.label || "Offen");
+    if (s === "cancelled") return pill("#FDECEA", "#c62828", "Storniert");
+    if (orderStatusGroup(s) === "done") return pill("#E7F3E4", "#3D6B3C", "Abgeschlossen");
+    return pill("#F5F6F8", "#191615", PURCHASE_STATUS[s]?.label || "Offen");
   };
 
   const filteredUsers = users.filter(u => !search || u.display_name?.toLowerCase().includes(search.toLowerCase()) || u.username?.toLowerCase().includes(search.toLowerCase()) || u.city?.toLowerCase().includes(search.toLowerCase()));
@@ -959,16 +959,16 @@ export function useAdminData() {
           const onClick = reached ? () => openSentMail(inv, s) : isNext ? () => openMahn(inv) : undefined;
           return (
             <div key={s} style={{ display: "flex", alignItems: "flex-start", flex: s === 1 ? "0 0 auto" : "1 1 auto" }}>
-              {s > 1 && <div style={{ flex: 1, height: 2, background: rl >= s ? "#2E7D32" : "#E5E8EC", margin: "0 6px", marginTop: 12 }} />}
+              {s > 1 && <div style={{ flex: 1, height: 2, background: rl >= s ? "#3D6B3C" : "#E5E8EC", margin: "0 6px", marginTop: 12 }} />}
               <div onClick={onClick} style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 4, width: 96, cursor: clickable ? "pointer" : "default", opacity: (!reached && !isNext) ? 0.5 : 1 }}>
-                <div style={{ width: 26, height: 26, borderRadius: "50%", background: reached ? "#2E7D32" : "#fff", border: reached ? "none" : `2px solid ${isNext ? "#E65100" : "#ccc"}`, display: "flex", alignItems: "center", justifyContent: "center" }}>
-                  {reached ? <CheckCircle size={15} color="#fff" /> : isNext ? <div style={{ width: 9, height: 9, borderRadius: "50%", background: "#E65100" }} /> : null}
+                <div style={{ width: 26, height: 26, borderRadius: "50%", background: reached ? "#3D6B3C" : "#fff", border: reached ? "none" : `2px solid ${isNext ? "#8A5A00" : "#ccc"}`, display: "flex", alignItems: "center", justifyContent: "center" }}>
+                  {reached ? <CheckCircle size={15} color="#fff" /> : isNext ? <div style={{ width: 9, height: 9, borderRadius: "50%", background: "#8A5A00" }} /> : null}
                 </div>
-                <span style={{ fontSize: 11, lineHeight: 1.25, textAlign: "center", color: isNext ? "#E65100" : reached ? colors.dark : "#686E78", fontWeight: isNext ? 700 : 500 }}>{STAGE_LABELS[s]}</span>
+                <span style={{ fontSize: 11, lineHeight: 1.25, textAlign: "center", color: isNext ? "#8A5A00" : reached ? colors.dark : "#686E78", fontWeight: isNext ? 700 : 500 }}>{STAGE_LABELS[s]}</span>
                 {reached ? (
                   <span style={{ fontSize: 11, color: colors.muted, display: "inline-flex", alignItems: "center", gap: 3 }}><Eye size={12} /> Mail{d ? ` · ${d}` : ""}</span>
                 ) : isNext ? (
-                  <span style={{ fontSize: 11, fontWeight: 700, color: "#CD3800", background: "#FFF3E0", padding: "1px 8px", borderRadius: 999 }}>senden</span>
+                  <span style={{ fontSize: 11, fontWeight: 700, color: "#8A5A00", background: "#FFF4D6", padding: "1px 8px", borderRadius: 999 }}>senden</span>
                 ) : null}
               </div>
             </div>
@@ -981,15 +981,15 @@ export function useAdminData() {
     if (inv.status === "paid") return null;
     const level = nextStage(inv);
     if (!level) return <span style={{ fontSize: 11, color: "#c62828", fontWeight: 600 }}>Inserate pausiert</span>;
-    const bg = level === 1 ? colors.yellow : level === 2 ? "#E65100" : "#c62828";
+    const bg = level === 1 ? colors.yellow : level === 2 ? "#8A5A00" : "#c62828";
     const fg = level === 1 ? "#191615" : "#fff";
-    return <button onClick={() => openMahn(inv)} style={{ flexShrink: 0, fontSize: 11, fontWeight: 700, color: fg, background: bg, border: "none", borderRadius: 999, padding: "7px 14px", cursor: "pointer", fontFamily: fonts.body }}>{STAGE_LABELS[level]} senden →</button>;
+    return <button onClick={() => openMahn(inv)} style={{ flexShrink: 0, fontSize: 11, fontWeight: 700, color: fg, background: bg, border: "none", borderRadius: 8, padding: "7px 14px", cursor: "pointer", fontFamily: fonts.body }}>{STAGE_LABELS[level]} senden →</button>;
   };
 
   const emailCard = (e) => {
     const isOpen = openEmail === e.id;
     const recName = users.find(x => x.id === e.recipient_id)?.display_name || (e.recipient_email && e.recipient_email !== "noreply@beedaro.ch" ? e.recipient_email : "—");
-    const statusColor = e.status === "sent" ? ["#E8F5E9", "#2E7D32"] : e.status === "failed" ? ["#FFEBEE", "#c62828"] : ["#FFF3E0", "#E65100"];
+    const statusColor = e.status === "sent" ? ["#E7F3E4", "#3D6B3C"] : e.status === "failed" ? ["#FDECEA", "#c62828"] : ["#FFF4D6", "#8A5A00"];
     const body = e.context && e.context.body;
     return (
       <div key={e.id} style={{ marginBottom: 8, background: colors.surface, borderRadius: radius.lg, border: `1px solid ${isOpen ? colors.teal : colors.border}`, overflow: "hidden" }}>
@@ -1065,9 +1065,9 @@ export function useAdminData() {
 
   // Übersicht-Karten
   const STAT_CARDS = [
-    { label: "Benutzer", value: (stats.users ?? 0).toLocaleString("de-CH"), Icon: Users, tint: "#007C7C" },
-    { label: "Aktive Inserate", value: `${stats.active ?? 0}`, sub: `von ${stats.listings ?? 0}`, Icon: Package, tint: "#007C7C" },
-    { label: "Verkäufe", value: (stats.purchases ?? 0).toLocaleString("de-CH"), Icon: TrendingUp, tint: "#007C7C" },
+    { label: "Benutzer", value: (stats.users ?? 0).toLocaleString("de-CH"), Icon: Users, tint: "#191615" },
+    { label: "Aktive Inserate", value: `${stats.active ?? 0}`, sub: `von ${stats.listings ?? 0}`, Icon: Package, tint: "#191615" },
+    { label: "Verkäufe", value: (stats.purchases ?? 0).toLocaleString("de-CH"), Icon: TrendingUp, tint: "#191615" },
     { feeToggle: true, label: "Gebühren", Icon: Receipt, tint: "#D9A005" },
     { label: "Meldungen", value: stats.reports ?? 0, Icon: Flag, tint: stats.reports > 0 ? "#C62828" : "#686E78", danger: stats.reports > 0 },
   ];
@@ -1075,9 +1075,9 @@ export function useAdminData() {
   const ATTENTION = [
     { n: flaggedUsers.length, label: "Geflaggte Konten", desc: "Kontaktversuche ausserhalb BEEDARO", Icon: Flag, color: "#C62828", onClick: () => { setTab("users"); setSearch(""); setUserMod("flagged"); } },
     { n: bannedUsers.length, label: "Gesperrte Konten", desc: "Aktuell blockiert", Icon: Ban, color: "#C62828", onClick: () => { setTab("users"); setSearch(""); setUserMod("banned"); } },
-    { n: openReports.length, label: "Offene Meldungen", desc: "Von Nutzern gemeldet", Icon: AlertTriangle, color: "#CD3800", onClick: () => { setTab("reports"); setSearch(""); } },
-    { n: openFeeInvoices.length, label: "Offene Rechnungen", desc: "Gebühren-Rechnungen unbezahlt", Icon: ReceiptText, color: "#CD3800", onClick: () => { setTab("invoices"); setSearch(""); setInvoiceType("fee"); } },
-    { n: pendingListings.length, label: "Wartet auf Freigabe", desc: "Neue Inserate zur Prüfung", Icon: Package, color: "#CD3800", onClick: () => { setTab("listings"); setSearch(""); setListingMod("pending"); } },
+    { n: openReports.length, label: "Offene Meldungen", desc: "Von Nutzern gemeldet", Icon: AlertTriangle, color: "#8A5A00", onClick: () => { setTab("reports"); setSearch(""); } },
+    { n: openFeeInvoices.length, label: "Offene Rechnungen", desc: "Gebühren-Rechnungen unbezahlt", Icon: ReceiptText, color: "#8A5A00", onClick: () => { setTab("invoices"); setSearch(""); setInvoiceType("fee"); } },
+    { n: pendingListings.length, label: "Wartet auf Freigabe", desc: "Neue Inserate zur Prüfung", Icon: Package, color: "#8A5A00", onClick: () => { setTab("listings"); setSearch(""); setListingMod("pending"); } },
   ];
 
   return {

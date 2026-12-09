@@ -23,26 +23,26 @@ function KiBegruendung({ l }) {
   const art = !ai ? "ausstehend" : blocker.length ? "blocker" : hinweise.length ? "hinweis" : "ok";
   const chip = {
     ausstehend: { text: "KI ausstehend", bg: "#F1F3F5", fg: "#686E78" },
-    blocker: { text: `KI · ${blocker.length} Blocker`, bg: "#FFEBEE", fg: "#c62828" },
+    blocker: { text: `KI · ${blocker.length} Blocker`, bg: "#FDECEA", fg: "#c62828" },
     hinweis: { text: `KI · ${hinweise.length} ${hinweise.length === 1 ? "Hinweis" : "Hinweise"}`, bg: "#F1F3F5", fg: "#5B626C" },
-    ok: { text: "KI ✓ unauffällig", bg: "#E8F5E9", fg: "#2E7D32" },
+    ok: { text: "KI ✓ unauffällig", bg: "#E7F3E4", fg: "#3D6B3C" },
   }[art];
   const hatDetails = !!ai;
   return (
     <span style={{ position: "relative", display: "inline-block", marginLeft: 6, verticalAlign: "middle" }}
       onMouseEnter={(e) => hatDetails && oeffnen(e)} onMouseLeave={() => setOffen(null)}>
       <button type="button" onClick={(e) => { if (!hatDetails) return; offen ? setOffen(null) : oeffnen(e); }}
-        style={{ padding: "1px 8px", borderRadius: 999, border: "none", background: chip.bg, color: chip.fg, fontSize: 9.5, fontWeight: 800, fontFamily: "inherit", cursor: hatDetails ? "pointer" : "default", letterSpacing: ".02em", whiteSpace: "nowrap" }}>
+        style={{ padding: "1px 8px", borderRadius: 8, border: "none", background: chip.bg, color: chip.fg, fontSize: 9.5, fontWeight: 800, fontFamily: "inherit", cursor: hatDetails ? "pointer" : "default", letterSpacing: ".02em", whiteSpace: "nowrap" }}>
         {chip.text}
       </button>
       {offen && hatDetails && (
-        <span style={{ position: "fixed", left: offen.left, top: offen.top, zIndex: 1000, minWidth: 260, maxWidth: 340, background: "#fff", border: "1px solid #E5E8EC", borderRadius: 12, boxShadow: "0 6px 20px rgba(25,22,21,.14)", padding: "10px 12px", fontSize: 11.5, lineHeight: 1.4, whiteSpace: "normal", fontWeight: 500, textAlign: "left" }}>
+        <span style={{ position: "fixed", left: offen.left, top: offen.top, zIndex: 1000, minWidth: 260, maxWidth: 340, background: "#fff", border: "1px solid #E5E8EC", borderRadius: 8, boxShadow: "0 6px 20px rgba(25,22,21,.14)", padding: "10px 12px", fontSize: 11.5, lineHeight: 1.4, whiteSpace: "normal", fontWeight: 500, textAlign: "left" }}>
           <span style={{ display: "block", fontWeight: 800, color: "#5B626C", marginBottom: 4 }}>
             {ai.vertrauen === "bewaehrt" ? "Bewährter Verkäufer" : "Neues Konto"}{ai.bilder_geprueft === false ? " · Bilder nicht geprüft" : ""}{ai.geprueft_am ? ` · ${new Date(ai.geprueft_am).toLocaleString("de-CH", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" })}` : ""}
           </span>
           {blocker.map((b, i) => <span key={"b" + i} style={{ display: "block", color: "#c62828", fontWeight: 700 }}>Blocker: {b.grund || b.code}</span>)}
           {hinweise.map((h, i) => <span key={"h" + i} style={{ display: "block", color: "#5B626C" }}>Hinweis: {h.tipp || h.code}{h.vorschlag ? ` (${h.vorschlag})` : ""}</span>)}
-          {blocker.length === 0 && hinweise.length === 0 && <span style={{ display: "block", color: "#2E7D32" }}>Keine Auffälligkeiten.</span>}
+          {blocker.length === 0 && hinweise.length === 0 && <span style={{ display: "block", color: "#3D6B3C" }}>Keine Auffälligkeiten.</span>}
           {l.review_hold_reason && l.status === "pending_review" && <span style={{ display: "block", color: "#8a6d00", fontWeight: 700, marginTop: 4 }}>Wartet: {l.review_hold_reason}</span>}
         </span>
       )}
@@ -55,12 +55,12 @@ function StatusActions({ l, approveListing, rejectListing, toggleListingStatus }
     <>
       {l.status === "pending_review" && (
         <>
-          <button onClick={() => approveListing(l.id)} style={{ padding: "4px 10px", borderRadius: 999, border: "none", background: "#E8F5E9", color: "#2E7D32", fontSize: 10, fontWeight: 700, cursor: "pointer", display: "inline-flex", alignItems: "center", gap: 3 }}><CheckCircle size={10} /> Freigeben</button>
-          <button onClick={() => { const r = window.prompt("Ablehngrund (wird dem Verkäufer angezeigt):"); if (r && r.trim()) rejectListing(l.id, r.trim()); }} style={{ padding: "4px 10px", borderRadius: 999, border: "none", background: "#FFEBEE", color: "#c62828", fontSize: 10, fontWeight: 700, cursor: "pointer", display: "inline-flex", alignItems: "center", gap: 3 }}><XCircle size={10} /> Ablehnen</button>
+          <button onClick={() => approveListing(l.id)} style={{ padding: "4px 10px", borderRadius: 8, border: "none", background: "#E7F3E4", color: "#3D6B3C", fontSize: 10, fontWeight: 700, cursor: "pointer", display: "inline-flex", alignItems: "center", gap: 3 }}><CheckCircle size={10} /> Freigeben</button>
+          <button onClick={() => { const r = window.prompt("Ablehngrund (wird dem Verkäufer angezeigt):"); if (r && r.trim()) rejectListing(l.id, r.trim()); }} style={{ padding: "4px 10px", borderRadius: 8, border: "none", background: "#FDECEA", color: "#c62828", fontSize: 10, fontWeight: 700, cursor: "pointer", display: "inline-flex", alignItems: "center", gap: 3 }}><XCircle size={10} /> Ablehnen</button>
         </>
       )}
-      {l.status === "active" && <button onClick={() => toggleListingStatus(l.id, "paused")} style={{ padding: "4px 10px", borderRadius: 999, border: "none", background: "#FFF3E0", color: "#CD3800", fontSize: 10, fontWeight: 700, cursor: "pointer", display: "inline-flex", alignItems: "center", gap: 3 }}><Pause size={10} /> Pause</button>}
-      {(l.status === "paused" || l.status === "draft") && <button onClick={() => toggleListingStatus(l.id, "active")} style={{ padding: "4px 10px", borderRadius: 999, border: "none", background: "#E8F5E9", color: "#2E7D32", fontSize: 10, fontWeight: 700, cursor: "pointer", display: "inline-flex", alignItems: "center", gap: 3 }}><Play size={10} /> Aktiv</button>}
+      {l.status === "active" && <button onClick={() => toggleListingStatus(l.id, "paused")} style={{ padding: "4px 10px", borderRadius: 8, border: "none", background: "#FFF4D6", color: "#8A5A00", fontSize: 10, fontWeight: 700, cursor: "pointer", display: "inline-flex", alignItems: "center", gap: 3 }}><Pause size={10} /> Pause</button>}
+      {(l.status === "paused" || l.status === "draft") && <button onClick={() => toggleListingStatus(l.id, "active")} style={{ padding: "4px 10px", borderRadius: 8, border: "none", background: "#E7F3E4", color: "#3D6B3C", fontSize: 10, fontWeight: 700, cursor: "pointer", display: "inline-flex", alignItems: "center", gap: 3 }}><Play size={10} /> Aktiv</button>}
     </>
   );
 }
@@ -125,7 +125,7 @@ export function ListingsTab({ admin }) {
                   <Link href={`/listing/${l.id}`} style={{ color: colors.dark, textDecoration: "none" }}>{l.title}</Link>
                   <span style={{ display: "block", fontFamily: "monospace", fontSize: 10, color: colors.muted, fontWeight: 500 }}>{makeArtRef(l.id)}{l.status === "pending_review" && l.submitted_at ? ` · seit ${new Date(l.submitted_at).toLocaleDateString("de-CH")}` : ""}{(l.status === "pending_review" || l.review_source === "auto") && <KiBegruendung l={l} />}</span>
                   {l.publish_at && ["pending_review", "scheduled"].includes(l.status) && (
-                    <span style={{ display: "block", fontSize: 10, color: "#0B5E5C", fontWeight: 700 }}>
+                    <span style={{ display: "block", fontSize: 10, color: "#191615", fontWeight: 700 }}>
                       Geplant für {new Date(l.publish_at).toLocaleDateString("de-CH", { day: "numeric", month: "short" })}, {new Date(l.publish_at).toLocaleTimeString("de-CH", { hour: "2-digit", minute: "2-digit" })} Uhr
                     </span>
                   )}
@@ -141,7 +141,7 @@ export function ListingsTab({ admin }) {
                     <div style={{ display: "flex", gap: 4, justifyContent: "flex-end", flexWrap: "wrap" }}>
                       <StatusActions l={l} {...actionProps} />
                     </div>
-                    <Link href={`/listing/${l.id}`} style={{ padding: "4px 0", borderRadius: 999, background: colors.warm, color: colors.muted, textDecoration: "none", display: "flex", alignItems: "center", justifyContent: "center" }}><Eye size={12} /></Link>
+                    <Link href={`/listing/${l.id}`} style={{ padding: "4px 0", borderRadius: 8, background: colors.warm, color: colors.muted, textDecoration: "none", display: "flex", alignItems: "center", justifyContent: "center" }}><Eye size={12} /></Link>
                   </div>
                 </td>
               </tr>
@@ -158,7 +158,7 @@ export function ListingsTab({ admin }) {
                   <Link href={`/listing/${l.id}`} style={{ fontSize: 13.5, fontWeight: 700, color: colors.dark, textDecoration: "none", display: "block", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{l.title}</Link>
                   <span style={{ fontFamily: "monospace", fontSize: 10, color: colors.muted }}>{makeArtRef(l.id)} · {fmtDate(l.created_at)}</span>
                   {l.publish_at && ["pending_review", "scheduled"].includes(l.status) && (
-                    <span style={{ display: "block", fontSize: 10, color: "#0B5E5C", fontWeight: 700 }}>
+                    <span style={{ display: "block", fontSize: 10, color: "#191615", fontWeight: 700 }}>
                       Geplant für {new Date(l.publish_at).toLocaleDateString("de-CH", { day: "numeric", month: "short" })}, {new Date(l.publish_at).toLocaleTimeString("de-CH", { hour: "2-digit", minute: "2-digit" })} Uhr
                     </span>
                   )}
@@ -172,7 +172,7 @@ export function ListingsTab({ admin }) {
               </div>
               <div style={{ display: "flex", gap: 6, marginTop: 8, flexWrap: "wrap", alignItems: "center" }}>
                 <StatusActions l={l} {...actionProps} />
-                <Link href={`/listing/${l.id}`} style={{ padding: "4px 10px", borderRadius: 999, background: colors.warm, color: colors.muted, fontSize: 10, fontWeight: 700, textDecoration: "none", display: "inline-flex", alignItems: "center", gap: 3 }}><Eye size={10} /> Ansehen</Link>
+                <Link href={`/listing/${l.id}`} style={{ padding: "4px 10px", borderRadius: 8, background: colors.warm, color: colors.muted, fontSize: 10, fontWeight: 700, textDecoration: "none", display: "inline-flex", alignItems: "center", gap: 3 }}><Eye size={10} /> Ansehen</Link>
               </div>
             </div>
           ))}

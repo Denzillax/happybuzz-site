@@ -42,12 +42,12 @@ export function AdminShell({ admin }) {
             const on = tab === n.key;
             return (
               <button key={n.key} onClick={() => { setTab(n.key); setSearch(""); }} style={{
-                display: "flex", alignItems: "center", gap: 11, padding: "11px 12px", borderRadius: 12, border: "none", cursor: "pointer",
+                display: "flex", alignItems: "center", gap: 11, padding: "10px 12px", borderRadius: 6, border: "none", cursor: "pointer",
                 fontFamily: fonts.body, fontSize: 13, fontWeight: on ? 700 : 500, textAlign: "left",
-                background: on ? "rgba(255,255,255,.08)" : "transparent",
-                color: on ? "#fff" : "rgba(255,255,255,.6)",
-                borderLeft: on ? `3px solid ${colors.yellow}` : "3px solid transparent",
-                transition: "background .12s",
+                // Gewählt: helle Fläche mit dunkler Schrift (Denis 09.12.2026: kein runder Kasten mit gelbem Strich mehr)
+                background: on ? "#fff" : "transparent",
+                color: on ? "#191615" : "rgba(255,255,255,.66)",
+                transition: "background .12s, color .12s",
               }}>
                 <n.Icon size={17} strokeWidth={2} />
                 <span style={{ flex: 1 }}>{n.label}</span>
@@ -72,14 +72,14 @@ export function AdminShell({ admin }) {
           <h1 style={{ fontSize: 22, fontWeight: 800, fontFamily: fonts.head, margin: 0 }}>{pageTitle}</h1>
           <div style={{ flex: 1 }} />
           {(tab === "users" || tab === "listings" || tab === "orders" || tab === "invoices" || tab === "emails" || tab === "audit") && (
-            <div style={{ display: "flex", alignItems: "center", gap: 8, background: colors.cream, borderRadius: 999, padding: "8px 15px", minWidth: 220 }}>
+            <div style={{ display: "flex", alignItems: "center", gap: 8, background: colors.cream, borderRadius: 8, padding: "8px 15px", minWidth: 220 }}>
               <Search size={15} color={colors.muted} />
               <input className="pille-input" value={search} onChange={e => setSearch(e.target.value)} placeholder={tab === "users" ? "Benutzer suchen..." : tab === "listings" ? "Inserate suchen..." : tab === "orders" ? "BEE-Nummer, Artikel oder Name..." : tab === "emails" ? "Empfänger, Betreff oder Template..." : tab === "audit" ? "Aktion oder Ziel suchen..." : "Nummer (BEE/FEE) oder Name..."}
                 style={{ flex: 1, border: "none", background: "transparent", outline: "none", fontSize: 13, fontFamily: fonts.body, color: colors.dark }} />
             </div>
           )}
           {(tab === "orders" || tab === "invoices" || tab === "users") && (
-            <button onClick={exportCurrent} style={{ display: "inline-flex", alignItems: "center", gap: 7, background: colors.cream, color: colors.dark, border: `1px solid ${colors.border}`, borderRadius: 999, padding: "8px 14px", fontSize: 12, fontWeight: 600, cursor: "pointer", fontFamily: fonts.body }}>
+            <button onClick={exportCurrent} style={{ display: "inline-flex", alignItems: "center", gap: 7, background: colors.cream, color: colors.dark, border: `1px solid ${colors.border}`, borderRadius: 8, padding: "8px 14px", fontSize: 12, fontWeight: 600, cursor: "pointer", fontFamily: fonts.body }}>
               <Download size={14} /> CSV
             </button>
           )}

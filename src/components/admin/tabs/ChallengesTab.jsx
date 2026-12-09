@@ -85,7 +85,7 @@ export function ChallengesTab({ admin }) {
         {[["aktiv", "Aktuelle"], ["vorlagen", "Vorlagen (wöchentlich)"], ["vergangene", "Vergangene"]].map(([k, l]) => (
           <button key={k} onClick={() => setFilter(k)} style={modPill(filter === k)}>{l}</button>
         ))}
-        <button onClick={() => setShowForm(s => !s)} style={{ marginLeft: "auto", display: "inline-flex", alignItems: "center", gap: 6, padding: "8px 14px", borderRadius: 12, border: "none", background: colors.teal, color: "#fff", fontSize: 12, fontWeight: 700, cursor: "pointer" }}>
+        <button onClick={() => setShowForm(s => !s)} style={{ marginLeft: "auto", display: "inline-flex", alignItems: "center", gap: 6, padding: "8px 14px", borderRadius: 8, border: "none", background: "#F4C03F", color: "#191615", fontSize: 12, fontWeight: 700, cursor: "pointer" }}>
           <Plus size={13} /> Neue Challenge
         </button>
       </div>
@@ -122,7 +122,7 @@ export function ChallengesTab({ admin }) {
             <div><p style={bcFieldLabel}>Bis</p><input style={bcInput} type="date" value={f.ends_at} onChange={e => set("ends_at", e.target.value)} /></div>
           </>)}
           <div style={{ gridColumn: "1 / -1" }}>
-            <button onClick={submit} style={{ padding: "9px 18px", borderRadius: 12, border: "none", background: colors.teal, color: "#fff", fontSize: 12.5, fontWeight: 700, cursor: "pointer" }}>
+            <button onClick={submit} style={{ padding: "9px 18px", borderRadius: 8, border: "none", background: "#F4C03F", color: "#191615", fontSize: 12.5, fontWeight: 700, cursor: "pointer" }}>
               {editId ? "Vorlage speichern" : "Anlegen"}
             </button>
           </div>
@@ -159,22 +159,22 @@ export function ChallengesTab({ admin }) {
                   {c.is_template ? <span style={{ display: "inline-flex", alignItems: "center", gap: 4 }}><Repeat size={11} /> wöchentlich</span> : `${fmtD(c.starts_at)} bis ${fmtD(c.ends_at)}`}
                 </td>
                 <td style={{ ...td, textAlign: "right" }}>{c.is_template ? "" : c.participants}</td>
-                <td style={{ ...td, textAlign: "center" }}>{c.active ? pill("#E8F5E9", "#2E7D32", "Aktiv") : pill("#F5F6F8", "#5B626C", "Aus")}</td>
+                <td style={{ ...td, textAlign: "center" }}>{c.active ? pill("#E7F3E4", "#3D6B3C", "Aktiv") : pill("#F5F6F8", "#5B626C", "Aus")}</td>
                 <td style={{ ...td, textAlign: "center" }}>
                   <div style={{ display: "flex", gap: 4, justifyContent: "center" }}>
                     {c.is_template && (
                       <button onClick={() => startEdit(c)} title="Vorlage bearbeiten (gilt ab nächster Woche)"
-                        style={{ padding: "4px 10px", borderRadius: 12, border: "none", background: "#E6F5F5", color: "#0B5E5C", fontSize: 10, fontWeight: 700, cursor: "pointer" }}>
+                        style={{ padding: "4px 10px", borderRadius: 8, border: "none", background: "#F5F6F8", color: "#191615", fontSize: 10, fontWeight: 700, cursor: "pointer" }}>
                         Bearbeiten
                       </button>
                     )}
                     <button onClick={() => toggleChallenge(c)} title={c.active ? "Deaktivieren" : "Aktivieren"}
-                      style={{ padding: "4px 10px", borderRadius: 12, border: "none", background: c.active ? "#FFF3E0" : "#E8F5E9", color: c.active ? "#E65100" : "#2E7D32", fontSize: 10, fontWeight: 700, cursor: "pointer", display: "inline-flex", alignItems: "center", gap: 3 }}>
+                      style={{ padding: "4px 10px", borderRadius: 8, border: "none", background: c.active ? "#FFF4D6" : "#E7F3E4", color: c.active ? "#8A5A00" : "#3D6B3C", fontSize: 10, fontWeight: 700, cursor: "pointer", display: "inline-flex", alignItems: "center", gap: 3 }}>
                       <Power size={10} /> {c.active ? "Aus" : "An"}
                     </button>
                     <button onClick={() => { if (confirm(`"${c.title}" wirklich löschen?${c.participants > 0 ? ` ${c.participants} Teilnahme(n) werden mitgelöscht (gutgeschriebene Pollen bleiben).` : ""}`)) deleteChallenge(c); }}
                       title="Löschen"
-                      style={{ padding: "4px 10px", borderRadius: 12, border: "none", background: "#FFEBEE", color: "#c62828", fontSize: 10, fontWeight: 700, cursor: "pointer", display: "inline-flex", alignItems: "center", gap: 3 }}>
+                      style={{ padding: "4px 10px", borderRadius: 8, border: "none", background: "#FDECEA", color: "#c62828", fontSize: 10, fontWeight: 700, cursor: "pointer", display: "inline-flex", alignItems: "center", gap: 3 }}>
                       <Trash2 size={10} /> Löschen
                     </button>
                   </div>
@@ -193,7 +193,7 @@ export function ChallengesTab({ admin }) {
                   <p style={{ margin: 0, fontSize: 13.5, fontWeight: 700 }}>{c.title} {c.featured && pill("#FFF5D8", "#5c4708", "Startseite")}</p>
                   {c.description && <p style={{ margin: "2px 0 0", fontSize: 11, color: colors.muted }}>{c.description}</p>}
                 </div>
-                {c.active ? pill("#E8F5E9", "#2E7D32", "Aktiv") : pill("#F5F6F8", "#5B626C", "Aus")}
+                {c.active ? pill("#E7F3E4", "#3D6B3C", "Aktiv") : pill("#F5F6F8", "#5B626C", "Aus")}
               </div>
               <div style={{ display: "flex", alignItems: "center", gap: 10, marginTop: 6, flexWrap: "wrap", fontSize: 12, color: colors.muted }}>
                 <span>{aLabel(c.target_action)}{c.category_id ? ` · ${catName(c.category_id)}` : ""}</span>
@@ -204,13 +204,13 @@ export function ChallengesTab({ admin }) {
               </div>
               <div style={{ display: "flex", gap: 6, marginTop: 8, flexWrap: "wrap" }}>
                 {c.is_template && (
-                  <button onClick={() => startEdit(c)} style={{ padding: "4px 10px", borderRadius: 12, border: "none", background: "#E6F5F5", color: "#0B5E5C", fontSize: 10, fontWeight: 700, cursor: "pointer" }}>Bearbeiten</button>
+                  <button onClick={() => startEdit(c)} style={{ padding: "4px 10px", borderRadius: 8, border: "none", background: "#F5F6F8", color: "#191615", fontSize: 10, fontWeight: 700, cursor: "pointer" }}>Bearbeiten</button>
                 )}
-                <button onClick={() => toggleChallenge(c)} style={{ padding: "4px 10px", borderRadius: 12, border: "none", background: c.active ? "#FFF3E0" : "#E8F5E9", color: c.active ? "#E65100" : "#2E7D32", fontSize: 10, fontWeight: 700, cursor: "pointer", display: "inline-flex", alignItems: "center", gap: 3 }}>
+                <button onClick={() => toggleChallenge(c)} style={{ padding: "4px 10px", borderRadius: 8, border: "none", background: c.active ? "#FFF4D6" : "#E7F3E4", color: c.active ? "#8A5A00" : "#3D6B3C", fontSize: 10, fontWeight: 700, cursor: "pointer", display: "inline-flex", alignItems: "center", gap: 3 }}>
                   <Power size={10} /> {c.active ? "Aus" : "An"}
                 </button>
                 <button onClick={() => { if (confirm(`"${c.title}" wirklich löschen?${c.participants > 0 ? ` ${c.participants} Teilnahme(n) werden mitgelöscht (gutgeschriebene Pollen bleiben).` : ""}`)) deleteChallenge(c); }}
-                  style={{ padding: "4px 10px", borderRadius: 12, border: "none", background: "#FFEBEE", color: "#c62828", fontSize: 10, fontWeight: 700, cursor: "pointer", display: "inline-flex", alignItems: "center", gap: 3 }}>
+                  style={{ padding: "4px 10px", borderRadius: 8, border: "none", background: "#FDECEA", color: "#c62828", fontSize: 10, fontWeight: 700, cursor: "pointer", display: "inline-flex", alignItems: "center", gap: 3 }}>
                   <Trash2 size={10} /> Löschen
                 </button>
               </div>

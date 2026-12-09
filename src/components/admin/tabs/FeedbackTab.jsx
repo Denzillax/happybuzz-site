@@ -8,18 +8,18 @@ import { pill } from "@/components/admin/adminStyles";
 
 // Typen aus dem Beta-Widget (BetaFeedback.jsx)
 const TYPE_META = {
-  bug:      { label: "Bug",      bg: "#FFEBEE", color: "#c62828" },
+  bug:      { label: "Bug",      bg: "#FDECEA", color: "#c62828" },
   feedback: { label: "Feedback", bg: "#FFF8E1", color: "#B07E09" },
-  idea:     { label: "Idee",     bg: "#E8F5E9", color: "#50804F" },
+  idea:     { label: "Idee",     bg: "#E7F3E4", color: "#50804F" },
   frage:    { label: "Frage",    bg: "#E9F2F6", color: "#4A7A8C" },
 };
 // ACHTUNG: die DB-Spalte hat einen CHECK auf ENGLISCHE Werte
 // (new/in_progress/resolved/wontfix). Die frueheren deutschen Schluessel
 // wurden vom CHECK still abgelehnt — das Dropdown war wirkungslos.
 const STATUS_META = {
-  new:         { label: "Neu",       bg: "#E3F2FD", color: "#1565C0" },
-  in_progress: { label: "In Arbeit", bg: "#FFF3E0", color: "#CD3800" },
-  resolved:    { label: "Erledigt",  bg: "#E8F5E9", color: "#2E7D32" },
+  new:         { label: "Neu",       bg: "#F5F6F8", color: "#191615" },
+  in_progress: { label: "In Arbeit", bg: "#FFF4D6", color: "#8A5A00" },
+  resolved:    { label: "Erledigt",  bg: "#E7F3E4", color: "#3D6B3C" },
   wontfix:     { label: "Verworfen", bg: "#F5F6F8", color: "#5B626C" },
 };
 // NULL/unbekannt (und Alt-Wert 'neu') gilt als "new"
@@ -83,7 +83,7 @@ export function FeedbackTab({ admin }) {
                 {pill(STATUS_META[st].bg, STATUS_META[st].color, STATUS_META[st].label)}
                 <div style={{ flex: 1 }} />
                 <select value={st} onChange={e => setFeedbackStatus(f.id, e.target.value)}
-                  style={{ border: `1px solid ${colors.border}`, borderRadius: 12, padding: "5px 8px", fontSize: 11, fontFamily: fonts.body, background: "#fff", cursor: "pointer", flexShrink: 0 }}>
+                  style={{ border: `1px solid ${colors.border}`, borderRadius: 8, padding: "5px 8px", fontSize: 11, fontFamily: fonts.body, background: "#fff", cursor: "pointer", flexShrink: 0 }}>
                   {Object.entries(STATUS_META).map(([k, m]) => <option key={k} value={k}>{m.label}</option>)}
                 </select>
               </div>
@@ -102,7 +102,7 @@ export function FeedbackTab({ admin }) {
                 {f.page_url && <> · Seite: <Link href={f.page_url} style={{ color: colors.teal, textDecoration: "none", fontWeight: 600 }}>{f.page_url}</Link></>}
                 {" · "}{fmtDate(f.created_at)}
                 {(f.browser_info || f.screen_size) && (
-                  <span style={{ display: "block", fontSize: 10, color: "#bbb", marginTop: 2, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                  <span style={{ display: "block", fontSize: 10, color: "#686E78", marginTop: 2, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
                     {f.screen_size ? `${f.screen_size} · ` : ""}{f.browser_info || ""}
                   </span>
                 )}
@@ -111,9 +111,9 @@ export function FeedbackTab({ admin }) {
               <div style={{ display: "flex", gap: 6, alignItems: "center" }}>
                 <input value={draft} onChange={e => setNoteDraft(p => ({ ...p, [f.id]: e.target.value }))}
                   placeholder="Admin-Notiz..."
-                  style={{ flex: 1, border: `1px solid ${colors.border}`, borderRadius: 12, padding: "6px 10px", fontSize: 12, fontFamily: fonts.body, outline: "none", background: "#fff", boxSizing: "border-box" }} />
+                  style={{ flex: 1, border: `1px solid ${colors.border}`, borderRadius: 8, padding: "6px 10px", fontSize: 12, fontFamily: fonts.body, outline: "none", background: "#fff", boxSizing: "border-box" }} />
                 <button onClick={() => saveFeedbackNote(f.id, draft)} disabled={!dirty}
-                  style={{ display: "inline-flex", alignItems: "center", gap: 5, padding: "6px 12px", borderRadius: 999, border: "none", background: dirty ? colors.dark : colors.cream, color: dirty ? "#fff" : colors.muted, fontSize: 11, fontWeight: 700, cursor: dirty ? "pointer" : "default", fontFamily: fonts.body, flexShrink: 0 }}>
+                  style={{ display: "inline-flex", alignItems: "center", gap: 5, padding: "6px 12px", borderRadius: 8, border: "none", background: dirty ? colors.dark : colors.cream, color: dirty ? "#fff" : colors.muted, fontSize: 11, fontWeight: 700, cursor: dirty ? "pointer" : "default", fontFamily: fonts.body, flexShrink: 0 }}>
                   <Save size={12} /> Speichern
                 </button>
               </div>

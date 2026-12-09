@@ -15,20 +15,20 @@ export function BroadcastForm({ admin, embedded = false }) {
         <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
           <div style={{ display: "inline-flex", background: colors.cream, borderRadius: 999, padding: 3 }}>
             {[["all", "Alle"], ["private", "Privat"], ["business", "Unternehmen"], ["selected", "Einzelne"]].map(([k, l]) => (
-              <button key={k} onClick={() => setBcSegment(k)} style={{ fontSize: 11, fontWeight: bcSegment === k ? 700 : 500, padding: "5px 13px", borderRadius: 999, border: "none", cursor: "pointer", fontFamily: fonts.body, background: bcSegment === k ? colors.dark : "transparent", color: bcSegment === k ? "#fff" : colors.muted }}>{l}</button>
+              <button key={k} onClick={() => setBcSegment(k)} style={{ fontSize: 11, fontWeight: bcSegment === k ? 700 : 500, padding: "5px 13px", borderRadius: 8, border: "none", cursor: "pointer", fontFamily: fonts.body, background: bcSegment === k ? colors.dark : "transparent", color: bcSegment === k ? "#fff" : colors.muted }}>{l}</button>
             ))}
           </div>
-          <span style={{ fontSize: 11, color: "#0B5E5C", fontWeight: 600 }}>geht an {bcEffectiveTargets.length} Nutzer{bcMode === "newsletter" && bcEffectiveTargets.length < bcTargets.length ? ` (${bcTargets.length - bcEffectiveTargets.length} ohne Newsletter-Erlaubnis übersprungen)` : ""}</span>
+          <span style={{ fontSize: 11, color: "#191615", fontWeight: 600 }}>geht an {bcEffectiveTargets.length} Nutzer{bcMode === "newsletter" && bcEffectiveTargets.length < bcTargets.length ? ` (${bcTargets.length - bcEffectiveTargets.length} ohne Newsletter-Erlaubnis übersprungen)` : ""}</span>
         </div>
         {bcSegment === "selected" && (
           <div style={{ marginTop: 8 }}>
             <input value={bcUserQuery} onChange={e => setBcUserQuery(e.target.value)} placeholder="Nutzer suchen…" style={{ ...bcInput, marginBottom: 6 }} />
-            <div style={{ maxHeight: 160, overflowY: "auto", border: `1px solid ${colors.border}`, borderRadius: 12 }}>
+            <div style={{ maxHeight: 160, overflowY: "auto", border: `1px solid ${colors.border}`, borderRadius: 8 }}>
               {users.filter(u => { const q = bcUserQuery.toLowerCase().trim(); return !q || (u.display_name || "").toLowerCase().includes(q) || (u.username || "").toLowerCase().includes(q); }).slice(0, 30).map(u => {
                 const on = bcUserIds.includes(u.id);
                 return (
                   <div key={u.id} onClick={() => setBcUserIds(prev => on ? prev.filter(id => id !== u.id) : [...prev, u.id])} style={{ display: "flex", alignItems: "center", gap: 9, padding: "7px 10px", cursor: "pointer", borderBottom: `1px solid ${colors.borderLt}`, background: on ? "#F3FAFA" : "transparent" }}>
-                    {on ? <CheckCircle size={16} color={colors.teal} /> : <span style={{ width: 16, height: 16, borderRadius: 12, border: "1.5px solid #ccc", flexShrink: 0 }} />}
+                    {on ? <CheckCircle size={16} color={colors.teal} /> : <span style={{ width: 16, height: 16, borderRadius: 8, border: "1.5px solid #ccc", flexShrink: 0 }} />}
                     <span style={{ fontSize: 12, color: colors.dark }}>{u.display_name || "—"} <span style={{ color: colors.muted }}>@{u.username || "—"}</span></span>
                   </div>
                 );
@@ -42,7 +42,7 @@ export function BroadcastForm({ admin, embedded = false }) {
         <div style={bcFieldLabel}>Art</div>
         <div style={{ display: "inline-flex", background: colors.cream, borderRadius: 999, padding: 3, marginBottom: 4 }}>
           {[["wichtig", "Wichtige Mitteilung"], ["newsletter", "Newsletter/Aktion"]].map(([k, l]) => (
-            <button key={k} onClick={() => setBcMode(k)} style={{ fontSize: 11, fontWeight: bcMode === k ? 700 : 500, padding: "5px 13px", borderRadius: 999, border: "none", cursor: "pointer", fontFamily: fonts.body, background: bcMode === k ? colors.dark : "transparent", color: bcMode === k ? "#fff" : colors.muted }}>{l}</button>
+            <button key={k} onClick={() => setBcMode(k)} style={{ fontSize: 11, fontWeight: bcMode === k ? 700 : 500, padding: "5px 13px", borderRadius: 8, border: "none", cursor: "pointer", fontFamily: fonts.body, background: bcMode === k ? colors.dark : "transparent", color: bcMode === k ? "#fff" : colors.muted }}>{l}</button>
           ))}
         </div>
         <div style={{ fontSize: 10.5, color: colors.muted, lineHeight: 1.5 }}>
@@ -74,10 +74,10 @@ export function BroadcastForm({ admin, embedded = false }) {
         <div style={bcFieldLabel}>Link (optional)</div>
         <input value={bcLink} onChange={e => setBcLink(e.target.value)} placeholder="/listings/new" style={bcInput} />
       </div>
-      <div style={{ border: "1px dashed #cfd8d8", borderRadius: 12, padding: "11px 12px", background: "#F7FBFB" }}>
-        <div style={{ fontSize: 9, fontWeight: 700, textTransform: "uppercase", letterSpacing: ".05em", color: "#0B5E5C", marginBottom: 7 }}>Vorschau in der Glocke</div>
+      <div style={{ border: "1px dashed #cfd8d8", borderRadius: 8, padding: "11px 12px", background: "#F7FBFB" }}>
+        <div style={{ fontSize: 9, fontWeight: 700, textTransform: "uppercase", letterSpacing: ".05em", color: "#191615", marginBottom: 7 }}>Vorschau in der Glocke</div>
         <div style={{ display: "flex", gap: 9, alignItems: "flex-start" }}>
-          <div style={{ width: 30, height: 30, borderRadius: 12, background: colors.yellowSoft, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}><Megaphone size={15} color={colors.dark} /></div>
+          <div style={{ width: 30, height: 30, borderRadius: 8, background: colors.yellowSoft, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}><Megaphone size={15} color={colors.dark} /></div>
           <div>
             <div style={{ fontSize: 12.5, fontWeight: 700, color: colors.dark }}>{bcTitle || "Titel der Ankündigung"}</div>
             <div style={{ fontSize: 11.5, color: colors.muted, lineHeight: 1.45 }}>{bcMessage || "Text der Ankündigung…"}</div>
@@ -85,7 +85,7 @@ export function BroadcastForm({ admin, embedded = false }) {
         </div>
       </div>
       {embedded && (
-        <button onClick={sendBroadcast} disabled={disabled} style={{ fontSize: 13, fontWeight: 700, color: "#fff", background: colors.teal, border: "none", borderRadius: 999, padding: "11px 0", cursor: disabled ? "default" : "pointer", fontFamily: fonts.body, opacity: disabled ? 0.5 : 1 }}>
+        <button onClick={sendBroadcast} disabled={disabled} style={{ fontSize: 13, fontWeight: 700, color: "#191615", background: "#F4C03F", border: "none", borderRadius: 8, padding: "11px 0", cursor: disabled ? "default" : "pointer", fontFamily: fonts.body, opacity: disabled ? 0.5 : 1 }}>
           {bcSending ? "Sende…" : `An ${bcEffectiveTargets.length} senden${bcEmail || bcPush ? ` (${["Glocke", bcEmail && "Mail", bcPush && "Push"].filter(Boolean).join("+")})` : ""}`}
         </button>
       )}
@@ -99,7 +99,7 @@ export function BroadcastComposer({ admin }) {
   const disabled = !bcTitle.trim() || !bcMessage.trim() || bcEffectiveTargets.length === 0 || bcSending;
   return (
     <div onClick={() => setBroadcastOpen(false)} style={{ position: "fixed", inset: 0, zIndex: 9998, background: "rgba(25,22,21,.45)", display: "flex", alignItems: "center", justifyContent: "center", padding: 20 }}>
-      <div onClick={e => e.stopPropagation()} style={{ width: 440, maxWidth: "100%", background: "#fff", borderRadius: 12, overflow: "hidden", boxShadow: "0 10px 40px rgba(0,0,0,.2)", maxHeight: "90vh", display: "flex", flexDirection: "column" }}>
+      <div onClick={e => e.stopPropagation()} style={{ width: 440, maxWidth: "100%", background: "#fff", borderRadius: 8, overflow: "hidden", boxShadow: "0 10px 40px rgba(0,0,0,.2)", maxHeight: "90vh", display: "flex", flexDirection: "column" }}>
         <div style={{ background: "#191615", padding: "14px 18px", display: "flex", alignItems: "center", gap: 9 }}>
           <Megaphone size={17} color={colors.yellow} />
           <span style={{ fontSize: 14, fontWeight: 700, color: "#fff" }}>Ankündigung senden</span>
@@ -108,8 +108,8 @@ export function BroadcastComposer({ admin }) {
           <BroadcastForm admin={admin} />
         </div>
         <div style={{ display: "flex", gap: 8, padding: "13px 18px", borderTop: `1px solid ${colors.borderLt}` }}>
-          <button onClick={() => setBroadcastOpen(false)} style={{ flex: 1, fontSize: 13, fontWeight: 600, color: colors.muted, background: colors.cream, border: "none", borderRadius: 999, padding: "10px 0", cursor: "pointer", fontFamily: fonts.body }}>Abbrechen</button>
-          <button onClick={sendBroadcast} disabled={disabled} style={{ flex: 1, fontSize: 13, fontWeight: 700, color: "#fff", background: colors.teal, border: "none", borderRadius: 999, padding: "10px 0", cursor: disabled ? "default" : "pointer", fontFamily: fonts.body, opacity: disabled ? 0.5 : 1 }}>{bcSending ? "Sende…" : `An ${bcEffectiveTargets.length} senden${bcEmail || bcPush ? ` (${["Glocke", bcEmail && "Mail", bcPush && "Push"].filter(Boolean).join("+")})` : ""}`}</button>
+          <button onClick={() => setBroadcastOpen(false)} style={{ flex: 1, fontSize: 13, fontWeight: 600, color: colors.muted, background: colors.cream, border: "none", borderRadius: 8, padding: "10px 0", cursor: "pointer", fontFamily: fonts.body }}>Abbrechen</button>
+          <button onClick={sendBroadcast} disabled={disabled} style={{ flex: 1, fontSize: 13, fontWeight: 700, color: "#191615", background: "#F4C03F", border: "none", borderRadius: 8, padding: "10px 0", cursor: disabled ? "default" : "pointer", fontFamily: fonts.body, opacity: disabled ? 0.5 : 1 }}>{bcSending ? "Sende…" : `An ${bcEffectiveTargets.length} senden${bcEmail || bcPush ? ` (${["Glocke", bcEmail && "Mail", bcPush && "Push"].filter(Boolean).join("+")})` : ""}`}</button>
         </div>
       </div>
     </div>
