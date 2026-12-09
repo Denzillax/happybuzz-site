@@ -1072,7 +1072,7 @@ export default function ListingDetail() {
               {l.status === "sold" && (
                 <div style={{ padding: "14px", borderRadius: radius.sm, background: colors.greenSoft, color: colors.green, fontSize: 14, fontWeight: 700, textAlign: "center" }}>
                   {l.listing_type === "auction" ? "Auktion beendet. Verkauft" : "Verkauft"}
-                  {auctionResult && user && auctionResult.winner === user.id && <div style={{ fontSize: 12, marginTop: 4 }}>Du hast die Auktion gewonnen! CHF {fmtPrice(auctionResult.price)}</div>}
+                  {auctionResult && user && auctionResult.winner === user.id && <div style={{ fontSize: 12, marginTop: 4 }}>Du hast die Auktion gewonnen. CHF {fmtPrice(auctionResult.price)}</div>}
                 </div>
               )}
               {l.status === "rented" && (
@@ -1622,7 +1622,7 @@ export default function ListingDetail() {
                       )}
                       {bookingSuccess && (
                         <div style={{ marginTop: 10, padding: 12, borderRadius: radius.sm, background: colors.greenSoft, textAlign: "center" }}>
-                          <p style={{ margin: 0, fontSize: 14, fontWeight: 700, color: colors.green }}>Anfrage gesendet!</p>
+                          <p style={{ margin: 0, fontSize: 14, fontWeight: 700, color: colors.green }}>Anfrage gesendet</p>
                           <p style={{ margin: "4px 0 0", fontSize: 12, color: colors.muted }}>Der Vermieter wird benachrichtigt und kann bestätigen.</p>
                           <Link href="/bookings" style={{ fontSize: 12, color: colors.blue }}>Zu meinen Buchungen</Link>
                         </div>
@@ -1673,7 +1673,7 @@ export default function ListingDetail() {
                       </button>
                       {bookingSuccess && (
                         <div style={{ marginTop: 10, padding: 12, borderRadius: radius.sm, background: colors.greenSoft, textAlign: "center" }}>
-                          <p style={{ margin: 0, fontSize: 14, fontWeight: 700, color: colors.green }}>Anfrage gesendet!</p>
+                          <p style={{ margin: 0, fontSize: 14, fontWeight: 700, color: colors.green }}>Anfrage gesendet</p>
                           <p style={{ margin: "4px 0 0", fontSize: 12, color: colors.muted }}>Der Anbieter wird benachrichtigt und bestätigt den Termin.</p>
                           <Link href="/bookings" style={{ fontSize: 12, color: colors.blue }}>Zu meinen Buchungen</Link>
                         </div>
@@ -1794,7 +1794,7 @@ export default function ListingDetail() {
                     <div style={{ position: "absolute", top: "100%", left: "50%", transform: "translateX(-50%)", zIndex: 201, marginTop: 4, background: "#fff", borderRadius: 8, boxShadow: "0 8px 30px rgba(0,0,0,.14)", border: `1px solid ${colors.borderLt}`, minWidth: 200, overflow: "hidden", padding: "4px 0" }}>
                       {item(<MessageCircle size={16} color="#25D366" />, "WhatsApp", () => { window.open(`https://wa.me/?text=${encodeURIComponent(txt)}`, "_blank"); setShowShare(false); })}
                       {item(<Mail size={16} color={colors.muted} />, "E-Mail", () => { window.location.href = `mailto:?subject=${encodeURIComponent(l?.title || "BEEDARO")}&body=${encodeURIComponent(txt)}`; setShowShare(false); })}
-                      {item(<Link2 size={16} color={colors.muted} />, shareCopied ? "Link kopiert!" : "Link kopieren", () => { navigator.clipboard.writeText(url); setShareCopied(true); setTimeout(() => setShareCopied(false), 1500); })}
+                      {item(<Link2 size={16} color={colors.muted} />, shareCopied ? "Link kopiert" : "Link kopieren", () => { navigator.clipboard.writeText(url); setShareCopied(true); setTimeout(() => setShareCopied(false), 1500); })}
                     </div>
                   </>
                 );

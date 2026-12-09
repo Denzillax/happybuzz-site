@@ -203,7 +203,7 @@ export default function FeesPage() {
                 </div>
                 <p style={{ margin: 0, padding: "8px 14px 12px", fontSize: 11, color: colors.muted }}>
                   {totalPending < MIN_INVOICE_CHF
-                    ? `Saldo unter CHF ${MIN_INVOICE_CHF}: wird noch nicht in Rechnung gestellt, sondern in den Folgemonat übertragen.`
+                    ? `Saldo unter CHF ${MIN_INVOICE_CHF}: wird in den Folgemonat übertragen und erst ab diesem Betrag verrechnet.`
                     : "Sammelrechnung wird am 1. des nächsten Monats automatisch erstellt."}
                 </p>
               </>
@@ -294,7 +294,7 @@ export default function FeesPage() {
                         {inv.status === "open" && (
                           <button onClick={() => handleMarkPaid(inv.id)} style={{ width: "100%", padding: "11px 16px", borderRadius: 8, border: `1.5px solid ${colors.border}`, background: colors.surface, color: colors.dark, fontSize: 13, fontWeight: 700, cursor: "pointer", fontFamily: fonts.body }}>Ich habe bezahlt</button>
                         )}
-                        {inv.status === "pending_payment" && <p style={{ margin: 0, fontSize: 12, color: "#191615", fontWeight: 600, textAlign: "center", padding: "8px 0" }}>Zahlung wird geprüft, danke!</p>}
+                        {inv.status === "pending_payment" && <p style={{ margin: 0, fontSize: 12, color: "#191615", fontWeight: 600, textAlign: "center", padding: "8px 0" }}>Zahlung wird geprüft. Danke.</p>}
                         {inv.status === "paid" && <p style={{ margin: 0, fontSize: 12, color: "#3D6B3C", fontWeight: 600, textAlign: "center", padding: "8px 0" }}>Bezahlt am {fmtDate(inv.paid_at)}</p>}
                       </div>
                     </div>

@@ -193,7 +193,7 @@ export default function HelpPage() {
         backgroundImage: `radial-gradient(${INK}0F 1px, transparent 1px)`, backgroundSize: "22px 22px",
       }}>
         <div style={{ maxWidth: 600, margin: "0 auto" }}>
-          <div style={{ fontFamily: MONO, fontSize: 12, fontWeight: 700, letterSpacing: ".16em", textTransform: "uppercase", color: PETROL, marginBottom: 12 }}>Hilfe-Katalog</div>
+          <div style={{ fontFamily: MONO, fontSize: 12, fontWeight: 700, letterSpacing: ".16em", textTransform: "uppercase", color: PETROL, marginBottom: 12 }}>Hilfe</div>
           <h1 style={{ fontSize: "clamp(28px, 4vw, 40px)", fontWeight: 700, fontFamily: HEAD, color: INK, margin: "0 0 8px", letterSpacing: "-0.02em", lineHeight: 1.05 }}>
             Wie können wir helfen?
           </h1>

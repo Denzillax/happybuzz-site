@@ -261,7 +261,7 @@ export default function HivePage() {
           <div className="hv-stand" style={{ "--hv-streifen": "#F8CA51" }}>
             <span className="hv-standkopf"><Droplets size={16} /> Nektar</span>
             <b className="hv-standzahl">{zahl(nektar)}</b>
-            <span className="hv-standtext">Gibt es für Challenges. Damit holst du dir Boosts und Abzeichen.</span>
+            <span className="hv-standtext">Gibt es für neue Level, Verkaufs-Meilensteine und 5-Sterne-Bewertungen. Damit holst du dir Boosts und Abzeichen.</span>
             <a href="#belohnungen" className="hv-knopf">Belohnungen ansehen</a>
           </div>
         </div>
@@ -272,7 +272,7 @@ export default function HivePage() {
           <div className="hv-erklaer-drei">
             <p><b>Pollen</b> sammelst du durch Aktivität: Inserate, Käufe, Logins, Challenges. Sie bestimmen dein Level. Ein höheres Level bringt das Abzeichen auf deinem Profil und ab Hive Builder einen Ranking-Boost für deine Inserate.</p>
             <p><b>Blüten</b> sind dein Bienenschutz-Beitrag aus Verkäufen. Sie zahlen aufs Level ein. Ohne Verkäufe ist 0 Blüten völlig normal.</p>
-            <p><b>Nektar</b> verdienst du über Challenges und gibst ihn im Katalog aus: Inserat-Boosts, bessere Sichtbarkeit, Abzeichen.</p>
+            <p><b>Nektar</b> bekommst du für neue Level, Verkaufs-Meilensteine, 5-Sterne-Bewertungen und eine hohe Bee-Rate. Du gibst ihn bei den Belohnungen aus: Inserat-Boosts, bessere Sichtbarkeit, Abzeichen.</p>
           </div>
         </details>
 
@@ -416,7 +416,7 @@ export default function HivePage() {
       {/* ── EINLÖSE-MODAL ── */}
       {redeemReward && (
         <div onClick={() => !redeeming && setRedeemReward(null)} style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,.5)", zIndex: 10000, display: "flex", alignItems: "center", justifyContent: "center", padding: 20 }}>
-          <div onClick={(e) => e.stopPropagation()} style={{ background: "#fff", borderRadius: 12, padding: "24px 26px", maxWidth: 380, width: "100%", fontFamily: fonts.body }}>
+          <div onClick={(e) => e.stopPropagation()} style={{ background: "#fff", borderRadius: 8, padding: "24px 26px", maxWidth: 380, width: "100%", fontFamily: fonts.body }}>
             <h3 style={{ margin: "0 0 4px", fontSize: 17, fontWeight: 800, color: colors.dark }}>{redeemReward.name} einlösen</h3>
             <p style={{ margin: "0 0 16px", fontSize: 13, color: colors.muted }}>
               <b style={{ color: "#A66700" }}>{redeemReward.cost} Nektar</b> ausgeben?{redeemReward.confirm ? ` ${redeemReward.confirm}` : ""}
@@ -428,7 +428,7 @@ export default function HivePage() {
                 <p style={{ fontSize: 13, color: colors.red, marginBottom: 14 }}>Du hast keine aktiven Inserate für diesen Boost.</p>
               ) : (
                 <select value={pickedListing || ""} onChange={(e) => setPickedListing(e.target.value)}
-                  style={{ width: "100%", padding: "11px 12px", borderRadius: 12, border: `1.5px solid ${colors.border}`, fontSize: 14, fontFamily: fonts.body, marginBottom: 14, background: "#fff", outline: "none" }}>
+                  style={{ width: "100%", padding: "11px 12px", borderRadius: 8, border: `1.5px solid ${colors.border}`, fontSize: 14, fontFamily: fonts.body, marginBottom: 14, background: "#fff", outline: "none" }}>
                   <option value="">Auf welches Inserat?</option>
                   {pickerListings.map((l) => <option key={l.id} value={l.id}>{l.title}</option>)}
                 </select>
@@ -437,10 +437,10 @@ export default function HivePage() {
             {redeemError && <p style={{ fontSize: 12, color: colors.red, margin: "0 0 12px" }}>{redeemError}</p>}
             <div style={{ display: "flex", gap: 10 }}>
               <button onClick={confirmRedeem} disabled={redeeming || (redeemReward.needsListing && (!pickerListings?.length || !pickedListing))}
-                style={{ flex: 1, padding: 13, borderRadius: 12, border: "none", background: colors.yellow, color: colors.dark, fontSize: 14, fontWeight: 800, fontFamily: fonts.body, cursor: "pointer", opacity: (redeeming || (redeemReward.needsListing && (!pickerListings?.length || !pickedListing))) ? 0.5 : 1 }}>
+                style={{ flex: 1, padding: 13, borderRadius: 8, border: "none", background: colors.yellow, color: colors.dark, fontSize: 14, fontWeight: 800, fontFamily: fonts.body, cursor: "pointer", opacity: (redeeming || (redeemReward.needsListing && (!pickerListings?.length || !pickedListing))) ? 0.5 : 1 }}>
                 {redeeming ? "Einlösen…" : "Einlösen"}
               </button>
-              <button onClick={() => setRedeemReward(null)} disabled={redeeming} style={{ padding: "13px 18px", borderRadius: 12, border: `1.5px solid ${colors.border}`, background: "#fff", color: colors.muted, fontSize: 13, cursor: "pointer", fontFamily: fonts.body }}>Abbrechen</button>
+              <button onClick={() => setRedeemReward(null)} disabled={redeeming} style={{ padding: "13px 18px", borderRadius: 8, border: `1.5px solid ${colors.border}`, background: "#fff", color: colors.muted, fontSize: 13, cursor: "pointer", fontFamily: fonts.body }}>Abbrechen</button>
             </div>
           </div>
         </div>

@@ -25,7 +25,7 @@ const TYPES = [
 ];
 
 const STEPS_SELL = [
-  { icon: Camera, num: "01", title: "Fotografieren", desc: "Mach ein paar Fotos von deinem Artikel. Das Hauptbild entscheidet. Mach es gut." },
+  { icon: Camera, num: "01", title: "Fotografieren", desc: "Mach ein paar Fotos von deinem Artikel. Das Hauptbild sehen Käufer zuerst, nimm dafür dein bestes." },
   { icon: Tag, num: "02", title: "Inserieren", desc: "Titel, Beschreibung, Kategorie und Preis. Wähle Festpreis, Auktion, Miete, Service oder Gratis." },
   { icon: ShieldCheck, num: "03", title: "Freigabe", desc: "Eine automatische Prüfung schaut auf Text und Bilder. Unauffällige Inserate sind meist in unter einer Minute online, nur Auffälliges sehen wir uns von Hand an." },
   { icon: ShoppingBag, num: "04", title: "Verkaufen", desc: "Jemand kauft, bietet oder bucht. Du wirst sofort benachrichtigt." },
@@ -96,7 +96,7 @@ export default function HowItWorksPage() {
         backgroundImage: `radial-gradient(${INK}0F 1px, transparent 1px)`, backgroundSize: "22px 22px",
       }}>
         <div style={{ maxWidth: 640, margin: "0 auto" }}>
-          <Eyebrow>№ 00 · Handbuch</Eyebrow>
+          <Eyebrow>Handbuch</Eyebrow>
           <h1 style={{ fontSize: "clamp(34px, 5vw, 52px)", fontWeight: 700, fontFamily: HEAD, margin: "0 0 14px", letterSpacing: "-0.02em", lineHeight: 1.02, position: "relative", zIndex: 0 }}>
             So funktioniert{" "}
             BEEDARO
@@ -157,7 +157,7 @@ export default function HowItWorksPage() {
         <div style={{ padding: 30, borderRadius: 8, background: "#fff", border: "1px solid #E5E8EC", margin: "40px 0", position: "relative" }}>
           <img src="/badge-cutting-prices.png" alt="Cutting Prices, Saving Flowers" className="fee-stamp" />
           <Eyebrow>Gebührenmodell</Eyebrow>
-          <h2 style={{ fontSize: "clamp(20px, 2.6vw, 26px)", fontWeight: 700, fontFamily: HEAD, margin: "0 0 12px", letterSpacing: "-0.01em" }}>Die Bee-Rate: deine Gebühr, deine Wahl</h2>
+          <h2 style={{ fontSize: "clamp(20px, 2.6vw, 26px)", fontWeight: 700, fontFamily: HEAD, margin: "0 0 12px", letterSpacing: "-0.01em" }}>Die Bee-Rate: du wählst die Gebühr</h2>
           <p className="fee-intro" style={{ fontSize: 14, color: MUTED, lineHeight: 1.7, marginBottom: 20, maxWidth: 640 }}>
             Inserieren ist gratis. Erst bei erfolgreichem Verkauf fällt die selbst gewählte Bee-Rate an.
             Du entscheidest, wie viel du beiträgst. Das bestimmt auch, wie weit oben dein Inserat erscheint.
@@ -198,7 +198,7 @@ export default function HowItWorksPage() {
 
         {/* ── CTA ── */}
         <div style={{ textAlign: "center", marginTop: 52 }}>
-          <h2 style={{ fontSize: "clamp(24px, 3.4vw, 32px)", fontWeight: 700, fontFamily: HEAD, margin: "0 0 10px", letterSpacing: "-0.01em" }}>Bereit?</h2>
+          <h2 style={{ fontSize: "clamp(24px, 3.4vw, 32px)", fontWeight: 700, fontFamily: HEAD, margin: "0 0 10px", letterSpacing: "-0.01em" }}>Loslegen</h2>
           <p style={{ fontSize: 15, color: MUTED, marginBottom: 24 }}>Dein Keller hat Inventar. Wir haben Käufer.</p>
           <div style={{ display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap" }}>
             <Link href="/listings/new" className="bd-btn" style={{

@@ -17,8 +17,8 @@ const BODY = "'Manrope', system-ui, sans-serif";
 
 const VALUES = [
   { icon: Heart, title: "Secondhand mit Haltung", desc: "Das meiste, was im Keller steht, funktioniert noch. Es fehlt nur jemand, der es braucht." },
-  { icon: Users, title: "Community First", desc: "Du wählst deine Gebühr selbst, und die Regeln stehen offen da. Kein Kleingedrucktes." },
-  { icon: Leaf, title: "Bee-Impact", desc: "20% jeder Gebühr fliessen in Schweizer Naturschutzprojekte. Kein Greenwashing, echte Projekte." },
+  { icon: Users, title: "Community First", desc: "Du wählst deine Gebühr selbst, und die Regeln stehen offen da." },
+  { icon: Leaf, title: "Bee-Impact", desc: "20% jeder Gebühr fliessen in Schweizer Naturschutzprojekte. Welche das sind, steht auf der Bee-Impact-Seite." },
   { icon: ShieldCheck, title: "Vertrauen & Sicherheit", desc: "Inserate werden geprüft, Konten lassen sich verifizieren, und nach jedem Handel bewertet ihr euch gegenseitig." },
 ];
 
@@ -56,7 +56,7 @@ export default function AboutPage() {
             zweiten Leben
           </h1>
           <p style={{ fontSize: "clamp(15px, 1.8vw, 18px)", color: MUTED, lineHeight: 1.6 }}>
-            Der Schweizer Marktplatz für Dinge mit Geschichte. Kaufen, verkaufen, mieten, buchen, verschenken. Und dabei Gutes tun.
+            Der Schweizer Marktplatz für Dinge mit Geschichte. Kaufen, verkaufen, mieten, buchen, verschenken.
           </p>
         </div>
       </div>
@@ -131,7 +131,7 @@ export default function AboutPage() {
             </div>
           </div>
           <div style={{ padding: "30px 28px", borderRadius: 8, background: SAND, border: "1px solid #E5E8EC" }}>
-            <div style={{ fontFamily: MONO, fontSize: 11, letterSpacing: ".08em", color: MUTED, marginBottom: 14, textTransform: "uppercase" }}>Differenzierung</div>
+            <div style={{ fontFamily: MONO, fontSize: 11, letterSpacing: ".08em", color: MUTED, marginBottom: 14, textTransform: "uppercase" }}>In einem Satz</div>
             <p style={{ fontFamily: HEAD, fontSize: "clamp(19px, 2.4vw, 24px)", fontWeight: 600, lineHeight: 1.3, margin: 0, color: INK, letterSpacing: "-0.01em" }}>
               Fünf Inserattypen, eine Gebühr, die du selbst wählst, und ein Teil davon für die Natur.
             </p>

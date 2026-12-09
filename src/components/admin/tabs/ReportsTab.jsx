@@ -22,7 +22,7 @@ export function ReportsTab({ admin }) {
         <div style={{ padding: 40, textAlign: "center" }}>
           <CheckCircle size={32} color={colors.green} style={{ marginBottom: 8 }} />
           <p style={{ fontSize: 14, fontWeight: 700, margin: "0 0 4px" }}>Keine Meldungen</p>
-          <p style={{ fontSize: 12, color: colors.muted, margin: 0 }}>Alles sauber!</p>
+          <p style={{ fontSize: 12, color: colors.muted, margin: 0 }}>Keine offenen Meldungen.</p>
         </div>
       ) : reports.map(r => {
         const st = normStatus(r);

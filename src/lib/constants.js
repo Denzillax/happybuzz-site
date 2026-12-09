@@ -74,7 +74,7 @@ export const FEE_TIERS = [
   { pct: 3,  tier: "fair",      dbTier: "starter",  label: "Fair",       desc: "Einstiegstarif" },
   { pct: 5,  tier: "supporter", dbTier: "basic",    label: "Supporter",  desc: "Solider Beitrag" },
   { pct: 7,  tier: "impact",    dbTier: "plus",     label: "Impact",     desc: "Empfohlen: Top-Platzierung + Badge" },
-  { pct: 10, tier: "hero",      dbTier: "pro",      label: "Bee Hero",   desc: "Maximale Power" },
+  { pct: 10, tier: "hero",      dbTier: "pro",      label: "Bee Hero",   desc: "Höchster Beitrag" },
 ];
 
 // Einzige Quelle der Wahrheit für die Standard-Bee-Rate.

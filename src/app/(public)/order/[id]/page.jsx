@@ -412,7 +412,7 @@ export default function OrderDetailPage() {
                 <CheckCircle size={20} color="#50804F" />
                 <div>
                   <div style={{ fontSize: 15, fontWeight: 700, color: "#50804F" }}>{finishedLabel}</div>
-                  <div style={{ fontSize: 13, color: "#50804F" }}>Fertig!</div>
+                  <div style={{ fontSize: 13, color: "#50804F" }}>Fertig</div>
                 </div>
               </div>
             )}

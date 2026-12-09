@@ -92,7 +92,7 @@ export default function PokerTisch() {
         </div>
 
         {/* Statuszeile */}
-        <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap", background: dran ? "#FFF6DB" : K.sand, border: `1px solid ${dran ? "#F0E3BC" : K.hairline}`, borderRadius: 12, padding: "10px 14px", marginBottom: 14, fontSize: 13.5 }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap", background: dran ? "#FFF6DB" : K.sand, border: `1px solid ${dran ? "#F0E3BC" : K.hairline}`, borderRadius: 8, padding: "10px 14px", marginBottom: 14, fontSize: 13.5 }}>
           {hand ? (
             <>
               <b>{PHASEN[hand.phase]}</b>
@@ -122,7 +122,7 @@ export default function PokerTisch() {
           {/* Plaetze */}
           <div style={{ display: "grid", gridTemplateColumns: `repeat(${Math.min(tisch.max_seats, 3)}, minmax(0, 1fr))`, gap: 10, marginBottom: 16 }}>
             {leer.map((p, i) => p ? (
-              <div key={i} style={{ background: p.am_zug ? "rgba(248,202,81,.22)" : "rgba(255,255,255,.08)", border: `1.5px solid ${p.am_zug ? K.honey : p.ich ? "rgba(255,255,255,.55)" : "rgba(255,255,255,.15)"}`, borderRadius: 12, padding: "9px 11px", opacity: p.gefoldet ? .5 : 1 }}>
+              <div key={i} style={{ background: p.am_zug ? "rgba(248,202,81,.22)" : "rgba(255,255,255,.08)", border: `1.5px solid ${p.am_zug ? K.honey : p.ich ? "rgba(255,255,255,.55)" : "rgba(255,255,255,.15)"}`, borderRadius: 8, padding: "9px 11px", opacity: p.gefoldet ? .5 : 1 }}>
                 <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
                   {p.dealer && <span title="Dealer" style={{ width: 18, height: 18, borderRadius: "50%", background: "#fff", color: K.ink, fontSize: 10, fontWeight: 900, display: "inline-flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>D</span>}
                   <span style={{ fontSize: 13, fontWeight: 800, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", flex: 1 }}>{p.ich ? "Du" : p.name}</span>
@@ -135,7 +135,7 @@ export default function PokerTisch() {
                 </div>
               </div>
             ) : (
-              <div key={i} style={{ border: "1.5px dashed rgba(255,255,255,.25)", borderRadius: 12, padding: "9px 11px", fontSize: 12, color: "rgba(255,255,255,.5)" }}>Platz {i + 1} frei</div>
+              <div key={i} style={{ border: "1.5px dashed rgba(255,255,255,.25)", borderRadius: 8, padding: "9px 11px", fontSize: 12, color: "rgba(255,255,255,.5)" }}>Platz {i + 1} frei</div>
             ))}
           </div>
 
@@ -166,7 +166,7 @@ export default function PokerTisch() {
 
         {/* Aktionen */}
         {dran && (
-          <div style={{ marginTop: 14, background: K.sand, border: `1px solid ${K.hairline}`, borderRadius: 12, padding: "12px 14px" }}>
+          <div style={{ marginTop: 14, background: K.sand, border: `1px solid ${K.hairline}`, borderRadius: 8, padding: "12px 14px" }}>
             <div style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }}>
               <button type="button" disabled={busy} onClick={() => rpc("poker_aktion", { p_tisch: id, p_aktion: "fold" })} style={{ padding: "10px 16px", borderRadius: 999, border: `1.5px solid ${K.hairline}`, background: "#fff", color: "#c62828", fontSize: 13.5, fontWeight: 800, fontFamily: fonts.body, cursor: "pointer" }}>Passen</button>
               {toCall === 0
@@ -175,7 +175,7 @@ export default function PokerTisch() {
               {maxRaise > minRaise && (
                 <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
                   <input type="number" value={raise} onChange={(e) => setRaise(e.target.value)} min={minRaise} max={maxRaise} placeholder={`auf ${minRaise}`}
-                    style={{ width: 96, padding: "9px 10px", borderRadius: 12, border: `1.5px solid ${K.hairline}`, fontSize: 13.5, fontFamily: fonts.body, background: "#fff" }} />
+                    style={{ width: 96, padding: "9px 10px", borderRadius: 8, border: `1.5px solid ${K.hairline}`, fontSize: 13.5, fontFamily: fonts.body, background: "#fff" }} />
                   <button type="button" disabled={busy || !(raiseWert >= minRaise && raiseWert <= maxRaise)} onClick={() => rpc("poker_aktion", { p_tisch: id, p_aktion: "raise", p_betrag: raiseWert })}
                     style={{ padding: "10px 16px", borderRadius: 999, border: "none", background: K.petrol, color: "#fff", fontSize: 13.5, fontWeight: 800, fontFamily: fonts.body, cursor: "pointer", opacity: raiseWert >= minRaise && raiseWert <= maxRaise ? 1 : .5 }}>Erhöhen auf</button>
                   {[minRaise, Math.min(maxRaise, Math.max(minRaise, hand.pot)), Math.min(maxRaise, Math.max(minRaise, hand.pot * 2))].filter((v, i, a) => a.indexOf(v) === i && v < maxRaise).map(v => (
@@ -192,7 +192,7 @@ export default function PokerTisch() {
 
         {/* Letzte Hand */}
         {letzte_hand?.ergebnis && (
-          <div style={{ marginTop: 16, border: `1px solid ${K.hairline}`, borderRadius: 12, padding: "12px 14px" }}>
+          <div style={{ marginTop: 16, border: `1px solid ${K.hairline}`, borderRadius: 8, padding: "12px 14px" }}>
             <p style={{ margin: "0 0 8px", fontSize: 12, fontWeight: 800, textTransform: "uppercase", letterSpacing: ".04em", color: colors.muted }}>Hand {letzte_hand.nr}: Ergebnis</p>
             <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
               {letzte_hand.ergebnis.map((e, i) => (

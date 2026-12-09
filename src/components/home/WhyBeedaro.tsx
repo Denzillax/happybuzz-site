@@ -9,7 +9,7 @@ const usps = [
   {
     icon: Percent,
     title: 'Ab 3% Gebühr',
-    description: 'Unter CHF 20 verkaufst du gebührenfrei. Darüber ab 3%, nur bei Erfolg. Kein Abo, keine versteckten Kosten.',
+    description: 'Unter CHF 20 verkaufst du gebührenfrei. Darüber ab 3%, und nur wenn du verkaufst. Ein Abo gibt es nicht.',
     accent: '#C99A1E', tint: '#FBF1D2', href: '/how-it-works',
   },
   {
@@ -27,7 +27,7 @@ const usps = [
   {
     icon: ShieldCheck,
     title: 'Sicher & Lokal',
-    description: 'Schweizer Plattform, Schweizer Daten. Sichere Kommunikation direkt über BEEDARO.',
+    description: 'Schweizer Plattform, Schweizer Daten. Chat, Bestellung und Bewertung laufen über BEEDARO.',
     accent: '#191615', tint: '#F5F6F8', href: '/about',
   },
 ]

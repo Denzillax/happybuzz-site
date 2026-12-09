@@ -123,7 +123,7 @@ export default function Pollenpfad({ pollen, onPollen }) {
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(150px, 1fr))", gap: 8, marginBottom: 12 }}>
             {WEGE.map(w => (
               <button key={w.key} type="button" disabled={busy} onClick={() => schritt(w.key)}
-                style={{ textAlign: "left", padding: "10px 12px", borderRadius: 12, border: `1.5px solid ${K.hairline}`, background: "#fff", cursor: "pointer", fontFamily: fonts.body }}>
+                style={{ textAlign: "left", padding: "10px 12px", borderRadius: 8, border: `1.5px solid ${K.hairline}`, background: "#fff", cursor: "pointer", fontFamily: fonts.body }}>
                 <span style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 13.5, fontWeight: 800, color: K.ink }}><w.Icon size={15} color={w.farbe} /> {w.name}</span>
                 <span style={{ display: "block", marginTop: 3, fontSize: 11.5, color: colors.muted }}>{w.info}</span>
               </button>

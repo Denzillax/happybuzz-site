@@ -292,7 +292,7 @@ export default function AuthPage() {
 
     "forgot-sent": () => <div style={{ textAlign:"center", padding:"16px 0" }}>
       <MailOpen/>
-      <h2 style={{ fontSize:21, fontWeight:700, fontFamily:"'General Sans','Manrope',sans-serif", color:K.ink, marginTop:12, marginBottom:8 }}>E-Mail gesendet!</h2>
+      <h2 style={{ fontSize:21, fontWeight:700, fontFamily:"'General Sans','Manrope',sans-serif", color:K.ink, marginTop:12, marginBottom:8 }}>E-Mail gesendet</h2>
       <p style={{ fontSize:14, color:C.muted, lineHeight:1.6, marginBottom:24 }}>Wir haben einen Link an <strong style={{ color:C.dark }}>{email}</strong> gesendet. Prüfe dein Postfach.</p>
       <Btn onClick={()=>switchView("login")} secondary>Zurück zum Login</Btn>
       <p style={{ fontSize:13, color:C.muted, marginTop:16 }}>Keine E-Mail? Prüfe deinen Spam-Ordner.</p>

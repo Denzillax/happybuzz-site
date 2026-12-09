@@ -15,7 +15,7 @@ export default function AuthCallback() {
         if (error) throw error;
 
         if (session) {
-          setStatus("Erfolgreich! Du wirst weitergeleitet...");
+          setStatus("Erfolgreich. Du wirst weitergeleitet...");
           // Kurz warten damit der User die Nachricht sieht
           setTimeout(() => {
             window.location.href = "/";
