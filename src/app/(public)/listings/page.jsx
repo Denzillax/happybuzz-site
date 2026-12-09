@@ -390,13 +390,13 @@ export default function ListingsPage() {
                       style={{ cursor: "pointer", accentColor: colors.yellow }} />
                   </th>
                   <th style={colHead}>Artikel</th>
-                  <th style={colHead}>Erstellt</th>
+                  <th className="ml-breit" style={colHead}>Erstellt</th>
                   <th style={{ ...colHead, textAlign: "right" }}>Preis</th>
                   <th style={{ ...colHead, textAlign: "center" }}>Aufrufe</th>
                   <th style={{ ...colHead, textAlign: "center" }}>Favoriten</th>
                   <th style={{ ...colHead, textAlign: "center" }}>Gebote</th>
                   <th style={colHead}>Status</th>
-                  <th style={{ ...colHead, width: 120, textAlign: "center" }}>Aktionen</th>
+                  <th style={{ ...colHead, textAlign: "right", paddingRight: 16, whiteSpace: "nowrap" }}>Aktionen</th>
                 </tr>
               </thead>
               <tbody>
@@ -421,7 +421,7 @@ export default function ListingsPage() {
                             {l.cover_image ? <img src={l.cover_image} alt="" style={{ width: "100%", height: "100%", objectFit: "cover" }} /> : <Package size={20} color={colors.mutedLt} />}
                           </div>
                           <div style={{ minWidth: 0 }}>
-                            <Link href={`/listing/${l.id}`} style={{ fontSize: 14, fontWeight: 700, color: colors.blue, textDecoration: "none", display: "block", marginBottom: 2, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis", maxWidth: 220 }}>{l.title}</Link>
+                            <Link href={`/listing/${l.id}`} style={{ fontSize: 14, fontWeight: 700, color: colors.dark, textDecoration: "none", display: "block", marginBottom: 2, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis", maxWidth: 220 }}>{l.title}</Link>
                             <div style={{ fontSize: 11, color: colors.muted }}><TypeBadge type={l.listing_type} /></div>
                             {l.status === "draft" && l.review_reason && <div style={{ fontSize: 11, color: "#c62828", marginTop: 3, maxWidth: 220, whiteSpace: "normal", lineHeight: 1.3 }}>Abgelehnt: {l.review_reason}</div>}
                             {l.status === "scheduled" && l.publish_at && (
@@ -439,7 +439,7 @@ export default function ListingsPage() {
                         </div>
                       </td>
                       {/* Erstellt */}
-                      <td style={{ padding: "14px 10px", verticalAlign: "middle" }}>
+                      <td className="ml-breit" style={{ padding: "14px 10px", verticalAlign: "middle" }}>
                         <div style={{ fontSize: 13, color: colors.muted }}>{fmtDate(l.created_at)}</div>
                       </td>
                       {/* Preis */}
@@ -458,7 +458,7 @@ export default function ListingsPage() {
                       </td>
                       {/* Favoriten */}
                       <td style={{ padding: "14px 10px", textAlign: "center", verticalAlign: "middle" }}>
-                        <div style={{ display: "inline-flex", alignItems: "center", gap: 4, color: l.favorite_count > 0 ? colors.yellow : colors.muted, fontSize: 13 }}>
+                        <div style={{ display: "inline-flex", alignItems: "center", gap: 4, color: l.favorite_count > 0 ? "#C62828" : colors.muted, fontSize: 13 }}>
                           <Heart size={14} fill={l.favorite_count > 0 ? "#C62828" : "none"} /> {l.favorite_count || 0}
                         </div>
                       </td>
@@ -492,12 +492,12 @@ export default function ListingsPage() {
                         })()}
                       </td>
                       {/* Actions — Icon-Only mit Hover-Tooltip */}
-                      <td style={{ padding: "14px 6px", verticalAlign: "middle" }}>
-                        <div style={{ display: "flex", gap: 6, alignItems: "center", justifyContent: "center" }}>
+                      <td style={{ padding: "14px 16px 14px 6px", verticalAlign: "middle", whiteSpace: "nowrap" }}>
+                        <div style={{ display: "flex", gap: 6, alignItems: "center", justifyContent: "flex-end" }}>
                           {/* Bearbeiten — immer sichtbar */}
                           <Link href={`/listings/${l.id}`} title="Bearbeiten" style={{
-                            width: 32, height: 32, borderRadius: 8, display: "inline-flex", alignItems: "center", justifyContent: "center",
-                            color: colors.blue, background: `${colors.blue}10`, border: "none", textDecoration: "none", transition: "all .15s",
+                            width: 30, height: 30, borderRadius: 8, display: "inline-flex", alignItems: "center", justifyContent: "center",
+                            color: colors.dark, background: "#F5F6F8", border: "none", textDecoration: "none", transition: "all .15s",
                           }}
                             onMouseEnter={e => e.currentTarget.style.background = `${colors.blue}20`}
                             onMouseLeave={e => e.currentTarget.style.background = `${colors.blue}10`}>
@@ -505,8 +505,8 @@ export default function ListingsPage() {
                           </Link>
                           {/* Ähnliches Inserat erstellen (Duplikat als Vorlage) */}
                           <Link href={`/listings/new?duplicate=${l.id}`} title="Ähnliches Inserat erstellen" style={{
-                            width: 32, height: 32, borderRadius: 8, display: "inline-flex", alignItems: "center", justifyContent: "center",
-                            color: colors.teal, background: `${colors.teal}10`, border: "none", textDecoration: "none", transition: "all .15s",
+                            width: 30, height: 30, borderRadius: 8, display: "inline-flex", alignItems: "center", justifyContent: "center",
+                            color: colors.dark, background: "#F5F6F8", border: "none", textDecoration: "none", transition: "all .15s",
                           }}
                             onMouseEnter={e => e.currentTarget.style.background = `${colors.teal}20`}
                             onMouseLeave={e => e.currentTarget.style.background = `${colors.teal}10`}>
@@ -514,8 +514,8 @@ export default function ListingsPage() {
                           </Link>
                           {/* Statistik */}
                           <button onClick={() => openStats(l)} title="Statistik" style={{
-                            width: 32, height: 32, borderRadius: 8, display: "inline-flex", alignItems: "center", justifyContent: "center",
-                            color: colors.muted, background: colors.cream, border: "none", cursor: "pointer", transition: "all .15s",
+                            width: 30, height: 30, borderRadius: 8, display: "inline-flex", alignItems: "center", justifyContent: "center",
+                            color: colors.dark, background: "#F5F6F8", border: "none", cursor: "pointer", transition: "all .15s",
                           }}
                             onMouseEnter={e => e.currentTarget.style.background = colors.warm}
                             onMouseLeave={e => e.currentTarget.style.background = colors.cream}>
@@ -525,8 +525,8 @@ export default function ListingsPage() {
                           {l.status === "active" && (
                             <div style={{ position: "relative" }}>
                               <button onClick={() => setBoostMenuFor(boostMenuFor === l.id ? null : l.id)} title="Boosten" style={{
-                                width: 32, height: 32, borderRadius: 8, display: "inline-flex", alignItems: "center", justifyContent: "center",
-                                color: "#A66700", background: "#E8A82014", border: "none", cursor: "pointer", transition: "all .15s",
+                                width: 30, height: 30, borderRadius: 8, display: "inline-flex", alignItems: "center", justifyContent: "center",
+                                color: colors.dark, background: "#F5F6F8", border: "none", cursor: "pointer", transition: "all .15s",
                               }}>
                                 <Rocket size={14} />
                               </button>
@@ -562,7 +562,7 @@ export default function ListingsPage() {
                             <button onClick={() => renew(l)} title="Verlängern (60 Tage neue Laufzeit)" style={{
                               height: 32, padding: "0 10px", borderRadius: 8, display: "inline-flex", alignItems: "center", gap: 5,
                               border: "none", cursor: "pointer", fontFamily: fonts.body, fontSize: 11, fontWeight: 700,
-                              color: "#fff", background: K.petrol, transition: "all .15s",
+                              color: colors.dark, background: K.honey, transition: "all .15s",
                             }}
                               onMouseEnter={e => e.currentTarget.style.opacity = "0.85"}
                               onMouseLeave={e => e.currentTarget.style.opacity = "1"}>
@@ -571,10 +571,10 @@ export default function ListingsPage() {
                           )}
                           {(l.status === "active" || l.status === "paused") && !(l.status === "active" && l.listing_type === "auction" && bidCounts[l.id]?.count > 0) && (
                             <button onClick={() => togglePause(l)} title={l.status === "paused" ? "Aktivieren" : "Pausieren"} style={{
-                              width: 32, height: 32, borderRadius: 8, display: "inline-flex", alignItems: "center", justifyContent: "center",
+                              width: 30, height: 30, borderRadius: 8, display: "inline-flex", alignItems: "center", justifyContent: "center",
                               border: "none", cursor: "pointer", fontFamily: fonts.body, transition: "all .15s",
-                              color: l.status === "paused" ? "#2E7D32" : "#E65100",
-                              background: l.status === "paused" ? "#E8F5E910" : "#FFF3E0",
+                              color: colors.dark,
+                              background: "#F5F6F8",
                             }}
                               onMouseEnter={e => e.currentTarget.style.opacity = "0.7"}
                               onMouseLeave={e => e.currentTarget.style.opacity = "1"}>
@@ -599,10 +599,10 @@ export default function ListingsPage() {
                                 title={hasBids ? "Kann nicht gelöscht werden (aktive Gebote)" : "Löschen"}
                                 disabled={hasBids}
                                 style={{
-                                  width: 32, height: 32, borderRadius: 8, display: "inline-flex", alignItems: "center", justifyContent: "center",
+                                  width: 30, height: 30, borderRadius: 8, display: "inline-flex", alignItems: "center", justifyContent: "center",
                                   border: "none", fontFamily: fonts.body, transition: "all .15s",
                                   color: hasBids ? colors.borderLt : "#c62828",
-                                  background: hasBids ? "transparent" : "#FFEBEE",
+                                  background: hasBids ? "transparent" : "#F5F6F8",
                                   cursor: hasBids ? "not-allowed" : "pointer",
                                   opacity: hasBids ? 0.5 : 1,
                                 }}

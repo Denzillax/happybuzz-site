@@ -353,6 +353,9 @@ input:focus, textarea:focus, select:focus {
 @media (max-width: 768px) { .nektar-badge .nektar-level-name { display: none !important; } }
 .ml-cards { display: none; }
 @media (max-width: 768px) { .ml-table { display: none; } .ml-cards { display: block; } }
+/* Meine Inserate am Desktop: unter 1400 px fällt die Spalte Erstellt weg, sonst wird die Aktionsspalte abgeschnitten. Scrollen als Notnagel. */
+.ml-table { overflow-x: auto; }
+@media (max-width: 1400px) { .ml-breit { display: none; } }
 .featured-sellers-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
 @media (max-width: 1024px) { .featured-sellers-grid { grid-template-columns: repeat(2, 1fr) !important; } }
 @media (max-width: 600px) { .featured-sellers-grid { grid-template-columns: 1fr !important; } }
