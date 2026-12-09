@@ -631,9 +631,12 @@ export default function ListingsPage() {
                 const boost = myBoosts[l.id]?.[0];
                 // Einheitliche Zellen im 3er-Raster: gleich breit, zentriert,
                 // damit die Aktionsleiste auf dem Handy nicht zerfleddert.
-                const actBtn = { display: "inline-flex", alignItems: "center", justifyContent: "center", width: "100%", boxSizing: "border-box", gap: 5, padding: "9px 4px", borderRadius: 8, border: "1px solid #E5E8EC", background: "#fff", fontSize: 12, fontWeight: 700, fontFamily: fonts.body, cursor: "pointer", textDecoration: "none", color: colors.dark, whiteSpace: "nowrap" };
+                // Handy-Karte neu (Denis 09.12.2026: zu bunt, zu gestaucht). Zwei ruhige Hauptknöpfe in einer Reihe (Bearbeiten plus
+                // Verlängern oder Boosten), darunter die Nebenaktionen als leise Textknöpfe. Farbe nur noch: Gelb für Verlängern, Rot für Löschen.
+                const actBtn = { display: "inline-flex", alignItems: "center", justifyContent: "center", flex: "1 1 30%", boxSizing: "border-box", gap: 6, padding: "11px 10px", borderRadius: 8, border: "1px solid #E5E8EC", background: "#fff", color: colors.dark, fontSize: 13.5, fontWeight: 700, cursor: "pointer", fontFamily: fonts.body, textDecoration: "none", whiteSpace: "nowrap" };
+                const leise = { display: "inline-flex", alignItems: "center", gap: 5, order: 3, padding: "8px 0", marginRight: 4, border: "none", background: "none", color: colors.muted, fontSize: 12.5, fontWeight: 600, cursor: "pointer", fontFamily: fonts.body, textDecoration: "none", whiteSpace: "nowrap" };
                 return (
-                  <div key={l.id} className="fmt-zeile" style={{ "--fmt": TYP_STREIFEN[l.listing_type], padding: "14px 16px", borderBottom: `1px solid ${colors.borderLt}` }}>
+                  <div key={l.id} className="fmt-zeile" style={{ "--fmt": TYP_STREIFEN[l.listing_type], padding: "18px 16px 14px", borderBottom: `1px solid ${colors.borderLt}` }}>
                     <div style={{ display: "flex", gap: 12 }}>
                       <div style={{ width: 60, height: 60, borderRadius: 8, border: "1px solid #E5E8EC", background: colors.warm, overflow: "hidden", flexShrink: 0, display: "flex", alignItems: "center", justifyContent: "center" }}>
                         {l.cover_image ? <img src={l.cover_image} alt="" style={{ width: "100%", height: "100%", objectFit: "cover" }} /> : <Package size={22} color={colors.mutedLt} />}
@@ -648,7 +651,7 @@ export default function ListingsPage() {
                     </div>
 
                     {/* Meta */}
-                    <div style={{ display: "flex", alignItems: "center", gap: 14, marginTop: 10, flexWrap: "wrap", fontSize: 12.5 }}>
+                    <div style={{ display: "flex", alignItems: "center", gap: 16, marginTop: 14, flexWrap: "wrap", fontSize: 13 }}>
                       <span style={{ display: "inline-flex", alignItems: "center", gap: 4, color: st.color, fontWeight: 700 }}><StIcon size={14} /> {st.label}</span>
                       <span style={{ display: "inline-flex", alignItems: "center", gap: 4, color: colors.muted }}><Eye size={14} /> {l.view_count || 0}</span>
                       <span style={{ display: "inline-flex", alignItems: "center", gap: 4, color: l.favorite_count > 0 ? "#C62828" : colors.muted }}><Heart size={14} fill={l.favorite_count > 0 ? "#C62828" : "none"} /> {l.favorite_count || 0}</span>
@@ -669,16 +672,17 @@ export default function ListingsPage() {
                     )}
 
                     {/* Aktionen: festes 3er-Raster statt Flex-Wrap */}
-                    <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 8, marginTop: 12 }}>
-                      <Link href={`/listings/${l.id}`} title={l.listing_type === "auction" && bidCounts[l.id]?.count > 0 ? "Auktion hat Gebote: nur Nachtrag, Fotos dazu, Versand und Zahlung" : "Bearbeiten"} style={{ ...actBtn, color: colors.blue, borderColor: `${colors.blue}40` }}><Pencil size={14} /> {l.listing_type === "auction" && bidCounts[l.id]?.count > 0 ? "Eingeschränkt" : "Bearbeiten"}</Link>
-                      <Link href={`/listings/new?duplicate=${l.id}`} style={{ ...actBtn, color: colors.teal, borderColor: `${colors.teal}40` }}><Copy size={14} /> Ähnliches</Link>
-                      <button onClick={() => openStats(l)} style={actBtn}><BarChart3 size={14} /> Statistik</button>
+                    <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "4px 8px", marginTop: 16 }}>
+                      <span aria-hidden="true" style={{ flexBasis: "100%", height: 0, order: 2 }} />
+                      <Link href={`/listings/${l.id}`} title={l.listing_type === "auction" && bidCounts[l.id]?.count > 0 ? "Auktion hat Gebote: nur Nachtrag, Fotos dazu, Versand und Zahlung" : "Bearbeiten"} style={actBtn}><Pencil size={14} /> {l.listing_type === "auction" && bidCounts[l.id]?.count > 0 ? "Eingeschränkt" : "Bearbeiten"}</Link>
+                      <Link href={`/listings/new?duplicate=${l.id}`} style={leise}>Ähnliches</Link>
+                      <button onClick={() => openStats(l)} className="eckig" style={leise}>Statistik</button>
                       {isExpired(l) && l.listing_type !== "auction" && (
-                        <button onClick={() => renew(l)} style={{ ...actBtn, color: "#fff", background: K.petrol, borderColor: K.petrol }}><RefreshCw size={14} /> Verlängern</button>
+                        <button onClick={() => renew(l)} style={{ ...actBtn, background: K.honey, borderColor: K.honey, fontWeight: 800 }}><RefreshCw size={14} /> Verlängern</button>
                       )}
                       {l.status === "active" && (
-                        <div style={{ position: "relative", width: "100%" }}>
-                          <button onClick={() => setBoostMenuFor(boostMenuFor === l.id ? null : l.id)} style={{ ...actBtn, color: "#A66700", borderColor: "#E8A82055" }}><Rocket size={14} /> Boosten</button>
+                        <div style={isExpired(l) ? { position: "relative", order: 3, marginRight: 16 } : { position: "relative", flex: "1 1 30%", display: "flex" }}>
+                          <button onClick={() => setBoostMenuFor(boostMenuFor === l.id ? null : l.id)} className={isExpired(l) ? "eckig" : undefined} style={isExpired(l) ? { ...leise, marginRight: 0 } : actBtn}>{!isExpired(l) && <Rocket size={14} />} Boosten</button>
                           {boostMenuFor === l.id && (
                             <>
                               <div onClick={() => setBoostMenuFor(null)} style={{ position: "fixed", inset: 0, zIndex: 200 }} />
@@ -701,8 +705,8 @@ export default function ListingsPage() {
                       {(l.status === "active" || l.status === "paused") && (
                         <button onClick={() => togglePause(l)} disabled={l.status === "active" && l.listing_type === "auction" && bidCounts[l.id]?.count > 0}
                           title={l.status === "active" && l.listing_type === "auction" && bidCounts[l.id]?.count > 0 ? "Auktionen mit Geboten können nicht pausiert werden" : undefined}
-                          style={{ ...actBtn, color: l.status === "paused" ? "#2E7D32" : "#E65100", borderColor: l.status === "paused" ? "#2E7D3240" : "#E6510040", opacity: l.status === "active" && l.listing_type === "auction" && bidCounts[l.id]?.count > 0 ? .4 : 1 }}>
-                          {l.status === "paused" ? <><Play size={14} /> Aktivieren</> : <><Pause size={14} /> Pausieren</>}
+                          className="eckig" style={{ ...leise, opacity: l.status === "active" && l.listing_type === "auction" && bidCounts[l.id]?.count > 0 ? .4 : 1 }}>
+                          {l.status === "paused" ? "Aktivieren" : "Pausieren"}
                         </button>
                       )}
                       {l.status !== "sold" && l.status !== "rented" && (
@@ -712,7 +716,7 @@ export default function ListingsPage() {
                             <button onClick={() => setDeleteId(null)} style={actBtn}>Abbrechen</button>
                           </>
                         ) : (
-                          <button onClick={() => { if (!hasBids) setDeleteId(l.id); }} disabled={hasBids} style={{ ...actBtn, color: hasBids ? colors.mutedLt : "#c62828", borderColor: hasBids ? colors.borderLt : "#c6282840", opacity: hasBids ? 0.5 : 1, cursor: hasBids ? "not-allowed" : "pointer" }}><Trash2 size={14} /> Löschen</button>
+                          <button onClick={() => { if (!hasBids) setDeleteId(l.id); }} disabled={hasBids} className="eckig" style={{ ...leise, marginLeft: "auto", marginRight: 0, paddingRight: 0, color: hasBids ? colors.mutedLt : "#c62828", opacity: hasBids ? 0.5 : 1, cursor: hasBids ? "not-allowed" : "pointer" }}>Löschen</button>
                         )
                       )}
                     </div>
