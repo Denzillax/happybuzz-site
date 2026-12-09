@@ -69,7 +69,7 @@ export default function ImpactPage() {
           </div>
           <h1 style={{ fontSize: "clamp(34px, 5vw, 52px)", fontWeight: 700, fontFamily: HEAD, margin: "0 0 14px", letterSpacing: "-0.02em", lineHeight: 1.02, position: "relative", zIndex: 0 }}>
             Handeln, das{" "}
-            <span style={{ background: HONEY, color: INK, padding: "0 .1em", boxDecorationBreak: "clone", WebkitBoxDecorationBreak: "clone", position: "relative", zIndex: -1 }}>etwas zurückgibt</span>
+            etwas zurückgibt
           </h1>
           <p style={{ fontSize: "clamp(15px, 1.8vw, 18px)", color: MUTED, maxWidth: 540, margin: "0 auto", lineHeight: 1.6 }}>
             Von jeder Gebühr auf BEEDARO gehen 20 Prozent an Schweizer Naturschutzprojekte. Das passiert automatisch bei jedem Verkauf.

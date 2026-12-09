@@ -42,7 +42,7 @@ export function HowItWorks() {
           </div>
           <h2 style={{ fontSize: 'clamp(28px, 4vw, 38px)', fontWeight: 700, letterSpacing: '-0.02em', margin: 0, fontFamily: HEAD, color: INK, lineHeight: 1.05, position: 'relative', zIndex: 0 }}>
             So funktioniert{' '}
-            <span style={{ background: HONEY, color: INK, padding: '0 .1em', boxDecorationBreak: 'clone', WebkitBoxDecorationBreak: 'clone', position: 'relative', zIndex: -1 }}>Beedaro</span>
+            Beedaro
           </h2>
         </div>
 
