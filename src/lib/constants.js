@@ -198,4 +198,5 @@ export const TYP_FARBEN = {
   free: { bg: "#DDF3E1", fg: "#191615" },
   service: { bg: "#FBE0E9", fg: "#191615" },
 };
-export const TYP_STREIFEN = { sell: "#E8590C", auction: "#7048E8", rent: "#1C7ED6", free: "#2F9E44", service: "#D6336C" };
+// Pastell, aber mit denselben fünf weit auseinanderliegenden Farbtönen (Denis 09.12.2026: unterscheidbar UND pastell)
+export const TYP_STREIFEN = { sell: "#F4A26B", auction: "#A990F5", rent: "#6FB7EE", free: "#84CC8C", service: "#EE8FC6" };
