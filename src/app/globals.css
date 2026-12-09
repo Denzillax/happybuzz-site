@@ -377,7 +377,7 @@ input:focus, textarea:focus, select:focus {
 .logo-p { animation: pulse 3s ease-in-out infinite; }
 .tab { position:relative; background:none; border:none; padding:12px 0; font-size:11px; font-weight:700; font-family:'Manrope',sans-serif; letter-spacing:.07em; text-transform:uppercase; cursor:pointer; flex:1; text-align:center; color:#686E78; transition:color .2s; }
 .tab.active { color:#191615; }
-.tab.active::after { content:''; position:absolute; bottom:-1px; left:0; width:100%; height:3px; background:#F4C03F; }
+.tab.active::after { content:''; position:absolute; bottom:-1px; left:0; width:100%; height:2px; background:#191615; }
 .link { color:#191615; font-weight:700; cursor:pointer; text-decoration:underline; text-underline-offset:3px; font-size:13px; }
 .link:hover { color:#191615; }
 .bd-link { text-decoration: none; }
@@ -967,7 +967,7 @@ html.bd-fx-on .bd-fx-reveal.is-in { opacity: 1; transform: none; }
 
 /* Honig-Balken vor Abschnittstiteln (Denis 19.09.2026): trägt die Markenfarbe durch die Seite */
 .bd-abschnittstitel { display: flex; align-items: center; gap: 10px; }
-.bd-abschnittstitel::before { content: ""; width: 4px; height: 18px; border-radius: 2px; background: #F4C03F; flex-shrink: 0; }
+/* Kein gelber Strich mehr vor Abschnittstiteln (Denis 09.12.2026). Gewählt und betont ist überall dunkel, Gelb gehört der Hauptaktion. */
 
 /* ═══════════════════════════════════════════
    FORMAT-ICONS (Denis 19.09.2026): jedes der fünf Formate hat eine eigene kleine Bewegung.

@@ -646,7 +646,7 @@ export default function ListingDetail() {
               {imgs.length > 1 && (
                 <div style={{ display: "flex", gap: 8, padding: "12px 16px", overflowX: "auto" }}>
                   {imgs.map((img, i) => (
-                    <div key={i} onClick={() => setActiveImg(i)} style={{ width: 64, height: 64, borderRadius: 8, overflow: "hidden", border: i === activeImg ? `2px solid ${colors.yellow}` : `2px solid transparent`, cursor: "pointer", flexShrink: 0 }}>
+                    <div key={i} onClick={() => setActiveImg(i)} style={{ width: 64, height: 64, borderRadius: 8, overflow: "hidden", border: i === activeImg ? "2px solid #191615" : `2px solid transparent`, cursor: "pointer", flexShrink: 0 }}>
                       <img src={img.url} alt="" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
                     </div>
                   ))}
@@ -745,7 +745,7 @@ export default function ListingDetail() {
                   <>
                     <div style={{ fontSize: 14, lineHeight: 1.7, color: colors.dark, whiteSpace: "pre-wrap" }}>{haupt?.text || "Keine Beschreibung"}</div>
                     {teile.filter(t => t.text).map((t, i) => (
-                      <div key={i} style={{ marginTop: 14, padding: "12px 14px", borderRadius: 8, background: "#F5F6F8", borderLeft: "3px solid #F4C03F" }}>
+                      <div key={i} style={{ marginTop: 14, padding: "12px 14px", borderRadius: 8, background: "#F5F6F8", borderLeft: "3px solid #191615" }}>
                         <p style={{ margin: "0 0 4px", fontSize: 11.5, fontWeight: 700, color: colors.muted, textTransform: "uppercase", letterSpacing: ".05em" }}>
                           Nachtrag{t.datum ? ` vom ${t.datum}` : ""}
                         </p>
@@ -1964,7 +1964,7 @@ export default function ListingDetail() {
           {imgs.length > 1 && (
             <div style={{ position: "absolute", bottom: 20, display: "flex", gap: 8, padding: "8px 12px", background: "rgba(0,0,0,0.5)", borderRadius: 8 }} onClick={e => e.stopPropagation()}>
               {imgs.map((img, i) => (
-                <div key={i} onClick={() => setActiveImg(i)} style={{ width: 52, height: 52, borderRadius: 8, overflow: "hidden", border: i === activeImg ? "2px solid #F4C03F" : "2px solid transparent", cursor: "pointer", opacity: i === activeImg ? 1 : 0.5, transition: "opacity .15s" }}>
+                <div key={i} onClick={() => setActiveImg(i)} style={{ width: 52, height: 52, borderRadius: 8, overflow: "hidden", border: i === activeImg ? "2px solid #191615" : "2px solid transparent", cursor: "pointer", opacity: i === activeImg ? 1 : 0.5, transition: "opacity .15s" }}>
                   <img src={img.url} alt="" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
                 </div>
               ))}

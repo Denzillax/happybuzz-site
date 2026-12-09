@@ -1358,7 +1358,7 @@ export default function SettingsPage() {
                   fontWeight: active ? 700 : 500,
                   color: active ? K.ink : C.muted,
                   borderRadius: 8, marginBottom: 2,
-                  borderLeft: active ? `3px solid ${K.honey}` : "3px solid transparent",
+                  borderLeft: active ? `3px solid ${K.ink}` : "3px solid transparent",
                   transition: "all .15s",
                 }}>
                   <Icon size={16} />

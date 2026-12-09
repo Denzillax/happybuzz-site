@@ -67,7 +67,7 @@ export function MegaMenu({ open, onClose }) {
     // Hellbeige statt Sand, gelber Akzent statt Petrol (Feedback Denis)
     background: active ? "#F5F6F8" : "transparent",
     cursor: "pointer", transition: "all .1s", textDecoration: "none",
-    borderLeft: active ? "3px solid #F4C03F" : "3px solid transparent",
+    borderLeft: active ? "3px solid #191615" : "3px solid transparent",
   });
 
   return (

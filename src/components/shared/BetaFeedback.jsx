@@ -346,8 +346,8 @@ export default function BetaFeedback() {
       <div style={{ display: "flex", borderBottom: `1px solid ${colors.border}`, flexShrink: 0 }}>
         <button onClick={() => setTab("checklist")} style={{
           flex: 1, padding: "10px", border: "none", cursor: "pointer",
-          background: tab === "checklist" ? colors.yellowSoft : "transparent",
-          borderBottom: tab === "checklist" ? `2px solid ${colors.yellow}` : "2px solid transparent",
+          background: tab === "checklist" ? colors.cream : "transparent",
+          borderBottom: tab === "checklist" ? `2px solid ${colors.dark}` : "2px solid transparent",
           fontSize: 12, fontWeight: 700, fontFamily: fonts.body, color: colors.dark,
           display: "flex", alignItems: "center", justifyContent: "center", gap: 4,
         }}>
@@ -356,8 +356,8 @@ export default function BetaFeedback() {
         </button>
         <button onClick={() => setTab("feedback")} style={{
           flex: 1, padding: "10px", border: "none", cursor: "pointer",
-          background: tab === "feedback" ? colors.yellowSoft : "transparent",
-          borderBottom: tab === "feedback" ? `2px solid ${colors.yellow}` : "2px solid transparent",
+          background: tab === "feedback" ? colors.cream : "transparent",
+          borderBottom: tab === "feedback" ? `2px solid ${colors.dark}` : "2px solid transparent",
           fontSize: 12, fontWeight: 700, fontFamily: fonts.body, color: colors.dark,
           display: "flex", alignItems: "center", justifyContent: "center", gap: 4,
         }}>
