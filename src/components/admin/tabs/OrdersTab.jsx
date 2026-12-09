@@ -9,27 +9,32 @@ import { th, td, useSort, SortTh } from "@/components/admin/adminStyles";
 function OrderDetail({ o, det, deposit, setOrderDeposit, orderStatusPill, cancelOrder, refText }) {
   const canDeposit = det?.listing?.listing_type === "rent" && parseFloat(det?.listing?.deposit_amount || 0) > 0;
   const invoiceHref = `/order/${o.id}/invoice${deposit ? "?type=deposit" : ""}`;
+  // Aufgeräumt (Denis 09.12.2026): Angaben als Raster links, Aktionen in einer Reihe rechts, alles neutral, nur Stornieren ist rot.
+  const knopf = { display: "inline-flex", alignItems: "center", justifyContent: "center", padding: "8px 14px", borderRadius: 8, border: `1px solid ${colors.border}`, background: "#fff", color: colors.dark, fontSize: 12, fontWeight: 700, cursor: "pointer", fontFamily: fonts.body, textDecoration: "none", whiteSpace: "nowrap" };
+  const zeilen = [["Artikel", o.listingTitle], ["Käufer", o.buyerName], ["Verkäufer", o.sellerName], ["Betrag", `CHF ${fmtCHF(parseFloat(o.price || 0))}`], ["Versand", `CHF ${fmtCHF(parseFloat(o.shipping_cost || 0))}`], ["Bee-Rate", det?.listing?.fee_percentage != null ? `${det.listing.fee_percentage} %` : "…"]];
   return (
-    <>
-      <div style={{ fontSize: 12, lineHeight: 1.9, maxWidth: 560 }}>
-        {[["Artikel", o.listingTitle], ["Käufer", o.buyerName], ["Verkäufer", o.sellerName], ["Betrag + Versand", `CHF ${fmtCHF(parseFloat(o.price || 0))} + ${fmtCHF(parseFloat(o.shipping_cost || 0))}`], ["Bee-Rate", det?.listing?.fee_percentage != null ? `${det.listing.fee_percentage}%` : "…"]].map(([k, v], i) => (
-          <div key={i} style={{ display: "flex", justifyContent: "space-between", borderBottom: `1px solid ${colors.borderLt}` }}><span style={{ color: colors.muted }}>{k}</span><span style={{ fontWeight: 500 }}>{v}</span></div>
-        ))}
-        <div style={{ display: "flex", justifyContent: "space-between" }}><span style={{ color: colors.muted }}>Status</span><span>{orderStatusPill(o.status)}</span></div>
+    <div style={{ display: "flex", gap: 24, flexWrap: "wrap", alignItems: "flex-start" }}>
+      <div style={{ flex: "1 1 380px", maxWidth: 560, display: "grid", gridTemplateColumns: "120px 1fr", fontSize: 12.5 }}>
+        {zeilen.map(([k, v], i) => [
+          <span key={`k${i}`} style={{ padding: "7px 0", borderTop: i ? `1px solid ${colors.borderLt}` : "none", color: colors.muted }}>{k}</span>,
+          <span key={`v${i}`} style={{ padding: "7px 0", borderTop: i ? `1px solid ${colors.borderLt}` : "none", fontWeight: 600 }}>{v}</span>,
+        ])}
+        <span style={{ padding: "7px 0", borderTop: `1px solid ${colors.borderLt}`, color: colors.muted }}>Status</span>
+        <span style={{ padding: "5px 0", borderTop: `1px solid ${colors.borderLt}` }}>{orderStatusPill(o.status)}</span>
       </div>
-      <div style={{ display: "flex", gap: 7, marginTop: 12, flexWrap: "wrap", alignItems: "center" }}>
-        <a href={`/order/${o.id}`} target="_blank" rel="noopener noreferrer" style={{ fontSize: 11, fontWeight: 600, color: colors.muted, background: colors.cream, borderRadius: 8, padding: "6px 13px", textDecoration: "none" }}>Bestellung ansehen</a>
+      <div style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }}>
+        <a href={`/order/${o.id}`} target="_blank" rel="noopener noreferrer" style={knopf}>Bestellung ansehen</a>
         {canDeposit && (
-          <div style={{ display: "inline-flex", background: colors.cream, borderRadius: 999, padding: 2 }}>
+          <div style={{ display: "inline-flex", background: colors.cream, borderRadius: 8, padding: 2 }}>
             {[["Rechnung", false], ["Kaution", true]].map(([lbl, val]) => (
-              <button key={lbl} onClick={(e) => { e.stopPropagation(); setOrderDeposit(prev => ({ ...prev, [o.id]: val })); }} style={{ fontSize: 10, fontWeight: 600, padding: "4px 10px", borderRadius: 8, border: "none", cursor: "pointer", background: deposit === val ? "#fff" : "transparent", color: deposit === val ? colors.dark : colors.muted }}>{lbl}</button>
+              <button key={lbl} onClick={(e) => { e.stopPropagation(); setOrderDeposit(prev => ({ ...prev, [o.id]: val })); }} style={{ fontSize: 11, fontWeight: 700, padding: "6px 10px", borderRadius: 6, border: "none", cursor: "pointer", background: deposit === val ? "#fff" : "transparent", color: deposit === val ? colors.dark : colors.muted }}>{lbl}</button>
             ))}
           </div>
         )}
-        <a href={invoiceHref} target="_blank" rel="noopener noreferrer" style={{ fontSize: 11, fontWeight: 600, color: "#191615", background: "#F4C03F", borderRadius: 8, padding: "6px 13px", textDecoration: "none" }}>Volle Rechnung öffnen</a>
-        {o.status !== "cancelled" && <button onClick={(e) => { e.stopPropagation(); if (confirm(`${refText} stornieren?`)) cancelOrder(o.id, o.listing_id); }} style={{ fontSize: 11, fontWeight: 600, color: "#C62828", background: "#fff", border: "1px solid #e6a6a6", borderRadius: 8, padding: "6px 13px", cursor: "pointer" }}>Stornieren</button>}
+        <a href={invoiceHref} target="_blank" rel="noopener noreferrer" style={knopf}>{deposit ? "Kautionsrechnung öffnen" : "Rechnung öffnen"}</a>
+        {o.status !== "cancelled" && <button onClick={(e) => { e.stopPropagation(); if (confirm(`${refText} stornieren?`)) cancelOrder(o.id, o.listing_id); }} style={{ ...knopf, border: "none", background: "none", color: "#C62828", padding: "8px 6px" }}>Stornieren</button>}
       </div>
-    </>
+    </div>
   );
 }
 

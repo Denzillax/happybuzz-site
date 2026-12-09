@@ -147,14 +147,14 @@ export function UserProfile({ admin }) {
           ].map(t => {
             const on = (userTab[u.id] || "inserate") === t.key;
             return (
-              <button key={t.key} onClick={() => setUserTab(prev => ({ ...prev, [u.id]: t.key }))} style={{
+              <button key={t.key} className="eckig" onClick={() => setUserTab(prev => ({ ...prev, [u.id]: t.key }))} style={{
                 flex: 1, display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 6,
                 padding: "13px 8px", fontSize: 12.5, fontWeight: on ? 700 : 600, border: "none", cursor: "pointer",
                 fontFamily: fonts.body, background: on ? "#fff" : "transparent", color: on ? colors.dark : colors.muted,
-                borderBottom: on ? `2.5px solid ${colors.yellow}` : "2.5px solid transparent", transition: "color .12s, background .12s",
+                borderRadius: 0, boxShadow: on ? `inset 0 -2px 0 ${colors.dark}` : "none", transition: "color .12s, background .12s",
               }}>
                 {t.label}
-                {t.n > 0 && <span style={{ fontSize: 10.5, fontWeight: 700, lineHeight: 1, padding: "2px 7px", borderRadius: 999, background: on ? colors.yellowSoft : "#EEF0F3", color: on ? "#8a6d00" : colors.muted }}>{t.n}</span>}
+                {t.n > 0 && <span style={{ fontSize: 10.5, fontWeight: 700, lineHeight: 1, padding: "2px 7px", borderRadius: 999, background: on ? colors.dark : "#EEF0F3", color: on ? "#fff" : colors.muted }}>{t.n}</span>}
               </button>
             );
           })}

@@ -7,15 +7,15 @@ export function DunningTab({ admin }) {
   const { overdueInvoices, overdueSum, dunningDue, dunningSoon, dunningPaused, bulkSendDue, nextStageInfo, confirmAndReactivate, daysOverdue, STAGE_LABELS, dunningTimeline, setTab, setSearch } = admin;
 
   const card = (inv, opts = {}) => (
-    <div key={inv.id} style={{ marginBottom: 10, borderRadius: radius.lg, border: `1px solid ${opts.paused ? colors.border : "#f0c9c9"}`, overflow: "hidden", padding: "14px 16px", background: opts.paused ? "#fff" : "#FDECEA" }}>
+    <div key={inv.id} style={{ marginBottom: 10, borderRadius: radius.lg, border: `1px solid ${colors.border}`, overflow: "hidden", padding: "16px 18px", background: "#fff" }}>
       <div style={{ display: "flex", alignItems: "center", gap: 11 }}>
-        <div style={{ width: 34, height: 34, borderRadius: "50%", background: colors.yellowSoft, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0, fontSize: 13, fontWeight: 700, color: colors.dark }}>{(inv.sellerName || "?")[0].toUpperCase()}</div>
+        <div style={{ width: 34, height: 34, borderRadius: "50%", background: colors.cream, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0, fontSize: 13, fontWeight: 700, color: colors.dark }}>{(inv.sellerName || "?")[0].toUpperCase()}</div>
         <div style={{ flex: 1, minWidth: 0 }}>
-          <div style={{ fontSize: 13, fontWeight: 600, color: colors.dark }}><span onClick={() => { setTab("users"); setSearch(inv.sellerName || ""); }} style={{ cursor: "pointer", textDecoration: "underline", textDecorationColor: "#d8b8b8" }}>{inv.sellerName}</span> <span style={{ fontFamily: "monospace", fontSize: 11, color: colors.muted, fontWeight: 400 }}>· {inv.invoice_ref}</span></div>
+          <div style={{ fontSize: 13, fontWeight: 600, color: colors.dark }}><span onClick={() => { setTab("users"); setSearch(inv.sellerName || ""); }} style={{ cursor: "pointer", textDecoration: "underline", textDecorationColor: "#D5D9DF", textUnderlineOffset: 3 }}>{inv.sellerName}</span> <span style={{ fontFamily: "monospace", fontSize: 11, color: colors.muted, fontWeight: 400 }}>· {inv.invoice_ref}</span></div>
           <div style={{ fontSize: 11, color: "#C62828", fontWeight: 600 }}>CHF {fmtCHF(inv.total_fees)} · {opts.paused ? "alle Stufen gesendet · Inserate pausiert" : `fällig seit ${daysOverdue(inv)} Tagen`}</div>
         </div>
         {opts.info && <span style={{ flexShrink: 0, fontSize: 11, fontWeight: 700, color: opts.info.isDue ? "#8A5A00" : colors.muted, background: opts.info.isDue ? "#FFF4D6" : colors.cream, padding: "4px 10px", borderRadius: 999 }}>Nächste: {STAGE_LABELS[opts.info.level]} · {opts.info.isDue ? "heute fällig" : `in ${opts.info.daysUntil} Tagen`}</span>}
-        <button onClick={() => confirmAndReactivate(inv.id, inv.seller_id)} style={{ flexShrink: 0, fontSize: 11, fontWeight: 700, color: "#3D6B3C", background: "#E7F3E4", border: "none", borderRadius: 8, padding: "7px 12px", cursor: "pointer", fontFamily: fonts.body }}>{opts.paused ? "Bezahlt + reaktivieren" : "Bezahlt"}</button>
+        <button onClick={() => confirmAndReactivate(inv.id, inv.seller_id)} style={{ flexShrink: 0, fontSize: 12, fontWeight: 700, color: colors.dark, background: "#fff", border: `1px solid ${colors.border}`, borderRadius: 8, padding: "8px 14px", cursor: "pointer", fontFamily: fonts.body, whiteSpace: "nowrap" }}>{opts.paused ? "Bezahlt, Inserate reaktivieren" : "Als bezahlt markieren"}</button>
       </div>
       {dunningTimeline(inv)}
     </div>
