@@ -1,25 +1,10 @@
 "use client";
-import type { CSSProperties } from "react";
-import BLogo from "@/components/shared/BLogo";
+import { Heart } from "lucide-react";
+import type { ComponentProps } from "react";
 
-// Favoriten-Herz im Live-Design (Denis 25.09.2026, wie im neuen Design): das um 90 Grad gedrehte Beedaro-B statt des Lucide-Herzens.
-// Nimmt dieselben Props wie das Lucide-Symbol (size, color, fill, style, className, strokeWidth), damit die Aufrufer unverändert
-// bleiben: fill ungleich "none" färbt das ganze Zeichen (gesetzt), sonst gilt color bzw. currentColor (Umriss gibt es beim B nicht).
-type Props = {
-  size?: number;
-  color?: string;
-  fill?: string;
-  style?: CSSProperties;
-  className?: string;
-  strokeWidth?: number;
-  [weitere: string]: unknown;
-};
-
-export function HerzIcon({ size = 16, color, fill, style, className, strokeWidth: _s, ...rest }: Props) {
-  const farbe = fill && fill !== "none" ? fill : color;
-  return (
-    <span className={className} style={{ display: "inline-flex", color: farbe || undefined, ...style }} {...rest}>
-      <BLogo herz size={size} title="" />
-    </span>
-  );
+// Favoriten-Herz: wieder das normale Herz (Denis 09.12.2026). Vom 25.09. bis 09.12.2026 stand hier das um 90 Grad
+// gedrehte Beedaro-B. Mit dem neuen Logo (Fassung 18, Linien-B) ergibt das gedrehte Zeichen kein Herz mehr.
+// Die Aufrufer bleiben unverändert: gleiche Props wie das Lucide-Symbol (size, color, fill, strokeWidth, style, className).
+export function HerzIcon(props: ComponentProps<typeof Heart>) {
+  return <Heart {...props} />;
 }
