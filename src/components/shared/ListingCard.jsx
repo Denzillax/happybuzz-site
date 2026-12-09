@@ -9,7 +9,7 @@ import { FavoriteButton } from "./FavoriteButton";
 import { AccountBadge } from "./AccountBadge";
 import { VerifiedSellerBadge } from "./VerifiedSellerBadge";
 import { useFavorite } from "@/hooks/useFavorite";
-import { TYP_FARBEN } from "@/lib/constants";
+import { TYP_FARBEN, TYP_STREIFEN } from "@/lib/constants";
 
 // ── Klar-Look: flache Karte ohne Rahmen, grosses 3:4-Bild, ruhige Meta ──
 const INK = "#191615";
@@ -147,15 +147,17 @@ export function ListingCard(props) {
     >
       {/* Bild: Quadrat 1:1 (Denis, 16.09.): fairer Mittelweg fuer gemischte Hoch- und Querfotos, jedes Foto verliert nur 25% */}
       <div style={{ position: "relative", aspectRatio: "1/1", background: colors.cream, overflow: "hidden", borderRadius: 12 }}>
+        {/* Farbstreifen des Formats oben an der Karte (Denis 09.12.2026) */}
+        {TYP_STREIFEN[listing.listing_type] && <span aria-hidden="true" style={{ position: "absolute", top: 0, left: 0, right: 0, height: 6, background: TYP_STREIFEN[listing.listing_type], zIndex: 2 }} />}
         {cover
           ? <img src={cover} alt={listing.title} style={{ width: "100%", height: "100%", objectFit: "cover", transform: hover ? "scale(1.06)" : "scale(1)", transition: "transform .6s cubic-bezier(.2,.7,.2,1)", filter: statusOverlay ? "grayscale(1)" : "none" }} loading="lazy" />
           : <div style={{ width: "100%", height: "100%", display: "flex", alignItems: "center", justifyContent: "center" }}><Package size={36} color="#ccc" /></div>
         }
 
         {/* Oben links: farbiger Typ-Chip + Hinweise */}
-        <div style={{ position: "absolute", top: 8, left: 8, display: "flex", flexDirection: "column", gap: 4, alignItems: "flex-start" }}>
+        <div style={{ position: "absolute", top: 14, left: 8, display: "flex", flexDirection: "column", gap: 4, alignItems: "flex-start" }}>
           {TYP_CHIP[listing.listing_type] && (
-            <span style={chip(TYP_CHIP[listing.listing_type].bg, TYP_CHIP[listing.listing_type].color)}>
+            <span style={{ ...chip(TYP_CHIP[listing.listing_type].bg, TYP_CHIP[listing.listing_type].color), borderRadius: 5, textTransform: "uppercase", letterSpacing: ".06em", fontWeight: 800 }}>
               {TYP_CHIP[listing.listing_type].label}
             </span>
           )}

@@ -189,10 +189,13 @@ export const PAYMENT_METHODS = [
 // Farbe pro Inserattyp: bg = Fläche, fg = Schrift oder Icon darauf. Einzige Quelle für den
 // Typ-Chip auf den Inseraten (ListingCard) und das Icon-Feld der fünf Format-Kacheln auf der
 // Startseite (FormatTiles). So erkennt man ein Format an derselben Farbe wieder (Denis 19.09.2026).
+// Seit 09.12.2026 (Denis wählte die Darstellung mit Farbstreifen): Schild in der hellen Formatfarbe, Schrift immer dunkel.
 export const TYP_FARBEN = {
-  sell: { bg: "#F4C03F", fg: "#191615" },
-  auction: { bg: "#94B9C9", fg: "#191615" },
-  rent: { bg: "#8B6DB0", fg: "#fff" },
-  free: { bg: "#50804F", fg: "#fff" },
-  service: { bg: "#E67E22", fg: "#fff" },
+  sell: { bg: "#FFE2DE", fg: "#191615" },
+  auction: { bg: "#E3E3FF", fg: "#191615" },
+  rent: { bg: "#D3F0FF", fg: "#191615" },
+  free: { bg: "#E1F2D8", fg: "#191615" },
+  service: { bg: "#FFDFF9", fg: "#191615" },
 };
+// Farbstreifen oben an Inseratkarte und Format-Kachel: dieselbe Farbfamilie wie das Schild, kräftiger.
+export const TYP_STREIFEN = { sell: "#F2A79E", auction: "#A9A9F5", rent: "#8FD0F2", free: "#A9D68F", service: "#F2A3E2" };

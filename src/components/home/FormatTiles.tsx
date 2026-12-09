@@ -21,7 +21,9 @@ const FORMATE = [
 // Neu gestaltet (Denis 21.09.2026): jede Kachel trägt die Pastellfarbe ihres Formats aus dem Meeko-Entwurf (Festpreis Rosé,
 // Auktion Lavendel, Miete Himmel, Gratis Butter, Service Rosa). Die Form bleibt die des jetzigen Designs: weiche Rundung,
 // feiner Rand, kein Ink-Rahmen. So erkennt man die Formate an der Farbe, und der spätere Wechsel auf Meeko fällt leichter.
-const PASTELL: Record<string, string> = { sell: '#FFE2DE', auction: '#E3E3FF', rent: '#D3F0FF', free: '#FEE8B0', service: '#FFDFF9' }
+// Seit 09.12.2026 (Denis): Kachel weiss mit Farbstreifen oben, die Pastellfarbe sitzt nur noch im Icon-Feld. Gleiche Streifen wie auf den Inseratkarten.
+const STREIFEN: Record<string, string> = { sell: '#F2A79E', auction: '#A9A9F5', rent: '#8FD0F2', free: '#A9D68F', service: '#F2A3E2' }
+const PASTELL: Record<string, string> = { sell: '#FFE2DE', auction: '#E3E3FF', rent: '#D3F0FF', free: '#E1F2D8', service: '#FFDFF9' }
 
 export function FormatTiles() {
   // Icons bewegen sich einmal, wenn die Reihe ins Bild kommt (gestaffelt), und beim Hovern
@@ -53,12 +55,12 @@ export function FormatTiles() {
         .fmt-tile { position: relative; display: flex; flex-direction: column; min-height: 164px; padding: 16px 16px 15px; border-radius: 18px; border: 1px solid rgba(25,22,21,.08); color: #191615; text-decoration: none; transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
         .fmt-tile:hover { transform: translateY(-4px); box-shadow: 0 14px 26px -12px rgba(25,22,21,.28); border-color: rgba(25,22,21,.22); filter: none !important; }
         .fmt-kopf { display: flex; align-items: flex-start; justify-content: space-between; }
-        .fmt-feld { width: 46px; height: 46px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; border-radius: 14px; background: #fff; box-shadow: 0 4px 10px rgba(25,22,21,.08); }
-        .fmt-pfeil { width: 30px; height: 30px; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; background: rgba(255,255,255,.7); transition: background .2s ease, transform .2s ease; }
+        .fmt-feld { width: 46px; height: 46px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; border-radius: 14px; }
+        .fmt-pfeil { width: 30px; height: 30px; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; background: #F5F6F8; transition: background .2s ease, transform .2s ease; }
         .fmt-tile:hover .fmt-pfeil { background: #191615; color: #fff; transform: rotate(45deg); }
         .fmt-name { margin-top: auto; padding-top: 18px; font-size: 19px; font-weight: 800; letter-spacing: -.02em; line-height: 1.1; }
         .fmt-sub { margin-top: 3px; font-size: 12.5px; line-height: 1.35; color: rgba(25,22,21,.66); }
-        .fmt-zahl { align-self: flex-start; margin-top: 10px; padding: 3px 9px 4px; border-radius: 999px; background: rgba(255,255,255,.75); font-size: 11px; font-weight: 800; letter-spacing: .02em; }
+        .fmt-zahl { align-self: flex-start; margin-top: 10px; padding: 3px 9px 4px; border-radius: 999px; background: #F5F6F8; font-size: 11px; font-weight: 800; letter-spacing: .02em; }
         .fmt-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
         /* Mobile: wischbare Zeile, gleiches Muster wie Kategorien-Pills.
            Keine Kind-Selektoren in Inline-Styles (Hydration-Error). */
@@ -76,10 +78,10 @@ export function FormatTiles() {
         {FORMATE.map((f, i) => {
           const Icon = f.icon
           return (
-            <Link key={f.type} href={`/search?type=${f.type}`} className={`fmt-tile fmt-tile-${f.type}`} style={{ background: PASTELL[f.type] }}>
+            <Link key={f.type} href={`/search?type=${f.type}`} className={`fmt-tile fmt-tile-${f.type}`} style={{ background: '#fff', borderTop: `6px solid ${STREIFEN[f.type]}` }}>
               <div className="fmt-kopf">
                 {/* Icon auf weissem Feld, die Farbe trägt jetzt die ganze Kachel */}
-                <div className="fmt-feld">
+                <div className="fmt-feld" style={{ background: PASTELL[f.type] }}>
                   <span className={`fmt-icon fmt-icon-${f.type}`} style={{ display: 'inline-flex', animationDelay: `${i * 140}ms` }}>
                     <Icon size={21} strokeWidth={1.9} />
                   </span>
