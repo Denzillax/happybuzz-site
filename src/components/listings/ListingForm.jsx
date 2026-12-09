@@ -5,7 +5,7 @@ import { supabase } from "@/lib/supabase/supabase";
 import {
   Camera, X, Star, ChevronDown, ChevronRight, Sparkles, Eye, Search,
   Package, Gavel, Home, Truck, MapPin, Gift, Wrench,
-  Type, Tag, Clock, SlidersHorizontal, Rocket,
+  Type, Tag, Clock, SlidersHorizontal, Rocket, Check as LucideCheck,
 } from "lucide-react";
 import { colors, fonts, shadows } from "@/lib/theme";
 
@@ -16,7 +16,7 @@ import {
   CONDITIONS, FEE_TIERS, CANTONS, RENT_PERIODS,
   SHIPPING_PAYERS, PAYMENT_METHODS, BEE_IMPACT_RATE,
   DEFAULT_FEE_PERCENT, DEFAULT_FEE_TIER, FEE_FREE_BELOW, isFeeFree,
-  MARKET_AUCTION_FEE,
+  MARKET_AUCTION_FEE, TYP_FARBEN, TYP_STREIFEN,
 } from "@/lib/constants";
 import { calcFee } from "@/lib/fees";
 import { getRandomBeeTexts, BEE_FEE_SUBTITLES } from "@/lib/bee-fee-texts";
@@ -48,6 +48,14 @@ const TYPE_TABS = [
   { value: "auction", label: "Auktion",   icon: Gavel,   desc: "Bieten lassen" },
   { value: "rent",    label: "Vermieten", icon: Home,     desc: "Zeitweise" },
   { value: "service", label: "Service",   icon: Wrench,   desc: "Dienstleistung" },
+];
+// Reihenfolge wie überall: Festpreis, Auktion, Miete, Gratis, Service
+const TYPE_KACHELN = [
+  { value: "sell",    label: "Festpreis", icon: Package, desc: "Fixer Preis" },
+  { value: "auction", label: "Auktion",   icon: Gavel,   desc: "Bieten lassen" },
+  { value: "rent",    label: "Vermieten", icon: Home,    desc: "Auf Zeit" },
+  { value: "free",    label: "Gratis",    icon: Gift,    desc: "Verschenken" },
+  { value: "service", label: "Service",   icon: Wrench,  desc: "Deine Arbeit" },
 ];
 
 // ─── Swiss Post Tarife 2026 (CHF inkl. MWST) ─────────────────
@@ -954,75 +962,31 @@ export default function ListingForm({
             <b>Diese Auktion hat Gebote.</b> Titel, Preise, Auktionsdauer, Typ, Kategorie, Zustand, Bee-Rate und die bestehenden Fotos sind gesperrt, weil die Bieter auf genau dieses Angebot geboten haben. Du kannst die Beschreibung ergänzen, Fotos hinzufügen sowie Versand und Zahlung anpassen.
           </div>
         )}
-        <div style={{
-          display: "flex", gap: 0,
-          background: colors.cream, borderRadius: 999, padding: 4,
-          opacity: gesperrt ? .5 : 1, pointerEvents: gesperrt ? "none" : "auto",
-        }}>
-          {TYPE_TABS.map((t) => {
-            const active = form.listing_type === t.value && !isFree;
+        {/* Fünf gleiche Kacheln statt Pillen-Leiste plus Gratis-Zeile (Denis 09.12.2026). Jede trägt oben den Streifen ihres
+            Formats wie die Inseratkarten. Gewählt: dunkler Rand, helle Formatfläche, Haken. Gratis ist intern Festpreis mit isFree. */}
+        <div className="lt-reihe" role="radiogroup" aria-label="Art des Inserats" style={{ opacity: gesperrt ? .5 : 1, pointerEvents: gesperrt ? "none" : "auto" }}>
+          {TYPE_KACHELN.map((t) => {
+            const frei = t.value === "free";
+            const active = frei ? (isFree && form.listing_type === "sell") : (form.listing_type === t.value && !isFree);
             const Icon = t.icon;
             return (
               <button
-                key={t.value}
-                className={"type-tab" + (active ? " is-active" : "")}
-                onClick={() => { set("listing_type", t.value); setIsFree(false); }}
-                style={{
-                  flex: 1, padding: "12px 8px",
-                  borderRadius: radius.sm, border: "none",
-                  background: active ? colors.surface : "transparent",
-                  boxShadow: active ? shadows.sm : "none",
-                  cursor: "pointer", transition: "all .15s",
-                  display: "flex", flexDirection: "column",
-                  alignItems: "center", gap: 5,
+                key={t.value} type="button" role="radio" aria-checked={active}
+                className={"lt-kachel eckig kein-akzent type-tab" + (active ? " is-active" : "")}
+                onClick={() => {
+                  if (frei) { set("listing_type", "sell"); setIsFree(true); set("price", "0"); }
+                  else { set("listing_type", t.value); setIsFree(false); }
                 }}
+                style={{ "--lt-streifen": TYP_STREIFEN[t.value], "--lt-flaeche": TYP_FARBEN[t.value].bg }}
               >
-                <Icon size={18} color={active ? colors.teal : colors.muted} />
-                <span style={{
-                  fontSize: 12.5, fontWeight: active ? 800 : 500,
-                  fontFamily: fonts.body, color: active ? colors.dark : colors.muted,
-                }}>
-                  {t.label}
-                </span>
+                <span className="lt-haken" aria-hidden="true"><LucideCheck size={12} strokeWidth={3} /></span>
+                <Icon size={20} strokeWidth={1.9} />
+                <span className="lt-name">{t.label}</span>
+                <span className="lt-satz">{t.desc}</span>
               </button>
             );
           })}
         </div>
-
-        {/* Gratis toggle (only for sell) */}
-        {form.listing_type === "sell" && (
-          <div
-            onClick={toggleFree}
-            className={"type-free" + (isFree ? " is-active" : "")}
-            style={{
-              display: "flex", alignItems: "center", gap: 10,
-              padding: "12px 14px", borderRadius: radius.md,
-              border: `1.5px solid ${isFree ? colors.green : colors.border}`,
-              background: isFree ? colors.greenSoft : "transparent",
-              cursor: "pointer", marginTop: 12,
-              transition: "all .15s",
-            }}
-          >
-            <Gift size={16} color={isFree ? colors.green : colors.muted} />
-            <span style={{
-              fontSize: 14, fontFamily: fonts.body,
-              fontWeight: isFree ? 700 : 500,
-              color: isFree ? colors.green : colors.dark,
-            }}>
-              Gratis verschenken
-            </span>
-            {isFree && (
-              <span style={{
-                marginLeft: "auto", fontSize: 11, fontWeight: 700,
-                fontFamily: fonts.body, color: colors.green,
-                background: "rgba(80,128,79,.12)", padding: "2px 8px",
-                borderRadius: 8, textTransform: "uppercase",
-              }}>
-                Aktiv
-              </span>
-            )}
-          </div>
-        )}
       </div>
 
       {/* ── FOTOS (Ricardo-style Slots) ─────────────────────── */}
