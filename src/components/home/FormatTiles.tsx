@@ -1,5 +1,6 @@
 'use client'
 import { useEffect, useRef, useState } from 'react'
+import { TYP_FARBEN, TYP_STREIFEN } from '@/lib/constants'
 import Link from 'next/link'
 import { useInView } from '@/components/shared/effects'
 import { Tag, Gavel, CalendarClock, Gift, Wrench, ArrowUpRight } from 'lucide-react'
@@ -22,8 +23,8 @@ const FORMATE = [
 // Auktion Lavendel, Miete Himmel, Gratis Butter, Service Rosa). Die Form bleibt die des jetzigen Designs: weiche Rundung,
 // feiner Rand, kein Ink-Rahmen. So erkennt man die Formate an der Farbe, und der spätere Wechsel auf Meeko fällt leichter.
 // Seit 09.12.2026 (Denis): Kachel weiss mit Farbstreifen oben, die Pastellfarbe sitzt nur noch im Icon-Feld. Gleiche Streifen wie auf den Inseratkarten.
-const STREIFEN: Record<string, string> = { sell: '#F2A79E', auction: '#A9A9F5', rent: '#8FD0F2', free: '#A9D68F', service: '#F2A3E2' }
-const PASTELL: Record<string, string> = { sell: '#FFE2DE', auction: '#E3E3FF', rent: '#D3F0FF', free: '#E1F2D8', service: '#FFDFF9' }
+const STREIFEN: Record<string, string> = TYP_STREIFEN
+const PASTELL: Record<string, string> = Object.fromEntries(Object.entries(TYP_FARBEN).map(([k, v]) => [k, (v as { bg: string }).bg]))
 
 export function FormatTiles() {
   // Icons bewegen sich einmal, wenn die Reihe ins Bild kommt (gestaffelt), und beim Hovern
