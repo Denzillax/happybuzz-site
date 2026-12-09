@@ -968,7 +968,7 @@ export function useAdminData() {
                 {reached ? (
                   <span style={{ fontSize: 11, color: colors.muted, display: "inline-flex", alignItems: "center", gap: 3 }}><Eye size={12} /> Mail{d ? ` · ${d}` : ""}</span>
                 ) : isNext ? (
-                  <span style={{ fontSize: 11, fontWeight: 700, color: "#8A5A00", background: "#FFF4D6", padding: "1px 8px", borderRadius: 999 }}>senden</span>
+                  <span style={{ fontSize: 11, color: "#8A5A00" }}>als Nächstes</span>
                 ) : null}
               </div>
             </div>
@@ -983,7 +983,7 @@ export function useAdminData() {
     if (!level) return <span style={{ fontSize: 11, color: "#c62828", fontWeight: 600 }}>Inserate pausiert</span>;
     const bg = level === 1 ? colors.yellow : level === 2 ? "#8A5A00" : "#c62828";
     const fg = level === 1 ? "#191615" : "#fff";
-    return <button onClick={() => openMahn(inv)} style={{ flexShrink: 0, fontSize: 11, fontWeight: 700, color: fg, background: bg, border: "none", borderRadius: 8, padding: "7px 14px", cursor: "pointer", fontFamily: fonts.body }}>{STAGE_LABELS[level]} senden →</button>;
+    return <button onClick={() => openMahn(inv)} style={{ flexShrink: 0, fontSize: 11, fontWeight: 700, color: fg, background: bg, border: "none", borderRadius: 8, padding: "9px 14px", cursor: "pointer", fontFamily: fonts.body, fontSize: 12, whiteSpace: "nowrap" }}>{STAGE_LABELS[level]} senden</button>;
   };
 
   const emailCard = (e) => {
