@@ -171,7 +171,7 @@ html.raster-kompakt .listing-grid, html.raster-kompakt .search-results-grid { gr
 /* Karte mit abgerundetem Hairline-Rahmen (Denis, 15.09.) */
 .listing-grid > a, .search-results-grid > a, .listing-grid > div {
   min-width: 0; background: #FFFFFF; padding: 10px; box-shadow: none;
-  border: 1px solid #E5E8EC; border-radius: 12px;
+  border: 1px solid #E5E8EC; border-radius: 8px;
   transition: border-color .15s ease, box-shadow .2s ease, transform .2s ease;
 }
 .listing-grid > div { display: flex; flex-direction: column; }
@@ -189,7 +189,7 @@ html.raster-kompakt .listing-grid, html.raster-kompakt .search-results-grid { gr
   html.raster-gross .listing-grid, html.raster-gross .search-results-grid,
   html.raster-kompakt .listing-grid, html.raster-kompakt .search-results-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 10px !important; }
   .raster-umschalter { display: none !important; }
-  .listing-grid > a, .search-results-grid > a, .listing-grid > div { padding: 8px; border-radius: 12px; }
+  .listing-grid > a, .search-results-grid > a, .listing-grid > div { padding: 8px; border-radius: 8px; }
 }
 
 /* Startseiten-Reihen auf Mobile: wischbar statt gestapelt (mehr Platz,

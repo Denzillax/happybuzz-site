@@ -52,15 +52,15 @@ export function FormatTiles() {
   return (
     <section style={{ padding: '48px 24px 0', maxWidth: 1280, margin: '0 auto' }}>
       <style>{`
-        .fmt-tile { position: relative; display: flex; flex-direction: column; min-height: 164px; padding: 16px 16px 15px; border-radius: 18px; border: 1px solid rgba(25,22,21,.08); color: #191615; text-decoration: none; transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
+        .fmt-tile { position: relative; display: flex; flex-direction: column; min-height: 164px; padding: 16px 16px 15px; border-radius: 6px; border: 1px solid rgba(25,22,21,.08); color: #191615; text-decoration: none; transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
         .fmt-tile:hover { transform: translateY(-4px); box-shadow: 0 14px 26px -12px rgba(25,22,21,.28); border-color: rgba(25,22,21,.22); filter: none !important; }
         .fmt-kopf { display: flex; align-items: flex-start; justify-content: space-between; }
-        .fmt-feld { width: 46px; height: 46px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; border-radius: 14px; }
-        .fmt-pfeil { width: 30px; height: 30px; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; background: #F5F6F8; transition: background .2s ease, transform .2s ease; }
+        .fmt-feld { width: 46px; height: 46px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; border-radius: 6px; }
+        .fmt-pfeil { width: 30px; height: 30px; display: inline-flex; align-items: center; justify-content: center; border-radius: 6px; background: #F5F6F8; transition: background .2s ease, transform .2s ease; }
         .fmt-tile:hover .fmt-pfeil { background: #191615; color: #fff; transform: rotate(45deg); }
         .fmt-name { margin-top: auto; padding-top: 18px; font-size: 19px; font-weight: 800; letter-spacing: -.02em; line-height: 1.1; }
         .fmt-sub { margin-top: 3px; font-size: 12.5px; line-height: 1.35; color: rgba(25,22,21,.66); }
-        .fmt-zahl { align-self: flex-start; margin-top: 10px; padding: 3px 9px 4px; border-radius: 999px; background: #F5F6F8; font-size: 11px; font-weight: 800; letter-spacing: .02em; }
+        .fmt-zahl { align-self: flex-start; margin-top: 10px; padding: 3px 9px 4px; border-radius: 4px; background: #F5F6F8; font-size: 11px; font-weight: 800; letter-spacing: .02em; }
         .fmt-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
         /* Mobile: wischbare Zeile, gleiches Muster wie Kategorien-Pills.
            Keine Kind-Selektoren in Inline-Styles (Hydration-Error). */

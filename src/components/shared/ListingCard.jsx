@@ -146,7 +146,7 @@ export function ListingCard(props) {
       style={{ textDecoration: "none", color: "inherit", display: "flex", flexDirection: "column", height: "100%", minWidth: 0, opacity: statusOverlay ? 0.75 : 1 }}
     >
       {/* Bild: Quadrat 1:1 (Denis, 16.09.): fairer Mittelweg fuer gemischte Hoch- und Querfotos, jedes Foto verliert nur 25% */}
-      <div style={{ position: "relative", aspectRatio: "1/1", background: colors.cream, overflow: "hidden", borderRadius: 12 }}>
+      <div style={{ position: "relative", aspectRatio: "1/1", background: colors.cream, overflow: "hidden", borderRadius: 6 }}>
         {/* Farbstreifen des Formats oben an der Karte (Denis 09.12.2026) */}
         {TYP_STREIFEN[listing.listing_type] && <span aria-hidden="true" style={{ position: "absolute", top: 0, left: 0, right: 0, height: 6, background: TYP_STREIFEN[listing.listing_type], zIndex: 2 }} />}
         {cover
@@ -157,7 +157,7 @@ export function ListingCard(props) {
         {/* Oben links: farbiger Typ-Chip + Hinweise */}
         <div style={{ position: "absolute", top: 14, left: 8, display: "flex", flexDirection: "column", gap: 4, alignItems: "flex-start" }}>
           {TYP_CHIP[listing.listing_type] && (
-            <span style={{ ...chip(TYP_CHIP[listing.listing_type].bg, TYP_CHIP[listing.listing_type].color), borderRadius: 5, textTransform: "uppercase", letterSpacing: ".06em", fontWeight: 800 }}>
+            <span style={{ ...chip(TYP_CHIP[listing.listing_type].bg, TYP_CHIP[listing.listing_type].color), borderRadius: 3, textTransform: "uppercase", letterSpacing: ".06em", fontWeight: 800 }}>
               {TYP_CHIP[listing.listing_type].label}
             </span>
           )}
