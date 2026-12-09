@@ -52,7 +52,7 @@ function ConvRow({ c, isBuyer, active, timeLabel, onHide, onRestore, hiddenView,
           onTouchEnd={onTouchEnd}
           style={{
             display: "flex", alignItems: "center", gap: 12, padding: "11px 14px",
-            background: active ? "#E6F5F5" : "#fff",
+            background: active ? "#F5F6F8" : "#fff",
             borderLeft: `3px solid ${active ? colors.teal : "transparent"}`,
             borderBottom: `1px solid ${colors.cream}`,
             transform: `translateX(${dx}px)`,
@@ -74,7 +74,7 @@ function ConvRow({ c, isBuyer, active, timeLabel, onHide, onRestore, hiddenView,
             {/* flexWrap: Chips brechen bei Platzmangel um, statt den Titel wegzudruecken */}
             <div style={{ display: "flex", alignItems: "center", gap: 7, marginBottom: 1, flexWrap: "wrap" }}>
               <p style={{ margin: 0, fontSize: 14, fontWeight: c.hasUnread ? 800 : 700, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis", minWidth: 60, flex: "1 1 auto", maxWidth: "100%" }}>{c.listingTitle || "Gelöschtes Inserat"}</p>
-              <span style={{ flexShrink: 0, display: "inline-flex", alignItems: "center", gap: 3, fontSize: 9, fontWeight: 800, textTransform: "uppercase", letterSpacing: ".03em", padding: "1px 6px", borderRadius: 999, background: isBuyer ? "#E6F5F5" : colors.natureSoft, color: isBuyer ? colors.tealDark : "#3F6B3E" }}>
+              <span style={{ flexShrink: 0, display: "inline-flex", alignItems: "center", gap: 3, fontSize: 9, fontWeight: 800, textTransform: "uppercase", letterSpacing: ".03em", padding: "1px 6px", borderRadius: 999, background: isBuyer ? "#F5F6F8" : colors.natureSoft, color: isBuyer ? colors.tealDark : "#3F6B3E" }}>
                 {isBuyer ? <><ShoppingBag size={9} /> Kaufen</> : <><Tag size={9} /> Verkaufen</>}
               </span>
               {c.is_public && (

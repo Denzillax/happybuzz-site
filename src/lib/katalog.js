@@ -14,7 +14,7 @@ export const K = {
   sand: "#F5F6F8",
   paper: "#FFFFFF",
   honey: "#F4C03F",
-  petrol: "#0B5E5C",
+  petrol: "#191615",
   moss: "#50804F",
   muted: "rgba(20,17,13,0.6)",
 };
@@ -62,7 +62,7 @@ export const input = {
   boxSizing: "border-box",
 };
 export const inputFocus = {
-  border: "1.5px solid #007C7C",
+  border: "1.5px solid #191615",
   boxShadow: "0 0 0 3px rgba(0,124,124,.15)",
 };
 

@@ -15,7 +15,7 @@ import { getPublicProfile, getUserPublicListings, getUserRatings, getUserAvgRati
 import { supabase } from "@/lib/supabase/supabase";
 
 // Katalog-Tokens (wie öffentliche Seiten)
-const K = { ink: "#191615", sand: "#F5F6F8", paper: "#FFFFFF", honey: "#F4C03F", petrol: "#0B5E5C" };
+const K = { ink: "#191615", sand: "#F5F6F8", paper: "#FFFFFF", honey: "#F4C03F", petrol: "#191615" };
 const MONO = "'Manrope', sans-serif";
 const HEAD = "'General Sans','Manrope',sans-serif";
 const monoLabel = { fontSize: 10, fontWeight: 700, fontFamily: fonts.body, letterSpacing: ".07em", textTransform: "uppercase", color: "#686E78" };
@@ -241,7 +241,7 @@ export default function PublicProfilePage() {
                 <button
                   onClick={async () => { setNoteSaving(true); try { await saveUserNote(currentUser.id, params.id, note); setNoteSaved(true); } catch {} finally { setNoteSaving(false); } }}
                   disabled={noteSaving}
-                  style={{ padding: "7px 16px", borderRadius: 8, border: "1px solid #E5E8EC", background: K.petrol, color: "#fff", fontSize: 12, fontWeight: 700, fontFamily: fonts.body, cursor: "pointer", opacity: noteSaving ? 0.6 : 1 }}
+                  style={{ padding: "7px 16px", borderRadius: 8, border: "1px solid #E5E8EC", background: "#F4C03F", color: "#191615", fontSize: 12, fontWeight: 700, fontFamily: fonts.body, cursor: "pointer", opacity: noteSaving ? 0.6 : 1 }}
                 >
                   {noteSaving ? "Speichern…" : "Notiz speichern"}
                 </button>

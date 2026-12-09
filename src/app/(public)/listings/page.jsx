@@ -12,16 +12,16 @@ import { TypeBadge } from "@/components/shared/Badge";
 import { TYP_STREIFEN } from "@/lib/constants";
 
 // Katalog-Tokens (wie öffentliche Seiten)
-const K = { ink: "#191615", sand: "#F5F6F8", paper: "#FFFFFF", honey: "#F4C03F", petrol: "#0B5E5C", moss: "#50804F" };
+const K = { ink: "#191615", sand: "#F5F6F8", paper: "#FFFFFF", honey: "#F4C03F", petrol: "#191615", moss: "#50804F" };
 const MONO = "'Manrope', sans-serif";
 
 const STATUS_CONFIG = {
   active:   { label: "Aktiv", color: colors.green, icon: CheckCircle },
-  expired:  { label: "Abgelaufen", color: "#CD3800", icon: Clock },
+  expired:  { label: "Abgelaufen", color: "#8A5A00", icon: Clock },
   draft:    { label: "Entwurf", color: colors.muted, icon: Clock },
   pending_review: { label: "In Prüfung", color: "#E5A100", icon: Clock },
   pending_hold: { label: "Persönliche Prüfung", color: "#E5A100", icon: Clock },
-  scheduled: { label: "Geplant", color: "#0B5E5C", icon: Clock },
+  scheduled: { label: "Geplant", color: "#191615", icon: Clock },
   paused:   { label: "Pausiert", color: "#E5A100", icon: Pause },
   sold:     { label: "Verkauft", color: colors.blue, icon: CheckCircle },
   rented:   { label: "Vermietet", color: colors.blue, icon: CheckCircle },
@@ -293,7 +293,7 @@ export default function ListingsPage() {
         })()}
 
         {mahnPause && (
-          <div style={{ background: "#FFEBEE", border: "1px solid #F5C2C2", borderRadius: 8, padding: "12px 16px", marginBottom: 18, fontSize: 13.5, color: "#c62828", display: "flex", gap: 10, alignItems: "center", flexWrap: "wrap" }}>
+          <div style={{ background: "#FDECEA", border: "1px solid #F5C2C2", borderRadius: 8, padding: "12px 16px", marginBottom: 18, fontSize: 13.5, color: "#c62828", display: "flex", gap: 10, alignItems: "center", flexWrap: "wrap" }}>
             <span style={{ fontWeight: 800 }}>Inserate pausiert:</span>
             <span style={{ flex: "1 1 200px" }}>Eine Gebührenrechnung ist überfällig. Nach der Zahlung schalten wir deine Inserate wieder frei.</span>
             <Link href="/fees" style={{ fontWeight: 700, color: "#c62828", textDecoration: "underline", whiteSpace: "nowrap" }}>Zur Rechnung</Link>
@@ -348,15 +348,15 @@ export default function ListingsPage() {
           }}>
             <span style={{ fontSize: 13, fontWeight: 700 }}>{selected.size} ausgewählt</span>
             <button onClick={() => handleBatchAction("pause")} disabled={!!batchAction}
-              style={{ padding: "5px 12px", borderRadius: 8, fontSize: 12, fontWeight: 700, border: "1px solid #E5E8EC", background:"#FFF3E0", color: "#CD3800", cursor: "pointer", fontFamily: fonts.body, display: "flex", alignItems: "center", gap: 4 }}>
+              style={{ padding: "5px 12px", borderRadius: 8, fontSize: 12, fontWeight: 700, border: "1px solid #E5E8EC", background:"#FFF4D6", color: "#8A5A00", cursor: "pointer", fontFamily: fonts.body, display: "flex", alignItems: "center", gap: 4 }}>
               <Pause size={12} /> Pausieren
             </button>
             <button onClick={() => handleBatchAction("activate")} disabled={!!batchAction}
-              style={{ padding: "5px 12px", borderRadius: 8, fontSize: 12, fontWeight: 700, border: "1px solid #E5E8EC", background:"#E8F5E9", color: "#2E7D32", cursor: "pointer", fontFamily: fonts.body, display: "flex", alignItems: "center", gap: 4 }}>
+              style={{ padding: "5px 12px", borderRadius: 8, fontSize: 12, fontWeight: 700, border: "1px solid #E5E8EC", background:"#E7F3E4", color: "#3D6B3C", cursor: "pointer", fontFamily: fonts.body, display: "flex", alignItems: "center", gap: 4 }}>
               <Play size={12} /> Aktivieren
             </button>
             <button onClick={() => { if (confirm(`${selected.size} Inserate löschen?`)) handleBatchAction("delete"); }} disabled={!!batchAction}
-              style={{ padding: "5px 12px", borderRadius: 8, fontSize: 12, fontWeight: 700, border: "1px solid #E5E8EC", background:"#FFEBEE", color: "#c62828", cursor: "pointer", fontFamily: fonts.body, display: "flex", alignItems: "center", gap: 4 }}>
+              style={{ padding: "5px 12px", borderRadius: 8, fontSize: 12, fontWeight: 700, border: "1px solid #E5E8EC", background:"#FDECEA", color: "#c62828", cursor: "pointer", fontFamily: fonts.body, display: "flex", alignItems: "center", gap: 4 }}>
               <Trash2 size={12} /> Löschen
             </button>
             <button onClick={() => setSelected(new Set())} style={{ marginLeft: "auto", background: "none", border: "none", cursor: "pointer", fontSize: 12, color: colors.muted, fontFamily: fonts.body }}>
@@ -425,7 +425,7 @@ export default function ListingsPage() {
                             <div style={{ fontSize: 11, color: colors.muted }}><TypeBadge type={l.listing_type} /></div>
                             {l.status === "draft" && l.review_reason && <div style={{ fontSize: 11, color: "#c62828", marginTop: 3, maxWidth: 220, whiteSpace: "normal", lineHeight: 1.3 }}>Abgelehnt: {l.review_reason}</div>}
                             {l.status === "scheduled" && l.publish_at && (
-                              <div style={{ fontSize: 11, color: "#0B5E5C", marginTop: 3, display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
+                              <div style={{ fontSize: 11, color: "#191615", marginTop: 3, display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
                                 <span>Geht live am {new Date(l.publish_at).toLocaleDateString("de-CH", { day: "numeric", month: "short" })}, {new Date(l.publish_at).toLocaleTimeString("de-CH", { hour: "2-digit", minute: "2-digit" })} Uhr</span>
                                 <button
                                   onClick={async () => { try { await publishScheduledNow(l); setListings(prev => prev.map(x => x.id === l.id ? { ...x, status: "active", publish_at: null } : x)); } catch (e) { console.error(e); } }}
@@ -607,7 +607,7 @@ export default function ListingsPage() {
                                   opacity: hasBids ? 0.5 : 1,
                                 }}
                                 onMouseEnter={e => { if (!hasBids) e.currentTarget.style.background = "#FFCDD2"; }}
-                                onMouseLeave={e => { if (!hasBids) e.currentTarget.style.background = "#FFEBEE"; }}>
+                                onMouseLeave={e => { if (!hasBids) e.currentTarget.style.background = "#FDECEA"; }}>
                                 <Trash2 size={14} />
                               </button>
                             )
@@ -660,7 +660,7 @@ export default function ListingsPage() {
                     </div>
 
                     {l.status === "scheduled" && l.publish_at && (
-                      <div style={{ fontSize: 12, color: "#0B5E5C", fontWeight: 700, marginTop: 8, display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
+                      <div style={{ fontSize: 12, color: "#191615", fontWeight: 700, marginTop: 8, display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
                         <span>Geht live am {new Date(l.publish_at).toLocaleDateString("de-CH", { day: "numeric", month: "short" })}, {new Date(l.publish_at).toLocaleTimeString("de-CH", { hour: "2-digit", minute: "2-digit" })} Uhr</span>
                         <button
                           onClick={async () => { try { await publishScheduledNow(l); setListings(prev => prev.map(x => x.id === l.id ? { ...x, status: "active", publish_at: null } : x)); } catch (e) { console.error(e); } }}

@@ -7,7 +7,7 @@ import { calcFeeFromPrice } from "@/lib/fees";
 import BeeIcon from "@/components/shared/BeeIcon";
 import { chf } from "@/lib/formatters";
 
-const K = { ink: "#191615", petrol: "#0B5E5C", honey: "#F4C03F" };
+const K = { ink: "#191615", petrol: "#191615", honey: "#F4C03F" };
 const ICONS = { Car, Clock, Package, Trash2, Pencil };
 
 function ServiceInvoiceEditor({ purchaseId, sellerId, feePercent = 5, onSubmitted }) {
@@ -71,7 +71,7 @@ function ServiceInvoiceEditor({ purchaseId, sellerId, feePercent = 5, onSubmitte
   if (saved) {
     return (
       <div style={{ textAlign: "center", padding: "32px 20px" }}>
-        <div style={{ width: 48, height: 48, borderRadius: "50%", background: "#E6F5F5", display: "flex", alignItems: "center", justifyContent: "center", margin: "0 auto 12px" }}>
+        <div style={{ width: 48, height: 48, borderRadius: "50%", background: "#F5F6F8", display: "flex", alignItems: "center", justifyContent: "center", margin: "0 auto 12px" }}>
           <Send size={20} color={K.petrol} />
         </div>
         <div style={{ fontSize: 16, fontWeight: 700, color: colors.dark, fontFamily: fonts.head }}>Rechnung gesendet</div>

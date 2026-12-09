@@ -14,7 +14,7 @@ import BeeIcon from "@/components/shared/BeeIcon";
 const INK = "#191615";
 const SAND = "#F5F6F8";
 const PAPER = "#FFFFFF";
-const PETROL = "#0B5E5C";
+const PETROL = "#191615";
 const MONO = "'Manrope', sans-serif";
 const HEAD = "'General Sans', 'Manrope', system-ui, sans-serif";
 
@@ -39,7 +39,7 @@ const CATEGORIES = [
     icon: ShoppingBag,
     title: "Kaufen",
     desc: "Suchen, bieten, kaufen & bezahlen",
-    color: "#94B9C9",
+    color: "#5B626C",
     faqs: [
       { q: "Wie kaufe ich einen Artikel?", a: "Finde einen Artikel über die Suche oder Kategorien. Bei Festpreis-Inseraten klickst du auf «Sofort kaufen». Bei Auktionen gibst du ein Gebot ab." },
       { q: "Wie bezahle ich?", a: "Nach dem Kauf erhältst du eine QR-Rechnung mit den Zahlungsinformationen des Verkäufers. Du überweist den Betrag per Banküberweisung oder TWINT." },
@@ -95,7 +95,7 @@ const CATEGORIES = [
     icon: Star,
     title: "Bewertungen",
     desc: "Bewertungen abgeben & verstehen",
-    color: "#F4A100",
+    color: "#8A5A00",
     faqs: [
       { q: "Wie bewerte ich einen Kauf?", a: "Nach Abschluss einer Bestellung (Empfang bestätigt) kannst du den Verkäufer mit 1-5 Sternen bewerten und einen Kommentar hinterlassen." },
       { q: "Kann ich eine Bewertung ändern?", a: "Eine abgeschickte Bewertung lässt sich nicht mehr ändern. Wenn etwas daran falsch ist, schreib uns." },
@@ -107,7 +107,7 @@ const CATEGORIES = [
     icon: CreditCard,
     title: "Gebühren & Zahlung",
     desc: "Bee-Rate, Rechnungen, IBAN & Auszahlung",
-    color: "#94B9C9",
+    color: "#5B626C",
     faqs: [
       { q: "Welche Gebühren fallen an?", a: "Inserieren kostet nichts. Wenn du verkaufst, fällt die Bee-Rate an, 3 bis 10 Prozent nach deiner Wahl. 20 Prozent davon gehen an den Bienenschutz." },
       { q: "Wie erhalte ich meine Gebührenrechnung?", a: "Unter «Gebühren» findest du alle offenen und bezahlten Gebühren. Monatlich wird eine Sammelrechnung erstellt mit QR-Zahlschein." },

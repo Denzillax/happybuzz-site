@@ -29,7 +29,7 @@ const INK = '#191615'
 const SAND = '#F5F6F8'
 const PAPER = '#FFFFFF'
 const HONEY = '#F4C03F'
-const PETROL = '#0B5E5C'
+const PETROL = '#191615'
 
 export function HowItWorks() {
   return (

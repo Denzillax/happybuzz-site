@@ -9,7 +9,7 @@ import { getAllCategories } from "@/lib/listings";
 // ── Katalog-Design-Tokens ──
 const INK = "#191615";
 const SAND = "#F5F6F8";
-const PETROL = "#0B5E5C";
+const PETROL = "#191615";
 const MONO = "'Manrope', sans-serif";
 
 function buildTree(cats) {

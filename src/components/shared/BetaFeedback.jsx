@@ -165,7 +165,7 @@ const FEEDBACK_TYPES = [
   { value: "bug", label: "Bug", icon: Bug, color: "#c62828" },
   { value: "feedback", label: "Feedback", icon: MessageCircle, color: "#F4C03F" },
   { value: "idea", label: "Idee", icon: Lightbulb, color: "#50804F" },
-  { value: "frage", label: "Frage", icon: HelpCircle, color: "#94B9C9" },
+  { value: "frage", label: "Frage", icon: HelpCircle, color: "#5B626C" },
 ];
 
 const STATUS_COLORS = { 0: "#bbb", 1: "#50804F", 2: "#F4A100", 3: "#c62828" };

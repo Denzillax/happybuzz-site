@@ -144,7 +144,7 @@ export default function ImportHelferPage() {
           </div>
         </div>
 
-        <Link href="/listings/new" style={{ fontFamily: BODY, fontSize: 13.5, fontWeight: 700, color: "#0B5E5C", textDecoration: "underline" }}>
+        <Link href="/listings/new" style={{ fontFamily: BODY, fontSize: 13.5, fontWeight: 700, color: "#191615", textDecoration: "underline" }}>
           Zurück zum Inserieren
         </Link>
       </div>

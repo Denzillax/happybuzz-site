@@ -259,7 +259,7 @@ export default function ChatConversation() {
           <ShieldCheck size={14} style={{ flexShrink: 0 }} /> Kontakt- oder Zahlungsdaten vor dem Kauf auszutauschen verstösst gegen die AGB und kann zur Kontosperre führen.
         </div>
       ) : (
-        <div style={{ background: "#E6F5F5", borderBottom: `1px solid ${colors.borderLt}`, padding: "8px 16px", fontSize: 12, fontWeight: 600, color: colors.tealDark, display: "flex", alignItems: "center", justifyContent: "center", gap: 7, textAlign: "center" }}>
+        <div style={{ background: "#F5F6F8", borderBottom: `1px solid ${colors.borderLt}`, padding: "8px 16px", fontSize: 12, fontWeight: 600, color: colors.tealDark, display: "flex", alignItems: "center", justifyContent: "center", gap: 7, textAlign: "center" }}>
           <ShieldCheck size={14} style={{ flexShrink: 0 }} /> Über BEEDARO abwickeln: der Ablauf ist festgehalten und ihr könnt euch bewerten. Kontakt- und Zahlungsdaten (IBAN, Telefon, Mail) erscheinen erst nach Abschluss.
         </div>
       ))}
@@ -309,7 +309,7 @@ export default function ChatConversation() {
                     <p style={{ margin: "2px 0 0", fontSize: 20, fontWeight: 900, color: colors.dark, fontFamily: fonts.head }}>CHF {amount.toLocaleString("de-CH")}</p>
                     {showActions && (
                       <div style={{ display: "flex", gap: 8, marginTop: 10, flexWrap: "wrap" }}>
-                        <button onClick={() => acceptOffer(amount)} disabled={sending} style={{ padding: "7px 14px", borderRadius: 8, border: "none", background: colors.teal, color: "#fff", fontSize: 12, fontWeight: 700, fontFamily: fonts.body, cursor: "pointer" }}>Annehmen</button>
+                        <button onClick={() => acceptOffer(amount)} disabled={sending} style={{ padding: "7px 14px", borderRadius: 8, border: "none", background: "#F4C03F", color: "#191615", fontSize: 12, fontWeight: 700, fontFamily: fonts.body, cursor: "pointer" }}>Annehmen</button>
                         {canCounter && <button onClick={counterOffer} disabled={sending} style={{ padding: "7px 14px", borderRadius: 8, border: `1.5px solid ${colors.border}`, background: "#fff", color: colors.dark, fontSize: 12, fontWeight: 700, fontFamily: fonts.body, cursor: "pointer" }}>Gegenvorschlag</button>}
                         <button onClick={() => rejectOffer(amount)} disabled={sending} style={{ padding: "7px 14px", borderRadius: 8, border: `1.5px solid ${colors.border}`, background: "#fff", color: colors.red, fontSize: 12, fontWeight: 700, fontFamily: fonts.body, cursor: "pointer" }}>Ablehnen</button>
                       </div>
@@ -396,7 +396,7 @@ export default function ChatConversation() {
             <p style={{ margin: "4px 0 0", fontSize: 18, fontWeight: 900, fontFamily: fonts.head, color: colors.dark }}>{preisText(conv.listing)}</p>
             <p style={{ margin: "6px 0 0", fontSize: 12, color: colors.muted }}>{rolleText(conv.listing, isBuyer)}</p>
           </div>
-          <Link href={`/listing/${conv.listing.id}`} style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 6, padding: "10px 14px", borderRadius: 8, background: colors.teal, color: "#fff", fontSize: 13, fontWeight: 700, fontFamily: fonts.body, textDecoration: "none" }}>Zum Inserat</Link>
+          <Link href={`/listing/${conv.listing.id}`} style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 6, padding: "10px 14px", borderRadius: 8, background: "#F4C03F", color: "#191615", fontSize: 13, fontWeight: 700, fontFamily: fonts.body, textDecoration: "none" }}>Zum Inserat</Link>
           {otherUser?.id && (
             <Link href={`/user/${otherUser.id}`} style={{ display: "flex", alignItems: "center", gap: 10, borderTop: `1px solid ${colors.borderLt}`, paddingTop: 14, textDecoration: "none", color: "inherit" }}>
               <div style={{ width: 38, height: 38, borderRadius: "50%", background: colors.yellowSoft, display: "flex", alignItems: "center", justifyContent: "center", overflow: "hidden", flexShrink: 0 }}>

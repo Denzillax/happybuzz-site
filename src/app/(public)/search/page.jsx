@@ -16,7 +16,7 @@ import { getActiveBoosts } from "@/lib/gamification";
 // ── Katalog-Design-Tokens (Hero/ListingCard-konsistent) ──
 const INK = "#191615";
 const PAPER = "#FFFFFF";
-const PETROL = "#0B5E5C";
+const PETROL = "#191615";
 const MONO = "'Manrope', sans-serif";
 
 const SORT_OPTS = [
@@ -166,7 +166,7 @@ function SearchPageInner() {
   // Text, fuer den er schon lief, damit die KI nicht in Schleife sucht.
   // KI-Schalter (gleicher Speicher wie im Header)
   const [kiModus, setKiModus] = useState(false);
-  const KI_FARBE = "#007C7C"; // helleres Teal fuer den KI-Modus
+  const KI_FARBE = "#191615"; // helleres Teal fuer den KI-Modus
   useEffect(() => { try { setKiModus(localStorage.getItem("beedaro_ki_suche") === "1"); } catch {} }, []);
   const toggleKi = () => setKiModus(v => { const n = !v; try { localStorage.setItem("beedaro_ki_suche", n ? "1" : "0"); } catch {} return n; });
   const kiFallbackRef = useRef("");
@@ -330,7 +330,7 @@ function SearchPageInner() {
         {/* KI-Status (Denis 16.09.: Panel weg, der Schalter im Suchfeld ersetzt es).
             Nur sichtbar, wenn die KI gerade sucht oder etwas zu sagen hat. */}
         {(kiLaedt || kiFehler || kiHinweis || kiAuto) && (
-          <div style={{ display: "flex", alignItems: "center", gap: 8, background: kiFehler ? "#FFEBEE" : "#E8F4F3", border: `1px solid ${kiFehler ? "#F5C2C2" : "#007C7C33"}`, borderRadius: 8, padding: "10px 14px", marginBottom: 16, fontSize: 13, fontFamily: fonts.body, color: kiFehler ? "#C62828" : PETROL }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 8, background: kiFehler ? "#FDECEA" : "#F5F6F8", border: `1px solid ${kiFehler ? "#F5C2C2" : "#19161533"}`, borderRadius: 8, padding: "10px 14px", marginBottom: 16, fontSize: 13, fontFamily: fonts.body, color: kiFehler ? "#C62828" : PETROL }}>
             <Sparkles size={14} />
             <span style={{ flex: 1 }}>
               {kiLaedt ? "Die KI sucht nach der Bedeutung…" : (kiFehler || kiHinweis || (kiAuto ? `Zu „${kiAuto}“ gab es keine wörtlichen Treffer. Die KI hat nach der Bedeutung gesucht.` : ""))}

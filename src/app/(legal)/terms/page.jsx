@@ -5,7 +5,7 @@ import Link from "next/link";
 const INK = "#191615";
 const SAND = "#F5F6F8";
 const PAPER = "#FFFFFF";
-const PETROL = "#0B5E5C";
+const PETROL = "#191615";
 const MUTED = "rgba(20,17,13,0.62)";
 const MONO = "'Manrope', sans-serif";
 const HEAD = "'General Sans', 'Manrope', system-ui, sans-serif";

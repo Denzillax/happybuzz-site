@@ -5,7 +5,7 @@ import { supabase } from "@/lib/supabase/supabase";
 import { colors, fonts, radius } from "@/lib/theme";
 import { createNotification } from "@/lib/notifications";
 
-const K = { ink: "#191615", sand: "#F5F6F8", paper: "#FFFFFF", honey: "#F4C03F", petrol: "#0B5E5C" };
+const K = { ink: "#191615", sand: "#F5F6F8", paper: "#FFFFFF", honey: "#F4C03F", petrol: "#191615" };
 
 // Beta-Feedback xmelbel 30.08.: Kaeufer und Verkaeufer bekamen dieselbe
 // Standard-Maske - "Schneller Versand" ergibt fuer einen Kaeufer keinen Sinn.
@@ -76,7 +76,7 @@ export default function RatingSection({ purchase, user, listing, isService, isBu
           {(myRating?.comment || ratingComment) && <span style={{ fontSize: 12, color: colors.muted, marginLeft: "auto" }}>"{myRating?.comment || ratingComment}"</span>}
         </div>
       ) : (
-        <button onClick={() => setShowModal(true)} style={{ width: "100%", padding: 14, borderRadius: 8, border: "1px solid #E5E8EC", background: K.petrol, color: "#fff", fontSize: 14, fontWeight: 800, cursor: "pointer", fontFamily: fonts.body, display: "flex", alignItems: "center", justifyContent: "center", gap: 8 }}>
+        <button onClick={() => setShowModal(true)} style={{ width: "100%", padding: 14, borderRadius: 8, border: "1px solid #E5E8EC", background: "#F4C03F", color: "#191615", fontSize: 14, fontWeight: 800, cursor: "pointer", fontFamily: fonts.body, display: "flex", alignItems: "center", justifyContent: "center", gap: 8 }}>
           <Star size={18} color={K.honey} /> {counterpartName} bewerten
         </button>
       )}

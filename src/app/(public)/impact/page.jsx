@@ -10,7 +10,7 @@ const INK = "#191615";
 const SAND = "#F5F6F8";
 const PAPER = "#FFFFFF";
 const HONEY = "#F4C03F";
-const PETROL = "#0B5E5C";
+const PETROL = "#191615";
 const MOSS = "#50804F";
 const MUTED = "rgba(20,17,13,0.6)";
 const MONO = "'Manrope', sans-serif";
@@ -20,7 +20,7 @@ const BODY = "'Manrope', system-ui, sans-serif";
 const PROJECTS = [
   { icon: TreePine, title: "Waldschutz Schweiz", desc: "Aufforstung und Schutz einheimischer Wälder in den Voralpen. Über 2'000 Bäume gepflanzt.", status: "Aktiv", color: MOSS },
   { icon: Droplets, title: "Gewässerschutz Mittelland", desc: "Renaturierung von Bächen und Feuchtgebieten im Schweizer Mittelland.", status: "Geplant", color: PETROL },
-  { icon: Bird, title: "Biodiversität Alpenraum", desc: "Schutz bedrohter Tier- und Pflanzenarten in den Schweizer Alpen.", status: "Geplant", color: "#C2410C" },
+  { icon: Bird, title: "Biodiversität Alpenraum", desc: "Schutz bedrohter Tier- und Pflanzenarten in den Schweizer Alpen.", status: "Geplant", color: "#8A5A00" },
 ];
 
 const FUNNEL = [

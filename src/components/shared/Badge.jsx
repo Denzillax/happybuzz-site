@@ -33,11 +33,11 @@ export function TypeBadge({ type, style = {} }) {
 
 export function StatusBadge({ status }) {
   const config = {
-    active:   { bg: "#E8F5E9", color: "#2E7D32", label: "Aktiv" },
+    active:   { bg: "#E7F3E4", color: "#3D6B3C", label: "Aktiv" },
     draft:    { bg: colors.warm, color: colors.muted, label: "Entwurf" },
-    paused:   { bg: "#FFF3E0", color: "#CD3800", label: "Pausiert" },
-    sold:     { bg: "#E3F2FD", color: "#1565C0", label: "Verkauft" },
-    rented:   { bg: "#E3F2FD", color: "#1565C0", label: "Vermietet" },
+    paused:   { bg: "#FFF4D6", color: "#8A5A00", label: "Pausiert" },
+    sold:     { bg: "#F5F6F8", color: "#191615", label: "Verkauft" },
+    rented:   { bg: "#F5F6F8", color: "#191615", label: "Vermietet" },
     inactive: { bg: colors.warm, color: colors.muted, label: "Inaktiv" },
   };
   const c = config[status] || config.draft;

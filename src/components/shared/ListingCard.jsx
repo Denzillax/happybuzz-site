@@ -199,7 +199,7 @@ export function ListingCard(props) {
             <button type="button" aria-label="Ähnliche per Bild finden" title="Ähnliche per Bild finden"
               onClick={(e) => { e.preventDefault(); e.stopPropagation(); router.push(`/listing/${listing.id}?bild=1`); }}
               style={{ width: 28, height: 28, borderRadius: "50%", border: "none", background: "rgba(255,255,255,.92)", cursor: "pointer", display: "inline-flex", alignItems: "center", justifyContent: "center", boxShadow: "0 1px 4px rgba(25,22,21,.18)", flexShrink: 0 }}>
-              <ScanSearch size={15} color="#0B5E5C" />
+              <ScanSearch size={15} color="#191615" />
             </button>
           )}
           {(endetBald || istHot) && (<>
@@ -252,7 +252,7 @@ export function ListingCard(props) {
               {gesenkt ? (
                 <>
                   <span style={{ fontSize: 12, color: colors.muted, textDecoration: "line-through", fontVariantNumeric: "tabular-nums" }}>{chf(gesenkt.alt)}</span>
-                  <span style={{ fontSize: 11, fontWeight: 800, color: "#2E7D32", background: "#E8F5E9", padding: "1px 7px", borderRadius: 999 }}>-{gesenkt.prozent} %</span>
+                  <span style={{ fontSize: 11, fontWeight: 800, color: "#3D6B3C", background: "#E7F3E4", padding: "1px 7px", borderRadius: 999 }}>-{gesenkt.prozent} %</span>
                 </>
               ) : (
                 <span style={{ fontSize: 12, color: colors.muted }}>({listing.is_negotiable ? "Verhandelbar" : "Festpreis"})</span>

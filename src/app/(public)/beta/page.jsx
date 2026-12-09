@@ -557,7 +557,7 @@ const TESTS = [
 const STATUS_ICON = {
   0: { icon: Circle, color: "#aaa", label: "Nicht getestet" },
   1: { icon: CheckCircle, color: "#50804F", label: "OK" },
-  2: { icon: AlertTriangle, color: "#F4A100", label: "Teilweise" },
+  2: { icon: AlertTriangle, color: "#8A5A00", label: "Teilweise" },
   3: { icon: AlertTriangle, color: "#c62828", label: "Kaputt" },
 };
 
@@ -679,7 +679,7 @@ export default function BetaTestPage() {
         {/* Kurz erklaert: die Beta in menschlichen Worten (Tester = alle Konten) */}
         <div style={{ background: "#fff", border: "1px solid #E5E8EC", boxShadow: "0 2px 8px rgba(25,22,21,.15)", padding: introOpen ? "20px 22px 18px" : "14px 22px", marginBottom: 20 }}>
           <div onClick={toggleIntro} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", cursor: "pointer", marginBottom: introOpen ? 12 : 0 }}>
-            <p style={{ margin: 0, fontSize: 11, fontWeight: 700, textTransform: "uppercase", letterSpacing: ".12em", color: "#0B5E5C", fontFamily: "'Manrope', sans-serif" }}>
+            <p style={{ margin: 0, fontSize: 11, fontWeight: 700, textTransform: "uppercase", letterSpacing: ".12em", color: "#191615", fontFamily: "'Manrope', sans-serif" }}>
               Kurz erklärt
             </p>
             <ChevronDown size={16} color={colors.muted} style={{ transform: introOpen ? "rotate(180deg)" : "none", transition: "transform .2s" }} />
@@ -724,7 +724,7 @@ export default function BetaTestPage() {
               <strong>Lust auf mehr?</strong> Wir suchen Mitarbeiter für Support,
               Moderation, Finanzen und Manager. Eine Stelle pro Person, Denis
               meldet sich persönlich.{" "}
-              <a href="/bewerben" style={{ color: "#0B5E5C", fontWeight: 700, textDecoration: "none" }}>Mitarbeiter werden</a>
+              <a href="/bewerben" style={{ color: "#191615", fontWeight: 700, textDecoration: "none" }}>Mitarbeiter werden</a>
             </p>
             <p style={{ margin: 0, paddingTop: 12, borderTop: "1px solid rgba(20,17,13,0.12)" }}>
               Hier entsteht gerade etwas, das es in der Schweiz so noch nicht
@@ -742,7 +742,7 @@ export default function BetaTestPage() {
         {/* ── REPARATUR-LOG: was seit Beta-Start gefixt wurde ── */}
         <div style={{ background: "#fff", border: "1px solid #E5E8EC", boxShadow: "0 2px 8px rgba(25,22,21,.15)", padding: repOpen ? "20px 22px 18px" : "14px 22px", marginBottom: 20 }}>
           <div onClick={() => setRepOpen(v => !v)} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", cursor: "pointer", marginBottom: repOpen ? 12 : 0 }}>
-            <p style={{ margin: 0, fontSize: 11, fontWeight: 700, textTransform: "uppercase", letterSpacing: ".12em", color: "#0B5E5C", fontFamily: "'Manrope', sans-serif" }}>
+            <p style={{ margin: 0, fontSize: 11, fontWeight: 700, textTransform: "uppercase", letterSpacing: ".12em", color: "#191615", fontFamily: "'Manrope', sans-serif" }}>
               Reparatur-Log · {REP_LOG.reduce((s, t) => s + t.punkte.length, 0)} Einträge
             </p>
             <ChevronDown size={16} color={colors.muted} style={{ transform: repOpen ? "rotate(180deg)" : "none", transition: "transform .2s" }} />
@@ -757,7 +757,7 @@ export default function BetaTestPage() {
                   zu einem Fix/Feature gefuehrt haben), egal ueber welchen Kanal */}
               {topMelder.length > 0 && (
                 <div style={{ border: "1px solid #E5E8EC", padding: "12px 14px", marginBottom: 18, background: "#FFFFFF" }}>
-                  <p style={{ margin: "0 0 2px", fontFamily: "'Manrope', sans-serif", fontSize: 10.5, fontWeight: 700, letterSpacing: ".12em", textTransform: "uppercase", color: "#0B5E5C" }}>
+                  <p style={{ margin: "0 0 2px", fontFamily: "'Manrope', sans-serif", fontSize: 10.5, fontWeight: 700, letterSpacing: ".12em", textTransform: "uppercase", color: "#191615" }}>
                     Top-Melder · wer meldet, steigt
                   </p>
                   <p style={{ margin: "0 0 8px", fontSize: 11.5, color: colors.muted }}>
@@ -795,7 +795,7 @@ export default function BetaTestPage() {
                           marginTop: 2, fontFamily: "'Manrope', sans-serif",
                           fontSize: 9.5, fontWeight: 700, letterSpacing: ".08em", padding: "2px 0",
                           textAlign: "center",
-                          background: p.typ === "neu" ? "#007C7C" : colors.yellow,
+                          background: p.typ === "neu" ? "#191615" : colors.yellow,
                           color: p.typ === "neu" ? "#fff" : colors.dark,
                         }}>
                           {p.typ === "neu" ? "NEU" : "FIX"}
@@ -811,7 +811,7 @@ export default function BetaTestPage() {
                         <span style={{ minWidth: 0 }}>
                           {p.text}
                           {p.melder && (
-                            <span style={{ fontFamily: "'Manrope', sans-serif", fontSize: 10.5, color: "#0B5E5C" }}> · gemeldet von {p.melder}</span>
+                            <span style={{ fontFamily: "'Manrope', sans-serif", fontSize: 10.5, color: "#191615" }}> · gemeldet von {p.melder}</span>
                           )}
                         </span>
                       </div>
@@ -842,7 +842,7 @@ export default function BetaTestPage() {
           </div>
           <div style={{ display: "flex", gap: 14, marginTop: 8, fontSize: 12 }}>
             <span style={{ color: "#50804F", fontWeight: 600 }}>{okCount} OK</span>
-            <span style={{ color: "#F4A100", fontWeight: 600 }}>{partialCount} teilweise</span>
+            <span style={{ color: "#8A5A00", fontWeight: 600 }}>{partialCount} teilweise</span>
             <span style={{ color: "#c62828", fontWeight: 600 }}>{brokenCount} kaputt</span>
           </div>
         </div>

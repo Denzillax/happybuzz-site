@@ -38,7 +38,7 @@ import { makeArtRef, calcFee } from "@/lib/fees";
 const INK = "#191615";
 const SAND = "#F5F6F8";
 const PAPER = "#FFFFFF";
-const PETROL = "#0B5E5C";
+const PETROL = "#191615";
 const MONO = "'Manrope', sans-serif";
 
 // ── LocationMap: interaktive Leaflet-Karte mit Gemeindegrenze ──
@@ -547,7 +547,7 @@ export default function ListingDetail() {
 
         {/* ── FREIGABE-LEISTE fuer Mitarbeiter bei wartenden Inseraten ── */}
         {istStaff && l.status === "pending_review" && (
-          <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap", padding: "10px 14px", marginBottom: 16, background: "#FFF3E0", borderRadius: 8 }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap", padding: "10px 14px", marginBottom: 16, background: "#FFF4D6", borderRadius: 8 }}>
             <span style={{ fontSize: 13, fontWeight: 700, color: "#8a5a00", marginRight: "auto" }}>Wartet auf Freigabe</span>
             <button onClick={gebeFrei} disabled={reviewBusy} style={{ padding: "8px 18px", borderRadius: 8, border: "none", background: colors.yellow, color: INK, fontSize: 13, fontWeight: 800, fontFamily: fonts.body, cursor: reviewBusy ? "default" : "pointer" }}>
               {reviewBusy ? "Einen Moment…" : "Freigeben"}
@@ -635,7 +635,7 @@ export default function ListingDetail() {
                       background: "rgba(255,255,255,.85)", border: "none", cursor: bildSuche.status === "laedt" ? "default" : "pointer",
                       display: "flex", alignItems: "center", justifyContent: "center", boxShadow: "0 2px 8px rgba(25,22,21,.15)",
                     }}>
-                    {bildSuche.status === "laedt" ? <Loader2 size={19} color="#0B5E5C" className="spin" /> : <ScanSearch size={20} color="#0B5E5C" />}
+                    {bildSuche.status === "laedt" ? <Loader2 size={19} color="#191615" className="spin" /> : <ScanSearch size={20} color="#191615" />}
                   </button>
                 )}
                 {imgs.length > 1 && <>
@@ -656,9 +656,9 @@ export default function ListingDetail() {
 
             {/* ── ÄHNLICH PER BILD (KI) ─────────────── */}
             {bildSuche.status !== "idle" && (
-              <div style={{ background: "#E8F4F3", border: "1px solid #007C7C33", borderRadius: 8, padding: "16px 18px", marginBottom: 20 }}>
+              <div style={{ background: "#F5F6F8", border: "1px solid #19161533", borderRadius: 8, padding: "16px 18px", marginBottom: 20 }}>
                 <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: bildSuche.status === "fertig" && bildSuche.treffer.length ? 14 : 0 }}>
-                  <ScanSearch size={18} color="#0B5E5C" />
+                  <ScanSearch size={18} color="#191615" />
                   <h3 style={{ margin: 0, fontSize: 16, fontWeight: 700, fontFamily: fonts.head, color: INK, flex: 1 }}>Ähnlich per Bild</h3>
                   <button onClick={() => setBildSuche({ status: "idle", treffer: [], hinweis: null, fehler: "" })} aria-label="Schliessen" style={{ background: "none", border: "none", cursor: "pointer", padding: 4, display: "flex" }}><X size={16} color={INK} /></button>
                 </div>
@@ -673,7 +673,7 @@ export default function ListingDetail() {
                       <div key={item.id}>
                         <ListingCard listing={item} userId={user?.id} />
                         {item.grund && (
-                          <p style={{ margin: "8px 0 0", fontSize: 11.5, lineHeight: 1.4, fontWeight: 600, color: "#0B5E5C", background: "#E8F4F3", borderRadius: 8, padding: "5px 8px", display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden" }}>
+                          <p style={{ margin: "8px 0 0", fontSize: 11.5, lineHeight: 1.4, fontWeight: 600, color: "#191615", background: "#F5F6F8", borderRadius: 8, padding: "5px 8px", display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden" }}>
                             {item.grund}
                           </p>
                         )}
@@ -854,7 +854,7 @@ export default function ListingDetail() {
                     </p>
                   </div>
                   <a href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`${l.city}, Schweiz`)}`} target="_blank" rel="noopener noreferrer"
-                    style={{ display: "inline-flex", alignItems: "center", gap: 6, padding: "9px 16px", borderRadius: 8, background: colors.teal, color: "#fff", fontSize: 13, fontWeight: 700, fontFamily: fonts.body, textDecoration: "none", flexShrink: 0 }}>
+                    style={{ display: "inline-flex", alignItems: "center", gap: 6, padding: "9px 16px", borderRadius: 8, background: "#F4C03F", color: "#191615", fontSize: 13, fontWeight: 700, fontFamily: fonts.body, textDecoration: "none", flexShrink: 0 }}>
                     <Navigation size={15} /> Route planen
                   </a>
                 </div>
@@ -884,7 +884,7 @@ export default function ListingDetail() {
               <div style={{ padding: "10px 20px", borderBottom: `1px solid ${colors.borderLt}`, display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10, flexWrap: "wrap" }}>
                 <span style={{ fontSize: 11, color: colors.muted }}>Öffentlich sichtbar. Andere sehen Frage und Antwort.</span>
                 {user && !isOwner && (
-                  <button onClick={startPrivateChat} disabled={sendingMsg} style={{ display: "inline-flex", alignItems: "center", gap: 6, padding: "7px 14px", borderRadius: 8, border: "none", background: colors.teal, color: "#fff", fontSize: 12, fontWeight: 700, fontFamily: fonts.body, cursor: "pointer" }}>
+                  <button onClick={startPrivateChat} disabled={sendingMsg} style={{ display: "inline-flex", alignItems: "center", gap: 6, padding: "7px 14px", borderRadius: 8, border: "none", background: "#F4C03F", color: "#191615", fontSize: 12, fontWeight: 700, fontFamily: fonts.body, cursor: "pointer" }}>
                     <MessageCircle size={14} /> Nachricht an Verkäufer
                   </button>
                 )}
@@ -912,7 +912,7 @@ export default function ListingDetail() {
                               boxShadow: (isMe || nurEmoji) ? "none" : "0 1px 2px rgba(0,0,0,.08)",
                             }}>
                               {/* Name IMMER zeigen, oeffentliche Fragen sieht jeder */}
-                              <p style={{ margin: "0 0 1px", fontSize: 11, fontWeight: 700, color: nurEmoji ? colors.muted : (isMe ? "rgba(255,255,255,.85)" : (isSeller ? "#0B5E5C" : colors.dark)) }}>
+                              <p style={{ margin: "0 0 1px", fontSize: 11, fontWeight: 700, color: nurEmoji ? colors.muted : (isMe ? "rgba(255,255,255,.85)" : (isSeller ? "#191615" : colors.dark)) }}>
                                 {isMe ? `Du · ${msg.sender?.display_name || ""}`.replace(/ · $/, "") : (msg.sender?.display_name || "Benutzer")}
                                 {isSeller && <span style={{ fontSize: 9, padding: "1px 6px", borderRadius: 999, background: colors.yellow, color: INK, fontWeight: 700, marginLeft: 5 }}>Verkäufer</span>}
                               </p>
@@ -1000,7 +1000,7 @@ export default function ListingDetail() {
                 {(() => { const g = preisGesenkt(l); return g && l.status === "active" ? (
                   <p style={{ margin: "2px 0 0", display: "flex", alignItems: "center", gap: 8, fontSize: 13 }}>
                     <span style={{ color: colors.muted, textDecoration: "line-through", fontVariantNumeric: "tabular-nums" }}>CHF {fmtPrice(g.alt)}</span>
-                    <span style={{ fontSize: 11.5, fontWeight: 800, color: "#2E7D32", background: "#E8F5E9", padding: "2px 8px", borderRadius: 999 }}>Preis gesenkt, -{g.prozent} %</span>
+                    <span style={{ fontSize: 11.5, fontWeight: 800, color: "#3D6B3C", background: "#E7F3E4", padding: "2px 8px", borderRadius: 999 }}>Preis gesenkt, -{g.prozent} %</span>
                   </p>
                 ) : null; })()}
               </div>
@@ -1076,7 +1076,7 @@ export default function ListingDetail() {
                 </div>
               )}
               {l.status === "rented" && (
-                <div style={{ padding: "14px", borderRadius: radius.sm, background: "#E3F2FD", color: "#1565C0", fontSize: 14, fontWeight: 700, textAlign: "center" }}>
+                <div style={{ padding: "14px", borderRadius: radius.sm, background: "#F5F6F8", color: "#191615", fontSize: 14, fontWeight: 700, textAlign: "center" }}>
                   Aktuell vermietet
                 </div>
               )}
@@ -1086,7 +1086,7 @@ export default function ListingDetail() {
                 </div>
               )}
               {l.status === "paused" && (
-                <div style={{ padding: "14px", borderRadius: radius.sm, background: "#FFF3E0", color: "#CD3800", fontSize: 14, fontWeight: 700, textAlign: "center" }}>
+                <div style={{ padding: "14px", borderRadius: radius.sm, background: "#FFF4D6", color: "#8A5A00", fontSize: 14, fontWeight: 700, textAlign: "center" }}>
                   Vorübergehend pausiert
                 </div>
               )}
@@ -1105,12 +1105,12 @@ export default function ListingDetail() {
                   {myBid && !isOwner && (
                     <div style={{
                       padding: "10px 14px", borderRadius: 8, marginBottom: 12,
-                      background: bids[0]?.bidder_id === user?.id ? "#E8F5E9" : "#FFF3E0",
+                      background: bids[0]?.bidder_id === user?.id ? "#E7F3E4" : "#FFF4D6",
                       border: `1px solid ${bids[0]?.bidder_id === user?.id ? "#B8D8B8" : "#FFD0A0"}`,
                       fontSize: 13,
                     }}>
                       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 10 }}>
-                        <span style={{ display: "inline-flex", alignItems: "center", gap: 7, fontWeight: 700, fontSize: 14, color: bids[0]?.bidder_id === user?.id ? "#2E7D32" : "#E65100" }}>
+                        <span style={{ display: "inline-flex", alignItems: "center", gap: 7, fontWeight: 700, fontSize: 14, color: bids[0]?.bidder_id === user?.id ? "#3D6B3C" : "#8A5A00" }}>
                           {bids[0]?.bidder_id === user?.id ? <CheckCircle size={17} /> : <AlertCircleBid size={17} />}
                           {bids[0]?.bidder_id === user?.id ? "Du führst" : "Du wurdest überboten"}
                         </span>
@@ -1198,7 +1198,7 @@ export default function ListingDetail() {
                       const kurz = (name.slice(0, 2) || "?");
                       const basis = { width: 36, height: 36, borderRadius: "50%", flexShrink: 0, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 13, fontWeight: 800, overflow: "hidden" };
                       if (offen && b.bidder?.avatar_url) return <span className="bid-avatar" style={basis}><img src={b.bidder.avatar_url} alt="" style={{ width: "100%", height: "100%", objectFit: "cover" }} /></span>;
-                      if (offen) return <span className="bid-avatar" style={{ ...basis, background: colors.teal, color: "#fff", textTransform: "uppercase" }}>{kurz}</span>;
+                      if (offen) return <span className="bid-avatar" style={{ ...basis, background: "#F4C03F", color: "#191615", textTransform: "uppercase" }}>{kurz}</span>;
                       return <span className="bid-avatar" style={{ ...basis, background: "#F1F3F5", color: colors.muted }}>{kurz}</span>;
                     };
                     return (
@@ -1216,7 +1216,7 @@ export default function ListingDetail() {
                         <div key={b.id || i} className="bid-row" style={{
                           display: "flex", alignItems: "center", gap: 10,
                           padding: "10px 12px", borderRadius: fuehrt ? 12 : 0,
-                          background: fuehrt ? "#E6F5F5" : "transparent",
+                          background: fuehrt ? "#F5F6F8" : "transparent",
                           borderBottom: fuehrt ? "none" : `1px solid ${colors.borderLt}`,
                           marginBottom: fuehrt ? 2 : 0,
                         }}>
@@ -1524,7 +1524,7 @@ export default function ListingDetail() {
                               } catch (err) { setBidError(err.message); }
                               finally { setBidding(false); }
                             }} disabled={bidding || (bidModal === "bid" && !bidAmount)}
-                              style={{ flex: 1, padding: "14px", borderRadius: 8, border: "none", background: colors.teal, color: "#fff", fontSize: 14, fontWeight: 800, cursor: "pointer", fontFamily: fonts.body, opacity: bidding ? 0.6 : 1 }}>
+                              style={{ flex: 1, padding: "14px", borderRadius: 8, border: "none", background: "#F4C03F", color: "#191615", fontSize: 14, fontWeight: 800, cursor: "pointer", fontFamily: fonts.body, opacity: bidding ? 0.6 : 1 }}>
                               {bidding ? "Wird verarbeitet..." : bidModal === "bid" ? "Gebot bestätigen" : "Kaufen"}
                             </button>
                           </div>
@@ -1698,7 +1698,7 @@ export default function ListingDetail() {
                 </div>
               )}
               {buyState === "error" && (
-                <div style={{ marginTop: 12, padding: 14, borderRadius: radius.sm, background: "#FFEBEE", textAlign: "center" }}>
+                <div style={{ marginTop: 12, padding: 14, borderRadius: radius.sm, background: "#FDECEA", textAlign: "center" }}>
                   <p style={{ margin: 0, fontSize: 13, color: "#C62828" }}>{buyError}</p>
                   <button onClick={() => setBuyState("idle")} style={{ marginTop: 6, fontSize: 12, color: colors.blue, background: "none", border: "none", cursor: "pointer" }}>Nochmal versuchen</button>
                 </div>
@@ -1717,9 +1717,9 @@ export default function ListingDetail() {
 
             {/* ── PROFIL-WARNUNG ──────────────────────── */}
             {profileWarning && (
-              <div style={{ background: "#FFF3E0", border: "1.5px solid #F4A100", borderRadius: 8, padding: "16px 18px", marginBottom: 14 }}>
-                <p style={{ margin: "0 0 8px", fontSize: 13, fontWeight: 700, color: "#CD3800" }}>Profil unvollständig:</p>
-                {profileWarning.map((m, i) => <p key={i} style={{ margin: "0 0 3px", fontSize: 12, color: "#CD3800" }}>• {m}</p>)}
+              <div style={{ background: "#FFF4D6", border: "1.5px solid #F4A100", borderRadius: 8, padding: "16px 18px", marginBottom: 14 }}>
+                <p style={{ margin: "0 0 8px", fontSize: 13, fontWeight: 700, color: "#8A5A00" }}>Profil unvollständig:</p>
+                {profileWarning.map((m, i) => <p key={i} style={{ margin: "0 0 3px", fontSize: 12, color: "#8A5A00" }}>• {m}</p>)}
                 <a href="/settings" style={{ display: "inline-block", marginTop: 10, padding: "7px 16px", borderRadius: 8, background: "#F4A100", color: "#fff", fontSize: 12, fontWeight: 700, textDecoration: "none" }}>Einstellungen öffnen</a>
               </div>
             )}
@@ -1822,7 +1822,7 @@ export default function ListingDetail() {
                     <img src={qrSrc} alt="QR-Code" width={240} height={240} style={{ display: "block", margin: "0 auto", borderRadius: 8 }} />
                     <p style={{ margin: "12px 0 0", fontSize: 13, fontWeight: 700, color: colors.dark, wordBreak: "break-word" }}>{l?.title}</p>
                     <div style={{ display: "flex", gap: 8, marginTop: 16 }} className="no-print">
-                      <button onClick={() => window.print()} style={{ flex: 1, display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 6, padding: "10px 0", borderRadius: 8, border: "none", background: colors.teal, color: "#fff", fontSize: 13, fontWeight: 700, fontFamily: fonts.body, cursor: "pointer" }}>
+                      <button onClick={() => window.print()} style={{ flex: 1, display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 6, padding: "10px 0", borderRadius: 8, border: "none", background: "#F4C03F", color: "#191615", fontSize: 13, fontWeight: 700, fontFamily: fonts.body, cursor: "pointer" }}>
                         <Printer size={15} /> Drucken
                       </button>
                       <button onClick={() => setShowQr(false)} style={{ flex: 1, padding: "10px 0", borderRadius: 8, border: `1.5px solid ${colors.border}`, background: "#fff", color: colors.dark, fontSize: 13, fontWeight: 700, fontFamily: fonts.body, cursor: "pointer" }}>

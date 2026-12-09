@@ -6,7 +6,7 @@ import { Mail, MapPin, Clock, Send, CheckCircle } from "lucide-react";
 const INK = "#191615";
 const SAND = "#F5F6F8";
 const PAPER = "#FFFFFF";
-const PETROL = "#0B5E5C";
+const PETROL = "#191615";
 const MOSS = "#50804F";
 const MUTED = "rgba(20,17,13,0.6)";
 const MONO = "'Manrope', sans-serif";

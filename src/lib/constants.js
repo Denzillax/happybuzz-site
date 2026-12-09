@@ -20,8 +20,8 @@ export const LISTING_STATUSES = [
   { value: "draft",   label: "Entwurf",   color: "#686E78" },
   { value: "active",  label: "Aktiv",     color: "#50804F" },
   { value: "paused",  label: "Pausiert",  color: "#E5A100" },
-  { value: "sold",    label: "Verkauft",  color: "#94B9C9" },
-  { value: "rented",  label: "Vermietet", color: "#94B9C9" },
+  { value: "sold",    label: "Verkauft",  color: "#5B626C" },
+  { value: "rented",  label: "Vermietet", color: "#5B626C" },
   { value: "expired", label: "Abgelaufen",color: "#C62828" },
   { value: "deleted", label: "Gelöscht",  color: "#C62828" },
 ];
@@ -49,7 +49,7 @@ export const BEE_LEVELS = [
   { key: "busy_bee",     label: "Busy Bee",      min: 10,  max: 50,  color: "#F4C03F", maxListings: 10, benefits: ["10 aktive Inserate", "Bee-Badge im Profil"] },
   { key: "hive_builder", label: "Hive Builder",  min: 50,  max: 150, color: "#E5922E", maxListings: 25, benefits: ["25 aktive Inserate", "Verified-Badge", "Inserate werden höher angezeigt"] },
   { key: "queen",        label: "Queen Bee",     min: 150, max: 500, color: "#50804F", maxListings: 50, benefits: ["50 aktive Inserate", "Priority Support", "Profil-Highlight"] },
-  { key: "legend",       label: "Bee Legend",    min: 500, max: Infinity, color: "#94B9C9", maxListings: -1, benefits: ["Unbegrenzte Inserate", "Early Access", "Community-Legende"] },
+  { key: "legend",       label: "Bee Legend",    min: 500, max: Infinity, color: "#5B626C", maxListings: -1, benefits: ["Unbegrenzte Inserate", "Early Access", "Community-Legende"] },
 ];
 
 export function getBeeLevel(impactTotal) {

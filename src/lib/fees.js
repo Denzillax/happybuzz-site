@@ -104,27 +104,27 @@ export async function getInvoicesForSeller(sellerId) {
 
 // ─── Status-Konfiguration ────────────────────────────────────
 export const FEE_STATUS = {
-  open:            { color: "#CD3800", bg: "#FFF3E0", label: "Offen" },
-  pending_payment: { color: "#1565C0", bg: "#E3F2FD", label: "Gemeldet" },
-  paid:            { color: "#2E7D32", bg: "#E8F5E9", label: "Bezahlt" },
-  overdue:         { color: "#c62828", bg: "#FFEBEE", label: "Überfällig" },
+  open:            { color: "#8A5A00", bg: "#FFF4D6", label: "Offen" },
+  pending_payment: { color: "#191615", bg: "#F5F6F8", label: "Gemeldet" },
+  paid:            { color: "#3D6B3C", bg: "#E7F3E4", label: "Bezahlt" },
+  overdue:         { color: "#c62828", bg: "#FDECEA", label: "Überfällig" },
 };
 
 export const LISTING_STATUS = {
-  active:        { color: "#2E7D32", bg: "#E8F5E9", label: "Aktiv" },
+  active:        { color: "#3D6B3C", bg: "#E7F3E4", label: "Aktiv" },
   draft:         { color: "#5B626C",    bg: "#F5F6F8", label: "Entwurf" },
-  paused:        { color: "#CD3800", bg: "#FFF3E0", label: "Pausiert" },
-  sold:          { color: "#1565C0", bg: "#E3F2FD", label: "Verkauft" },
-  rented:        { color: "#1565C0", bg: "#E3F2FD", label: "Vermietet" },
+  paused:        { color: "#8A5A00", bg: "#FFF4D6", label: "Pausiert" },
+  sold:          { color: "#191615", bg: "#F5F6F8", label: "Verkauft" },
+  rented:        { color: "#191615", bg: "#F5F6F8", label: "Vermietet" },
   inactive:      { color: "#5B626C",    bg: "#F5F6F8", label: "Inaktiv" },
-  pending_pause: { color: "#c62828", bg: "#FFEBEE", label: "Wird pausiert" },
+  pending_pause: { color: "#c62828", bg: "#FDECEA", label: "Wird pausiert" },
 };
 
 export const ORDER_STATUS = {
-  confirmed:  { color: "#2E7D32", bg: "#E8F5E9", label: "Bestätigt" },
-  cancelled:  { color: "#c62828", bg: "#FFEBEE", label: "Storniert" },
-  completed:  { color: "#1565C0", bg: "#E3F2FD", label: "Abgeschlossen" },
-  disputed:   { color: "#CD3800", bg: "#FFF3E0", label: "Streitfall" },
+  confirmed:  { color: "#3D6B3C", bg: "#E7F3E4", label: "Bestätigt" },
+  cancelled:  { color: "#c62828", bg: "#FDECEA", label: "Storniert" },
+  completed:  { color: "#191615", bg: "#F5F6F8", label: "Abgeschlossen" },
+  disputed:   { color: "#8A5A00", bg: "#FFF4D6", label: "Streitfall" },
   refunded:   { color: "#5B626C",    bg: "#F5F6F8", label: "Erstattet" },
 };
 

@@ -136,9 +136,9 @@ function NewListingPageInner() {
       </div>
       {profileWarning && (
         <div style={{ maxWidth: 900, margin: "0 auto", padding: "16px 20px 0" }}>
-          <div style={{ background: "#FFF3E0", border: "1.5px solid #F4A100", borderRadius: 8, padding: "16px 20px" }}>
-            <p style={{ margin: "0 0 8px", fontSize: 14, fontWeight: 700, color: "#CD3800" }}>Profil unvollständig, bitte ergänzen:</p>
-            {profileWarning.map((m, i) => <p key={i} style={{ margin: "0 0 4px", fontSize: 13, color: "#CD3800" }}>• {m}</p>)}
+          <div style={{ background: "#FFF4D6", border: "1.5px solid #F4A100", borderRadius: 8, padding: "16px 20px" }}>
+            <p style={{ margin: "0 0 8px", fontSize: 14, fontWeight: 700, color: "#8A5A00" }}>Profil unvollständig, bitte ergänzen:</p>
+            {profileWarning.map((m, i) => <p key={i} style={{ margin: "0 0 4px", fontSize: 13, color: "#8A5A00" }}>• {m}</p>)}
             <a href="/settings" style={{ display: "inline-block", marginTop: 10, padding: "8px 20px", borderRadius: 8, background: "#F4A100", color: "#fff", fontSize: 13, fontWeight: 700, textDecoration: "none" }}>Zu den Einstellungen</a>
           </div>
         </div>
@@ -155,12 +155,12 @@ function NewListingPageInner() {
               boxShadow: "0 2px 8px rgba(25,22,21,.15)",
             }}
           >
-            <Copy size={15} color="#007C7C" /> Letztes Inserat als Vorlage verwenden
+            <Copy size={15} color="#191615" /> Letztes Inserat als Vorlage verwenden
           </button>
         </div>
       ) : (
         <div style={{ maxWidth: 680, margin: "0 auto", padding: "24px 16px 0" }}>
-          <div style={{ display: "flex", alignItems: "center", gap: 8, padding: "10px 14px", borderRadius: 8, background: "#E6F5F5", border: "1px solid #007C7C33", fontSize: 13, color: "#0B5E5C", fontFamily: "'Manrope', sans-serif" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 8, padding: "10px 14px", borderRadius: 8, background: "#F5F6F8", border: "1px solid #19161533", fontSize: 13, color: "#191615", fontFamily: "'Manrope', sans-serif" }}>
             <Copy size={15} /> Felder aus einem bestehenden Inserat übernommen. Titel und Fotos bitte neu setzen.
           </div>
         </div>

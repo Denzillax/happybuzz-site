@@ -9,7 +9,7 @@ const INK = "#191615";
 const SAND = "#F5F6F8";
 const PAPER = "#FFFFFF";
 const HONEY = "#F4C03F";
-const PETROL = "#0B5E5C";
+const PETROL = "#191615";
 const MOSS = "#50804F";
 const MUTED = "rgba(20,17,13,0.6)";
 const MONO = "'Manrope', sans-serif";
@@ -20,7 +20,7 @@ const TYPES = [
   { icon: Tag, title: "Festpreis", desc: "Fester Preis, sofort kaufen. Passt, wenn du weisst, was dein Artikel wert ist.", color: HONEY },
   { icon: Gavel, title: "Auktion", desc: "Du setzt einen Startpreis, die Bieter entscheiden. Lohnt sich bei Sammlerstücken und allem, dessen Wert schwer zu schätzen ist.", color: PETROL },
   { icon: Home, title: "Miete", desc: "Vermieten statt verkaufen. Gut für Werkzeug, Geräte und Sportsachen, die man selten braucht.", color: "#8B6DB0" },
-  { icon: Wrench, title: "Service", desc: "Du bietest eine Dienstleistung an, Kunden fragen einen Termin an. Abgerechnet wird, wenn die Arbeit gemacht ist.", color: "#C2410C" },
+  { icon: Wrench, title: "Service", desc: "Du bietest eine Dienstleistung an, Kunden fragen einen Termin an. Abgerechnet wird, wenn die Arbeit gemacht ist.", color: "#8A5A00" },
   { icon: Gift, title: "Gratis", desc: "Verschenken statt wegwerfen. Nur Abholung, keine Gebühren.", color: MOSS },
 ];
 

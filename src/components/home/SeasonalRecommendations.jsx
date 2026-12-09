@@ -5,7 +5,7 @@ import { Sun, Leaf, Snowflake, Flower2 } from "lucide-react";
 const HEAD = "'General Sans', 'Manrope', system-ui, sans-serif";
 const MUTED = "#686E78";
 const DARK = "#191615";
-const TEAL = "#007C7C";
+const TEAL = "#191615";
 
 // Jahreszeit aus Monat (0-11) ableiten.
 function getSeason(month) {
@@ -51,7 +51,7 @@ export function SeasonalRecommendations() {
           .season-img { flex: none; height: 120px; width: 100%; }
         }
       `}</style>
-      <div className="season-band" style={{ overflow: "hidden", borderRadius: 8, background: "#E8F4F3" }}>
+      <div className="season-band" style={{ overflow: "hidden", borderRadius: 8, background: "#F5F6F8" }}>
         <div style={{ flex: "1 1 auto", padding: "clamp(18px, 3vw, 28px)", minWidth: 0 }}>
           <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 4 }}>
             <div style={{ width: 34, height: 34, borderRadius: 8, background: "#fff", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>

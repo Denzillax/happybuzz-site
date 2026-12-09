@@ -224,7 +224,7 @@ export default function InvoicePage() {
           </p>
         )}
         {isDeposit && (
-          <p style={{ margin: "0 0 16px", padding: "8px 12px", background: damageAmount > 0 ? "#FFF3E0" : "#E8F5E9", borderRadius: 0, fontSize: 10, color: damageAmount > 0 ? "#E65100" : "#50804F", fontFamily: f, lineHeight: 1.5 }}>
+          <p style={{ margin: "0 0 16px", padding: "8px 12px", background: damageAmount > 0 ? "#FFF4D6" : "#E7F3E4", borderRadius: 0, fontSize: 10, color: damageAmount > 0 ? "#8A5A00" : "#50804F", fontFamily: f, lineHeight: 1.5 }}>
             {damageAmount > 0
               ? `Teilrückerstattung: Kaution CHF ${fmt(depositAmount)} abzüglich Schaden CHF ${fmt(damageAmount)} = CHF ${fmt(refundAmount)}.`
               : "Die Kaution wird vollständig an den Mieter zurückerstattet. Keine Gebühren auf Kautionsrückerstattungen."}

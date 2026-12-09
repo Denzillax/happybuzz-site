@@ -29,7 +29,7 @@ import { serviceQrPayload } from "@/lib/swissQR";
 import SwissQRImage from "@/components/shared/SwissQRImage";
 
 // Katalog-Tokens (wie öffentliche Seiten)
-const K = { ink: "#191615", sand: "#F5F6F8", paper: "#FFFFFF", honey: "#F4C03F", petrol: "#0B5E5C", moss: "#50804F" };
+const K = { ink: "#191615", sand: "#F5F6F8", paper: "#FFFFFF", honey: "#F4C03F", petrol: "#191615", moss: "#50804F" };
 const MONO = "'Manrope', sans-serif";
 const HEAD = "'General Sans','Manrope',sans-serif";
 
@@ -107,7 +107,7 @@ function ServiceInvoiceView({ purchaseId, totalPrice, sellerProfile, onPay, acti
           </div>
         </div>
       )}
-      <button onClick={onPay} disabled={acting} style={{ width: "100%", padding: 14, borderRadius: 8, border: "none", background: "#007C7C", color: "#fff", fontSize: 14, fontWeight: 800, cursor: "pointer" }}>
+      <button onClick={onPay} disabled={acting} style={{ width: "100%", padding: 14, borderRadius: 8, border: "none", background: "#F4C03F", color: "#191615", fontSize: 14, fontWeight: 800, cursor: "pointer" }}>
         {acting ? "Wird gespeichert..." : "Ich habe bezahlt"}
       </button>
     </div>
@@ -348,7 +348,7 @@ export default function OrderDetailPage() {
       {salePopup && (
         <div onClick={() => setSalePopup(null)} style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,.55)", zIndex: 10000, display: "flex", alignItems: "center", justifyContent: "center", padding: 20 }}>
           <div onClick={(e) => e.stopPropagation()} style={{ background: "#fff", borderRadius: 8, padding: "28px 26px", maxWidth: 360, width: "100%", textAlign: "center", fontFamily: fonts.body }}>
-            <div style={{ width: 56, height: 56, borderRadius: "50%", background: "#E6F5F5", display: "flex", alignItems: "center", justifyContent: "center", margin: "0 auto 14px" }}>
+            <div style={{ width: 56, height: 56, borderRadius: "50%", background: "#F5F6F8", display: "flex", alignItems: "center", justifyContent: "center", margin: "0 auto 14px" }}>
               <Star size={28} color={colors.teal} fill={colors.teal} />
             </div>
             <h3 style={{ margin: "0 0 6px", fontSize: 19, fontWeight: 900, fontFamily: fonts.head, color: colors.dark }}>{finishedLabel}!</h3>
@@ -358,7 +358,7 @@ export default function OrderDetailPage() {
             </div>
             <p style={{ margin: "0 0 16px", fontSize: 14, color: colors.muted }}>Du hast jetzt <b style={{ color: "#A66700" }}>{salePopup.balance} Nektar</b>. Einlösen?</p>
             <div style={{ display: "flex", gap: 10 }}>
-              <Link href="/hive" onClick={() => setSalePopup(null)} style={{ flex: 1, padding: "12px 0", borderRadius: 8, background: K.petrol, color: "#fff", fontSize: 14, fontWeight: 800, textDecoration: "none" }}>Belohnungen einlösen</Link>
+              <Link href="/hive" onClick={() => setSalePopup(null)} style={{ flex: 1, padding: "12px 0", borderRadius: 8, background: "#F4C03F", color: "#191615", fontSize: 14, fontWeight: 800, textDecoration: "none" }}>Belohnungen einlösen</Link>
               <button onClick={() => setSalePopup(null)} style={{ padding: "12px 18px", borderRadius: 8, border: `1.5px solid ${colors.border}`, background: "#fff", color: colors.muted, fontSize: 13, cursor: "pointer", fontFamily: fonts.body }}>Schliessen</button>
             </div>
           </div>
@@ -388,7 +388,7 @@ export default function OrderDetailPage() {
             {!isService && <div style={{ fontSize: 13, color: colors.muted }}>Lieferart: {shippingLabel}</div>}
             {/* Lieferfrist: nur wenn laenger als Standard und noch nicht verschickt */}
             {!isService && !isRental && (listing?.handling_days || 2) > 2 && ["confirmed", "payment_pending", "payment_marked", "paid"].includes(p.status) && (
-              <div style={{ fontSize: 13, color: "#0B5E5C", fontWeight: 600 }}>
+              <div style={{ fontSize: 13, color: "#191615", fontWeight: 600 }}>
                 Versand innert {handlingLabel(listing.handling_days)} nach Zahlungseingang angekündigt
               </div>
             )}
@@ -408,7 +408,7 @@ export default function OrderDetailPage() {
           <div>
             {/* Status-Banner */}
             {isFinished && (
-              <div style={{ background: "#E8F5E9", borderRadius: 8, padding: "16px 20px", marginBottom: 16, display: "flex", alignItems: "center", gap: 10 }}>
+              <div style={{ background: "#E7F3E4", borderRadius: 8, padding: "16px 20px", marginBottom: 16, display: "flex", alignItems: "center", gap: 10 }}>
                 <CheckCircle size={20} color="#50804F" />
                 <div>
                   <div style={{ fontSize: 15, fontWeight: 700, color: "#50804F" }}>{finishedLabel}</div>
@@ -440,22 +440,22 @@ export default function OrderDetailPage() {
                 )}
                 {/* SERVICE: Buyer hat bezahlt, wartet */}
                 {isService && isBuyer && p.status === "payment_marked" && (
-                  <div style={{ textAlign: "center", padding: 16 }}><Clock size={28} color="#007C7C" style={{ marginBottom: 8 }} /><p style={{ fontSize: 15, fontWeight: 700, margin: "0 0 4px" }}>Zahlung markiert</p><p style={{ fontSize: 13, color: "#686E78", margin: 0 }}>Der Anbieter prüft deine Zahlung.</p></div>
+                  <div style={{ textAlign: "center", padding: 16 }}><Clock size={28} color="#191615" style={{ marginBottom: 8 }} /><p style={{ fontSize: 15, fontWeight: 700, margin: "0 0 4px" }}>Zahlung markiert</p><p style={{ fontSize: 13, color: "#686E78", margin: 0 }}>Der Anbieter prüft deine Zahlung.</p></div>
                 )}
                 {/* SERVICE: Anbieter wartet auf Zahlung */}
                 {isService && isSeller && p.status === "payment_pending" && (
-                  <div style={{ textAlign: "center", padding: 16 }}><FileText size={32} color="#007C7C" style={{ marginBottom: 8 }} /><p style={{ fontSize: 15, fontWeight: 700, margin: "0 0 4px" }}>Rechnung gesendet</p><p style={{ fontSize: 13, color: "#686E78", margin: "0 0 4px" }}>{p.notes}</p><p style={{ fontSize: 15, fontWeight: 800, margin: 0 }}>CHF {parseFloat(p.price || 0).toFixed(2)}</p></div>
+                  <div style={{ textAlign: "center", padding: 16 }}><FileText size={32} color="#191615" style={{ marginBottom: 8 }} /><p style={{ fontSize: 15, fontWeight: 700, margin: "0 0 4px" }}>Rechnung gesendet</p><p style={{ fontSize: 13, color: "#686E78", margin: "0 0 4px" }}>{p.notes}</p><p style={{ fontSize: 15, fontWeight: 800, margin: 0 }}>CHF {parseFloat(p.price || 0).toFixed(2)}</p></div>
                 )}
                 {/* SERVICE: Seller sieht Zahlung markiert */}
                 {isService && isSeller && p.status === "payment_marked" && (
-                  <div><h3 style={{ fontSize: 15, fontWeight: 800, margin: "0 0 8px" }}>Zahlung pruefen</h3><p style={{ fontSize: 13, color: colors.muted, marginBottom: 14 }}>Der Kunde hat CHF {parseFloat(p.price || 0).toFixed(2)} als bezahlt markiert.</p><button onClick={() => doAction(confirmPayment, p.id, user.id)} disabled={acting} style={{ width: "100%", padding: 14, borderRadius: 8, border: "none", background: "#007C7C", color: "#fff", fontSize: 14, fontWeight: 800, cursor: "pointer" }}>{acting ? "Wird gespeichert..." : "Zahlung erhalten"}</button></div>
+                  <div><h3 style={{ fontSize: 15, fontWeight: 800, margin: "0 0 8px" }}>Zahlung pruefen</h3><p style={{ fontSize: 13, color: colors.muted, marginBottom: 14 }}>Der Kunde hat CHF {parseFloat(p.price || 0).toFixed(2)} als bezahlt markiert.</p><button onClick={() => doAction(confirmPayment, p.id, user.id)} disabled={acting} style={{ width: "100%", padding: 14, borderRadius: 8, border: "none", background: "#F4C03F", color: "#191615", fontSize: 14, fontWeight: 800, cursor: "pointer" }}>{acting ? "Wird gespeichert..." : "Zahlung erhalten"}</button></div>
                 )}
 
                 {!isService && isBuyer && (p.status === "confirmed" || p.status === "pending_payment") && (
                   <div>
                     <h3 style={{ fontSize: 15, fontWeight: 800, margin: "0 0 8px" }}>Zahlung</h3>
                     <p style={{ fontSize: 13, color: colors.muted, marginBottom: 14 }}>Überweise den Betrag an den Verkäufer und bestätige die Zahlung.</p>
-                    <button onClick={() => doAction(markAsPaid, p.id, user.id)} disabled={acting} style={{ width: "100%", padding: 14, borderRadius: 8, border: "1px solid #E5E8EC", background: K.petrol, color: "#fff", fontSize: 14, fontWeight: 800, cursor: "pointer", fontFamily: fonts.body }}>{acting ? "Wird gespeichert..." : "Ich habe bezahlt"}</button>
+                    <button onClick={() => doAction(markAsPaid, p.id, user.id)} disabled={acting} style={{ width: "100%", padding: 14, borderRadius: 8, border: "1px solid #E5E8EC", background: "#F4C03F", color: "#191615", fontSize: 14, fontWeight: 800, cursor: "pointer", fontFamily: fonts.body }}>{acting ? "Wird gespeichert..." : "Ich habe bezahlt"}</button>
                   </div>
                 )}
                 {!isService && isBuyer && (p.status === "payment_pending" || p.status === "payment_marked") && (
@@ -469,7 +469,7 @@ export default function OrderDetailPage() {
                     ) : (
                       <p style={{ fontSize: 13, color: colors.muted, marginBottom: 14 }}>Sobald die Zahlung bei dir eingegangen ist, bestätige den Eingang, auch wenn der Käufer noch nicht markiert hat.</p>
                     )}
-                    <button onClick={() => doAction(confirmPayment, p.id, user.id)} disabled={acting} style={{ width: "100%", padding: 14, borderRadius: 8, border: "1px solid #E5E8EC", background: K.petrol, color: "#fff", fontSize: 14, fontWeight: 800, cursor: "pointer", fontFamily: fonts.body }}>{acting ? "Wird gespeichert..." : "Zahlung erhalten"}</button>
+                    <button onClick={() => doAction(confirmPayment, p.id, user.id)} disabled={acting} style={{ width: "100%", padding: 14, borderRadius: 8, border: "1px solid #E5E8EC", background: "#F4C03F", color: "#191615", fontSize: 14, fontWeight: 800, cursor: "pointer", fontFamily: fonts.body }}>{acting ? "Wird gespeichert..." : "Zahlung erhalten"}</button>
                   </div>
                 )}
                 {!isService && isSeller && p.status === "paid" && (
@@ -482,34 +482,34 @@ export default function OrderDetailPage() {
                           <strong>{deliveryAddr?.name}</strong>{deliveryAddr?.company && <><br />{deliveryAddr.company}</>}<br />{deliveryAddr?.street && <>{deliveryAddr.street}<br /></>}{(deliveryAddr?.postal_code || deliveryAddr?.city) && <>{deliveryAddr.postal_code} {deliveryAddr.city}</>}
                         </div>
                         {!showTracking ? (
-                          <button onClick={() => setShowTracking(true)} style={{ width: "100%", padding: 14, borderRadius: 8, border: "1px solid #E5E8EC", background: K.petrol, color: "#fff", fontSize: 14, fontWeight: 800, cursor: "pointer", fontFamily: fonts.body }}>Als versendet markieren</button>
+                          <button onClick={() => setShowTracking(true)} style={{ width: "100%", padding: 14, borderRadius: 8, border: "1px solid #E5E8EC", background: "#F4C03F", color: "#191615", fontSize: 14, fontWeight: 800, cursor: "pointer", fontFamily: fonts.body }}>Als versendet markieren</button>
                         ) : (
                           <div>
                             <label style={{ fontSize: 12, fontWeight: 700, color: colors.muted, display: "block", marginBottom: 4 }}>Sendungsnummer (optional)</label>
                             <input value={trackingInput} onChange={e => setTrackingInput(e.target.value)} placeholder="z.B. 996000648206316303" style={{ width: "100%", padding: "10px 12px", borderRadius: 8, border: "1px solid #E5E8EC", fontSize: 14, fontFamily: fonts.body, outline: "none", boxSizing: "border-box", marginBottom: 10 }} />
-                            <button onClick={() => doAction(markAsShipped, p.id, user.id, trackingInput)} disabled={acting} style={{ width: "100%", padding: 14, borderRadius: 8, border: "1px solid #E5E8EC", background: K.petrol, color: "#fff", fontSize: 14, fontWeight: 800, cursor: "pointer", fontFamily: fonts.body }}>{acting ? "Wird gespeichert..." : "Versand bestätigen"}</button>
+                            <button onClick={() => doAction(markAsShipped, p.id, user.id, trackingInput)} disabled={acting} style={{ width: "100%", padding: 14, borderRadius: 8, border: "1px solid #E5E8EC", background: "#F4C03F", color: "#191615", fontSize: 14, fontWeight: 800, cursor: "pointer", fontFamily: fonts.body }}>{acting ? "Wird gespeichert..." : "Versand bestätigen"}</button>
                           </div>
                         )}
                       </>
                     )}
                     {wirdAbgeholt && (
-                      <button onClick={() => doAction(markAsPickedUp, p.id, user.id)} disabled={acting} style={{ width: "100%", padding: 14, borderRadius: 8, border: "1px solid #E5E8EC", background: K.petrol, color: "#fff", fontSize: 14, fontWeight: 800, cursor: "pointer", fontFamily: fonts.body }}>{acting ? "Wird gespeichert..." : "Als übergeben markieren"}</button>
+                      <button onClick={() => doAction(markAsPickedUp, p.id, user.id)} disabled={acting} style={{ width: "100%", padding: 14, borderRadius: 8, border: "1px solid #E5E8EC", background: "#F4C03F", color: "#191615", fontSize: 14, fontWeight: 800, cursor: "pointer", fontFamily: fonts.body }}>{acting ? "Wird gespeichert..." : "Als übergeben markieren"}</button>
                     )}
                   </div>
                 )}
                 {!isService && isBuyer && p.status === "paid" && (
-                  <div style={{ textAlign: "center", padding: 10 }}><Truck size={28} color="#94B9C9" style={{ marginBottom: 8 }} /><p style={{ fontSize: 14, fontWeight: 700, margin: "0 0 4px" }}>Bezahlt</p><p style={{ fontSize: 13, color: colors.muted, margin: 0 }}>{wirdAbgeholt ? "Abholung: vereinbare die Übergabe mit dem Verkäufer." : "Der Verkäufer bereitet den Versand vor."}</p></div>
+                  <div style={{ textAlign: "center", padding: 10 }}><Truck size={28} color="#5B626C" style={{ marginBottom: 8 }} /><p style={{ fontSize: 14, fontWeight: 700, margin: "0 0 4px" }}>Bezahlt</p><p style={{ fontSize: 13, color: colors.muted, margin: 0 }}>{wirdAbgeholt ? "Abholung: vereinbare die Übergabe mit dem Verkäufer." : "Der Verkäufer bereitet den Versand vor."}</p></div>
                 )}
                 {/* SERVICE: Zahlung bestätigt -> Auftrag abschliessen */}
                 {isService && isSeller && p.status === "paid" && (
                   <div>
                     <h3 style={{ fontSize: 15, fontWeight: 800, margin: "0 0 8px" }}>Auftrag abschliessen</h3>
                     <p style={{ fontSize: 13, color: colors.muted, marginBottom: 14 }}>Zahlung erhalten. Schliesse den Service-Auftrag ab.</p>
-                    <button onClick={() => doAction(completeTransaction, p.id, user.id)} disabled={acting} style={{ width: "100%", padding: 14, borderRadius: 8, border: "1px solid #E5E8EC", background: K.petrol, color: "#fff", fontSize: 14, fontWeight: 800, cursor: "pointer", fontFamily: fonts.body }}>{acting ? "Wird gespeichert..." : "Auftrag abschliessen"}</button>
+                    <button onClick={() => doAction(completeTransaction, p.id, user.id)} disabled={acting} style={{ width: "100%", padding: 14, borderRadius: 8, border: "1px solid #E5E8EC", background: "#F4C03F", color: "#191615", fontSize: 14, fontWeight: 800, cursor: "pointer", fontFamily: fonts.body }}>{acting ? "Wird gespeichert..." : "Auftrag abschliessen"}</button>
                   </div>
                 )}
                 {isService && isBuyer && p.status === "paid" && (
-                  <div style={{ textAlign: "center", padding: 10 }}><Clock size={28} color="#007C7C" style={{ marginBottom: 8 }} /><p style={{ fontSize: 14, fontWeight: 700, margin: "0 0 4px" }}>Zahlung bestätigt</p><p style={{ fontSize: 13, color: colors.muted, margin: 0 }}>Der Anbieter schliesst den Auftrag ab.</p></div>
+                  <div style={{ textAlign: "center", padding: 10 }}><Clock size={28} color="#191615" style={{ marginBottom: 8 }} /><p style={{ fontSize: 14, fontWeight: 700, margin: "0 0 4px" }}>Zahlung bestätigt</p><p style={{ fontSize: 13, color: colors.muted, margin: 0 }}>Der Anbieter schliesst den Auftrag ab.</p></div>
                 )}
                 {isBuyer && (p.status === "shipped" || p.status === "picked_up") && (
                   <div>
@@ -520,11 +520,11 @@ export default function OrderDetailPage() {
                         <a href={`https://service.post.ch/ekp-web/ui/entry/search/${trackingEvent.tracking_number}?lang=de`} target="_blank" rel="noopener" style={{ color: K.petrol, fontWeight: 700, textDecoration: "none" }}>{trackingEvent.tracking_number} <ExternalLink size={12} /></a>
                       </div>
                     )}
-                    <button onClick={() => doAction(confirmDelivery, p.id, user.id)} disabled={acting} style={{ width: "100%", padding: 14, borderRadius: 8, border: "1px solid #E5E8EC", background: K.petrol, color: "#fff", fontSize: 14, fontWeight: 800, cursor: "pointer", fontFamily: fonts.body }}>{acting ? "Wird gespeichert..." : "Empfang bestätigen"}</button>
+                    <button onClick={() => doAction(confirmDelivery, p.id, user.id)} disabled={acting} style={{ width: "100%", padding: 14, borderRadius: 8, border: "1px solid #E5E8EC", background: "#F4C03F", color: "#191615", fontSize: 14, fontWeight: 800, cursor: "pointer", fontFamily: fonts.body }}>{acting ? "Wird gespeichert..." : "Empfang bestätigen"}</button>
                   </div>
                 )}
                 {isSeller && (p.status === "shipped" || p.status === "picked_up") && (
-                  <div style={{ textAlign: "center", padding: 10 }}><Truck size={28} color="#94B9C9" style={{ marginBottom: 8 }} /><p style={{ fontSize: 14, fontWeight: 700, margin: "0 0 4px" }}>{p.status === "shipped" ? "Versendet" : "Übergeben"}</p><p style={{ fontSize: 13, color: colors.muted, margin: 0 }}>Warte auf Empfangsbestätigung {isRental ? "des Mieters" : "des Käufers"}.</p></div>
+                  <div style={{ textAlign: "center", padding: 10 }}><Truck size={28} color="#5B626C" style={{ marginBottom: 8 }} /><p style={{ fontSize: 14, fontWeight: 700, margin: "0 0 4px" }}>{p.status === "shipped" ? "Versendet" : "Übergeben"}</p><p style={{ fontSize: 13, color: colors.muted, margin: 0 }}>Warte auf Empfangsbestätigung {isRental ? "des Mieters" : "des Käufers"}.</p></div>
                 )}
 
                 {/* ── RENTAL: Mietzeit läuft ──────────────────── */}
@@ -534,12 +534,12 @@ export default function OrderDetailPage() {
                     {booking && <RentalCountdown startDate={booking.start_date} endDate={booking.end_date} handoverAt={handoverAt} />}
                     <p style={{ fontSize: 13, color: colors.muted, marginBottom: 14 }}>Du hast den Artikel erhalten. Wenn du ihn zurückgibst, markiere die Rückgabe.</p>
                     {depositAmount > 0 && <p style={{ fontSize: 12, color: colors.muted, marginBottom: 14 }}>Kaution: CHF {fmtCHF(depositAmount)}, wird nach Rückgabe zurückerstattet.</p>}
-                    <button onClick={() => doAction(markAsReturned, p.id, user.id)} disabled={acting} style={{ width: "100%", padding: 14, borderRadius: 8, border: "1px solid #E5E8EC", background: K.petrol, color: "#fff", fontSize: 14, fontWeight: 800, cursor: "pointer", fontFamily: fonts.body }}>{acting ? "Wird gespeichert..." : "Ich habe zurückgegeben"}</button>
+                    <button onClick={() => doAction(markAsReturned, p.id, user.id)} disabled={acting} style={{ width: "100%", padding: 14, borderRadius: 8, border: "1px solid #E5E8EC", background: "#F4C03F", color: "#191615", fontSize: 14, fontWeight: 800, cursor: "pointer", fontFamily: fonts.body }}>{acting ? "Wird gespeichert..." : "Ich habe zurückgegeben"}</button>
                   </div>
                 )}
                 {isRental && isSeller && p.status === "delivered" && (
                   <div style={{ textAlign: "center", padding: 10 }}>
-                    <Package size={28} color="#94B9C9" style={{ marginBottom: 8 }} />
+                    <Package size={28} color="#5B626C" style={{ marginBottom: 8 }} />
                     <p style={{ fontSize: 14, fontWeight: 700, margin: "0 0 10px" }}>Mietzeit läuft</p>
                     {booking && <RentalCountdown startDate={booking.start_date} endDate={booking.end_date} handoverAt={handoverAt} />}
                     <p style={{ fontSize: 13, color: colors.muted, margin: 0 }}>Der Mieter hat den Artikel erhalten.</p>
@@ -553,7 +553,7 @@ export default function OrderDetailPage() {
                     <p style={{ fontSize: 13, color: colors.muted, marginBottom: 14 }}>Der Mieter hat den Artikel zurückgegeben. Prüfe den Zustand.</p>
                     {!showDamageForm ? (
                       <div style={{ display: "flex", gap: 8 }}>
-                        <button onClick={() => doAction(confirmReturn, p.id, user.id, depositAmount)} disabled={acting} style={{ flex: 1, padding: "12px 10px", borderRadius: 8, border: "1px solid #E5E8EC", background: K.petrol, color: "#fff", fontSize: 14, fontWeight: 800, cursor: "pointer", fontFamily: fonts.body }}>{acting ? "..." : "Alles OK, Kaution zurück"}</button>
+                        <button onClick={() => doAction(confirmReturn, p.id, user.id, depositAmount)} disabled={acting} style={{ flex: 1, padding: "12px 10px", borderRadius: 8, border: "1px solid #E5E8EC", background: "#F4C03F", color: "#191615", fontSize: 14, fontWeight: 800, cursor: "pointer", fontFamily: fonts.body }}>{acting ? "..." : "Alles OK, Kaution zurück"}</button>
                         <button onClick={() => setShowDamageForm(true)} style={{ flex: 1, padding: "12px 10px", borderRadius: 8, border: "1px solid #E5E8EC", background: "#fff", color: colors.dark, fontSize: 14, fontWeight: 700, cursor: "pointer", fontFamily: fonts.body }}>Schaden melden</button>
                       </div>
                     ) : (
@@ -614,7 +614,7 @@ export default function OrderDetailPage() {
                       </div>
                     )}
                     <div style={{ display: "flex", gap: 8 }}>
-                      <button onClick={() => doAction(acceptDamage, p.id, user.id)} disabled={acting} style={{ flex: 1, padding: "12px 10px", borderRadius: 8, border: "1px solid #E5E8EC", background: K.petrol, color: "#fff", fontSize: 14, fontWeight: 800, cursor: "pointer", fontFamily: fonts.body }}>{acting ? "..." : "Akzeptieren"}</button>
+                      <button onClick={() => doAction(acceptDamage, p.id, user.id)} disabled={acting} style={{ flex: 1, padding: "12px 10px", borderRadius: 8, border: "1px solid #E5E8EC", background: "#F4C03F", color: "#191615", fontSize: 14, fontWeight: 800, cursor: "pointer", fontFamily: fonts.body }}>{acting ? "..." : "Akzeptieren"}</button>
                     </div>
                   </div>
                 )}
@@ -647,8 +647,8 @@ export default function OrderDetailPage() {
                       )}
                       <div style={{ display: "flex", justifyContent: "space-between", fontWeight: 700, paddingTop: 6, borderTop: `1px solid ${colors.borderLt}` }}><span>Rückerstattung</span><span>CHF {fmtCHF(Math.max(0, depositAmount - parseFloat(p.damage_amount || 0)))}</span></div>
                     </div>
-                    <a href={`/order/${p.id}/invoice?type=deposit`} target="_blank" rel="noopener" style={{ display: "block", textAlign: "center", padding: 14, borderRadius: 8, border: `1.5px solid #50804F`, background: "#E8F5E9", color: "#50804F", fontSize: 14, fontWeight: 700, textDecoration: "none", fontFamily: fonts.body, marginBottom: 10 }}>Kautions-Rechnung (QR) ansehen</a>
-                    <button onClick={() => doAction(confirmDepositReturned, p.id, user.id, Math.max(0, depositAmount - parseFloat(p.damage_amount || 0)))} disabled={acting} style={{ width: "100%", padding: 14, borderRadius: 8, border: "1px solid #E5E8EC", background: K.petrol, color: "#fff", fontSize: 14, fontWeight: 800, cursor: "pointer", fontFamily: fonts.body }}>{acting ? "Wird gespeichert..." : "Kaution zurückerstattet"}</button>
+                    <a href={`/order/${p.id}/invoice?type=deposit`} target="_blank" rel="noopener" style={{ display: "block", textAlign: "center", padding: 14, borderRadius: 8, border: `1.5px solid #50804F`, background: "#E7F3E4", color: "#50804F", fontSize: 14, fontWeight: 700, textDecoration: "none", fontFamily: fonts.body, marginBottom: 10 }}>Kautions-Rechnung (QR) ansehen</a>
+                    <button onClick={() => doAction(confirmDepositReturned, p.id, user.id, Math.max(0, depositAmount - parseFloat(p.damage_amount || 0)))} disabled={acting} style={{ width: "100%", padding: 14, borderRadius: 8, border: "1px solid #E5E8EC", background: "#F4C03F", color: "#191615", fontSize: 14, fontWeight: 800, cursor: "pointer", fontFamily: fonts.body }}>{acting ? "Wird gespeichert..." : "Kaution zurückerstattet"}</button>
                   </div>
                 )}
                 {isRental && isBuyer && p.status === "returned" && (
@@ -666,7 +666,7 @@ export default function OrderDetailPage() {
                           )}
                           <div style={{ display: "flex", justifyContent: "space-between", fontWeight: 700, paddingTop: 6, borderTop: `1px solid ${colors.borderLt}` }}><span>Rückerstattung</span><span>CHF {fmtCHF(Math.max(0, depositAmount - parseFloat(p.damage_amount || 0)))}</span></div>
                         </div>
-                        <a href={`/order/${p.id}/invoice?type=deposit`} target="_blank" rel="noopener" style={{ display: "block", textAlign: "center", padding: 12, borderRadius: 8, border: `1.5px solid #50804F`, background: "#E8F5E9", color: "#50804F", fontSize: 13.5, fontWeight: 700, textDecoration: "none", fontFamily: fonts.body }}>Kautions-Rechnung (QR) ansehen</a>
+                        <a href={`/order/${p.id}/invoice?type=deposit`} target="_blank" rel="noopener" style={{ display: "block", textAlign: "center", padding: 12, borderRadius: 8, border: `1.5px solid #50804F`, background: "#E7F3E4", color: "#50804F", fontSize: 13.5, fontWeight: 700, textDecoration: "none", fontFamily: fonts.body }}>Kautions-Rechnung (QR) ansehen</a>
                       </>
                     )}
                   </div>
@@ -793,7 +793,7 @@ export default function OrderDetailPage() {
                   <div style={{ lineHeight: 1.5 }}>
                     CHF {fmtCHF(depositAmount)}
                     {p.status === "completed" && <><br /><span style={{ fontSize: 12, color: "#50804F", fontWeight: 600 }}>Zurückerstattet</span></>}
-                    {p.status === "returned" && <><br /><span style={{ fontSize: 12, color: "#F4A100", fontWeight: 600 }}>Rückerstattung ausstehend</span></>}
+                    {p.status === "returned" && <><br /><span style={{ fontSize: 12, color: "#8A5A00", fontWeight: 600 }}>Rückerstattung ausstehend</span></>}
                     {p.status === "damage_reported" && <><br /><span style={{ fontSize: 12, color: "#c62828", fontWeight: 600 }}>Schaden gemeldet</span></>}
                   </div>
                 </SidebarSection>
@@ -860,7 +860,7 @@ export default function OrderDetailPage() {
                     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}><span style={{ fontWeight: 700 }}>{beeRef}</span><CopyBtn text={beeRef} /></div>
                   </div>
                 </div>
-                <Link href={`/order/${p.id}/invoice`} style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 6, marginTop: 16, padding: "12px 16px", borderRadius: 8, background: K.petrol, color: "#fff", fontSize: 13, fontWeight: 700, textDecoration: "none", fontFamily: fonts.body }}><FileText size={15} /> QR-Rechnung anzeigen</Link>
+                <Link href={`/order/${p.id}/invoice`} style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 6, marginTop: 16, padding: "12px 16px", borderRadius: 8, background: "#F4C03F", color: "#191615", fontSize: 13, fontWeight: 700, textDecoration: "none", fontFamily: fonts.body }}><FileText size={15} /> QR-Rechnung anzeigen</Link>
               </div>
             )}
 
@@ -869,7 +869,7 @@ export default function OrderDetailPage() {
             {!(isBuyer && p.seller?.iban) && (
               <div style={{ background: "#fff", borderRadius: 8, border: "1px solid #E5E8EC", padding: 20, marginBottom: 16 }}>
                 <h3 style={{ fontSize: 14, fontWeight: 800, margin: "0 0 10px", textTransform: "uppercase", letterSpacing: ".5px", color: colors.muted }}>Rechnung</h3>
-                <Link href={`/order/${p.id}/invoice`} style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 6, padding: "12px 16px", borderRadius: 8, background: K.petrol, color: "#fff", fontSize: 13, fontWeight: 700, textDecoration: "none", fontFamily: fonts.body }}><FileText size={15} /> QR-Rechnung anzeigen</Link>
+                <Link href={`/order/${p.id}/invoice`} style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 6, padding: "12px 16px", borderRadius: 8, background: "#F4C03F", color: "#191615", fontSize: 13, fontWeight: 700, textDecoration: "none", fontFamily: fonts.body }}><FileText size={15} /> QR-Rechnung anzeigen</Link>
               </div>
             )}
 

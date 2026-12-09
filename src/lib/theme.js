@@ -1,6 +1,8 @@
 // ═══════════════════════════════════════════════════════════════
 // BEEDARO Design Tokens — Single Source of Truth
-// Regel: Gold = nur Marke/Logo, Teal = alles Klickbare, Red = Dringlichkeit
+// Regel seit 09.12.2026 (Denis: einheitlich, professionell): Gelb = Hauptaktion, Dunkel = alles übrige Klickbare und Text,
+// Rot = Löschen/Fehler/Favoriten, Grün = Erfolg, Ocker = Warten. Türkis und Blau gibt es nicht mehr: die alten Namen
+// teal/blue/green bleiben als Aliasse, damit bestehender Code weiterläuft.
 // ═══════════════════════════════════════════════════════════════
 
 export const colors = {
@@ -12,8 +14,8 @@ export const colors = {
   yellowDark: "#D9A005",
 
   // CTA (Teal = alles Klickbare)
-  teal:       "#007C7C",
-  tealDark:   "#0B5E5C",
+  teal:       "#191615",
+  tealDark:   "#191615",
 
   // Natur-Grün (Bee-Impact, Gratis, Naturschutz) — Brand-Spec #50804F.
   // NICHT mit `green` verwechseln: das ist ein Legacy-Alias auf Teal (s.u.).
@@ -22,7 +24,7 @@ export const colors = {
 
   // Signal (Red = Dringlichkeit, Badges, Alerts)
   red:        "#C62828",
-  redSoft:    "#FFEBEE",
+  redSoft:    "#FDECEA",
 
   // Text
   dark:       "#191615",
@@ -41,15 +43,15 @@ export const colors = {
   borderLt:   "#EEF0F3",
 
   // Info
-  sky:        "#6BA9FF",
-  skySoft:    "#EBF3FF",
+  sky:        "#191615",
+  skySoft:    "#F5F6F8",
 
   // Legacy aliases (backward compat) — ACHTUNG: green = Teal (für Verifiziert/
   // Erfolg). Für echtes Natur-Grün `nature`/`natureSoft` nutzen.
-  green:      "#007C7C",
-  greenSoft:  "#E6F5F5",
-  blue:       "#6BA9FF",
-  blueSoft:   "#EBF3FF",
+  green:      "#3D6B3C",
+  greenSoft:  "#E7F3E4",
+  blue:       "#191615",
+  blueSoft:   "#F5F6F8",
 };
 
 export const fonts = {

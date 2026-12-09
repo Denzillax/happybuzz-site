@@ -15,7 +15,7 @@ import { colors, fonts } from "@/lib/theme";
 // bookingState() (Buchung plus verknüpfte Bestellung), nicht mehr nur aus rental_bookings.status.
 // Drei Gruppen pro Reiter: Überfällig (rot, zuoberst), Offen, Abgeschlossen (eingeklappt).
 // Layout-Klassen bk-* in globals.css. Fassung im alten Klar-Look (Live-Design).
-const K = { ink: "#191615", sand: "#F5F6F8", paper: "#FFFFFF", honey: "#F4C03F", petrol: "#0B5E5C", moss: "#50804F" };
+const K = { ink: "#191615", sand: "#F5F6F8", paper: "#FFFFFF", honey: "#F4C03F", petrol: "#191615", moss: "#50804F" };
 const MONO = "'Manrope', sans-serif";
 const HEAD = "'General Sans','Manrope',sans-serif";
 const F = {
@@ -24,7 +24,7 @@ const F = {
   warn: "#8A5A00", warnGrund: "#FFF4D6",
   gruen: "#3D6B3C", gruenGrund: "#E7F3E4",
   neutral: "#F5F6F8", neutral2: "#ECEEF1",
-  miete: "#E3F2FD", service: "#FFF0E6",
+  miete: "#F5F6F8", service: "#FFF0E6",
 };
 
 const ZUSTAND = {

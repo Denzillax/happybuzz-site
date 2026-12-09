@@ -13,7 +13,7 @@ const INK = "#191615";
 const SAND = "#F5F6F8";
 const PAPER = "#FFFFFF";
 const HONEY = "#F4C03F";
-const PETROL = "#0B5E5C";
+const PETROL = "#191615";
 const MONO = "'Manrope', sans-serif";
 
 export function ChallengeBanner() {
@@ -61,7 +61,7 @@ export function ChallengeBanner() {
         .chw-lohn { position: absolute; left: 14px; top: -16px; z-index: 2; display: inline-flex; align-items: baseline; gap: 5px; padding: 7px 13px 8px; border-radius: 10px; background: #191615; color: #fff; font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; transform: rotate(-5deg); box-shadow: 0 6px 14px rgba(25,22,21,.22); }
         .chw-lohn b { font-size: 20px; font-weight: 800; letter-spacing: -.02em; color: #F4C03F; }
         .chw-inhalt { flex: 1; min-width: 0; padding: 26px 28px 26px 52px; display: flex; flex-direction: column; justify-content: center; }
-        .chw-marke { margin: 0; font-size: 10.5px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; color: #0B5E5C; }
+        .chw-marke { margin: 0; font-size: 10.5px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; color: #191615; }
         .chw-titel { margin: 6px 0 0; font-size: 26px; font-weight: 800; letter-spacing: -.02em; line-height: 1.15; color: #191615; }
         .chw-titel span { font-weight: 600; color: #5B626C; }
         .chw-text { margin: 5px 0 0; font-size: 14.5px; line-height: 1.45; color: #5B626C; }
@@ -79,7 +79,7 @@ export function ChallengeBanner() {
         .chw-ziffer b { font-size: 25px; font-weight: 800; letter-spacing: -.02em; line-height: 1; color: #191615; font-variant-numeric: tabular-nums; }
         .chw-ziffer em { font-style: normal; margin-top: 3px; font-size: 9.5px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #5B626C; }
         .chw-knopf { display: block; padding: 13px 22px; border-radius: 8px; background: #191615; color: #fff; font-size: 14px; font-weight: 800; text-align: center; text-decoration: none; }
-        .chw-link { display: inline-flex; align-items: center; justify-content: center; gap: 5px; font-size: 12px; color: #0B5E5C; text-decoration: underline; text-underline-offset: 3px; }
+        .chw-link { display: inline-flex; align-items: center; justify-content: center; gap: 5px; font-size: 12px; color: #191615; text-decoration: underline; text-underline-offset: 3px; }
         @media (max-width: 860px) {
           .chw { flex-direction: column; }
           .chw-feld { flex: 0 0 auto; min-height: 150px; border-radius: 17px 17px 0 0; }

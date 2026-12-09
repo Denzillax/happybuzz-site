@@ -802,7 +802,7 @@ export default function ListingForm({
   const Err = ({ field }) => (
     <div data-field={field}>
       {errors[field] ? (
-        <div style={{ color: colors.red, fontSize: 12, marginTop: 4, padding: "6px 10px", background: "#FFEBEE", border: `1px solid ${colors.red}40`, fontFamily: fonts.body }}>
+        <div style={{ color: colors.red, fontSize: 12, marginTop: 4, padding: "6px 10px", background: "#FDECEA", border: `1px solid ${colors.red}40`, fontFamily: fonts.body }}>
           {errors[field]}
         </div>
       ) : null}
@@ -810,7 +810,7 @@ export default function ListingForm({
   );
 
   // Rote Markierung direkt am Feld, verschwindet beim Korrigieren (set/toggle)
-  const errStyle = (field) => (errors[field] ? { border: `1.5px solid ${colors.red}`, background: "#FFEBEE" } : {});
+  const errStyle = (field) => (errors[field] ? { border: `1.5px solid ${colors.red}`, background: "#FDECEA" } : {});
 
   // KI-Erkennung: Fotos (max 5) verkleinern, /api/ai-listing fragen, Felder fuellen.
   // Ohne target: Titel/Beschreibung nur wenn leer (Eigenarbeit bleibt stehen),
@@ -940,9 +940,9 @@ export default function ListingForm({
 
       {/* Entwurf-Hinweis: Eingaben eines frueheren Besuchs wiederhergestellt */}
       {draftRestored && (
-        <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap", background: "#E6F5F5", borderRadius: 8, padding: "10px 14px", marginBottom: 14, fontSize: 13, color: "#0B5E5C", fontFamily: fonts.body }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap", background: "#F5F6F8", borderRadius: 8, padding: "10px 14px", marginBottom: 14, fontSize: 13, color: "#191615", fontFamily: fonts.body }}>
           <span style={{ flex: "1 1 auto" }}>Dein angefangenes Inserat wurde wiederhergestellt (Fotos bitte neu anhängen).</span>
-          <button type="button" onClick={verwerfeDraft} style={{ background: "none", border: "none", color: "#0B5E5C", fontWeight: 700, fontSize: 12.5, cursor: "pointer", textDecoration: "underline", fontFamily: fonts.body }}>Entwurf verwerfen</button>
+          <button type="button" onClick={verwerfeDraft} style={{ background: "none", border: "none", color: "#191615", fontWeight: 700, fontSize: 12.5, cursor: "pointer", textDecoration: "underline", fontFamily: fonts.body }}>Entwurf verwerfen</button>
         </div>
       )}
 
@@ -1076,7 +1076,7 @@ export default function ListingForm({
               {img.isCover && (
                 <div style={{
                   position: "absolute", top: 4, left: 4,
-                  background: colors.teal, color: "#fff",
+                  background: "#F4C03F", color: "#191615",
                   fontSize: 8, fontWeight: 800, fontFamily: fonts.body,
                   padding: "2px 5px", borderRadius: 8,
                   textTransform: "uppercase", letterSpacing: ".04em",
@@ -1274,7 +1274,7 @@ export default function ListingForm({
         {!isFree && (
           <div style={{ marginTop: 18, opacity: form.listing_type === "service" ? 0.4 : 1, pointerEvents: form.listing_type === "service" ? "none" : "auto" }}>
             <label style={labelBase}>Zustand {form.listing_type === "service" && <span style={{ fontSize: 11, fontWeight: 400, color: colors.muted }}> (nicht relevant bei Service)</span>}</label>
-            <div style={{ display: "flex", flexWrap: "wrap", gap: 6, ...(errors.condition ? { border: `1.5px solid ${colors.red}`, background: "#FFEBEE", padding: 8 } : {}), ...gesperrtStyle }}>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: 6, ...(errors.condition ? { border: `1.5px solid ${colors.red}`, background: "#FDECEA", padding: 8 } : {}), ...gesperrtStyle }}>
               {CONDITIONS.map((c) => (
                 <Chip key={c.value} active={form.condition === c.value} onClick={() => set("condition", c.value)}>{c.label}</Chip>
               ))}
@@ -1328,7 +1328,7 @@ export default function ListingForm({
                   display: "flex", alignItems: "center", justifyContent: "space-between",
                   padding: "12px 14px", borderRadius: 8, cursor: "pointer",
                   border: `1.5px solid ${errors.category ? colors.red : form.category_id ? colors.yellow : colors.border}`,
-                  background: errors.category ? "#FFEBEE" : form.category_id ? `${colors.yellow}08` : "#fff",
+                  background: errors.category ? "#FDECEA" : form.category_id ? `${colors.yellow}08` : "#fff",
                   transition: "all .15s",
                 }}>
                   <span style={{ fontSize: 14, color: form.category_id ? colors.dark : colors.muted, fontWeight: form.category_id ? 600 : 400 }}>
@@ -2019,7 +2019,7 @@ export default function ListingForm({
                       )}
                       <div style={{ display: "flex", justifyContent: "flex-end", gap: 8, marginTop: 16 }}>
                         <button onClick={() => set("_shipStep", "")} style={{ padding: "8px 20px", borderRadius: 8, border: `1.5px solid ${colors.border}`, background: "transparent", fontSize: 13, fontWeight: 700, cursor: "pointer", fontFamily: fonts.body }}>Zurück</button>
-                        <button onClick={() => { set("_shipStep", ""); set("_shipModal", false); }} style={{ padding: "8px 20px", borderRadius: 8, border: "none", background: colors.teal, color: "#fff", fontSize: 13, fontWeight: 700, cursor: "pointer", fontFamily: fonts.body }}>Speichern</button>
+                        <button onClick={() => { set("_shipStep", ""); set("_shipModal", false); }} style={{ padding: "8px 20px", borderRadius: 8, border: "none", background: "#F4C03F", color: "#191615", fontSize: 13, fontWeight: 700, cursor: "pointer", fontFamily: fonts.body }}>Speichern</button>
                       </div>
                     </>
                   ) : (
@@ -2123,7 +2123,7 @@ export default function ListingForm({
                       })()}
                       <div style={{ display: "flex", justifyContent: "flex-end", gap: 8, marginTop: 16 }}>
                         <button onClick={() => set("_shipStep", "")} style={{ padding: "8px 20px", borderRadius: 8, border: `1.5px solid ${colors.border}`, background: "transparent", fontSize: 13, fontWeight: 700, cursor: "pointer", fontFamily: fonts.body }}>Zurück</button>
-                        <button onClick={() => { set("_shipStep", ""); set("_shipModal", false); }} style={{ padding: "8px 20px", borderRadius: 8, border: "none", background: colors.teal, color: "#fff", fontSize: 13, fontWeight: 700, cursor: "pointer", fontFamily: fonts.body }}>Speichern</button>
+                        <button onClick={() => { set("_shipStep", ""); set("_shipModal", false); }} style={{ padding: "8px 20px", borderRadius: 8, border: "none", background: "#F4C03F", color: "#191615", fontSize: 13, fontWeight: 700, cursor: "pointer", fontFamily: fonts.body }}>Speichern</button>
                       </div>
                     </>
                   )}
@@ -2356,12 +2356,12 @@ export default function ListingForm({
       {/* ── VALIDATION ERRORS ─────────────────────────────── */}
       {Object.keys(errors).length > 0 && !errors.submit && (
         <div style={{
-          background: "#FFF3E0", border: `1.5px solid #F4A100`,
+          background: "#FFF4D6", border: `1.5px solid #F4A100`,
           borderRadius: radius.lg, padding: "14px 18px", marginBottom: 16,
         }}>
-          <p style={{ margin: "0 0 8px", fontSize: 13, fontWeight: 700, color: "#CD3800", fontFamily: fonts.body }}>Bitte korrigiere folgende Felder:</p>
+          <p style={{ margin: "0 0 8px", fontSize: 13, fontWeight: 700, color: "#8A5A00", fontFamily: fonts.body }}>Bitte korrigiere folgende Felder:</p>
           {Object.values(errors).map((msg, i) => (
-            <p key={i} style={{ margin: "0 0 3px", fontSize: 12, color: "#CD3800", fontFamily: fonts.body }}>• {msg}</p>
+            <p key={i} style={{ margin: "0 0 3px", fontSize: 12, color: "#8A5A00", fontFamily: fonts.body }}>• {msg}</p>
           ))}
         </div>
       )}
