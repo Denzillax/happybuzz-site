@@ -7,7 +7,7 @@ import BeeIcon from "@/components/shared/BeeIcon";
 const INK = "#191615";
 const SAND = "#F5F6F8";
 const PAPER = "#FFFFFF";
-const HONEY = "#F4C03F";
+const HONEY = "#F8CA51";
 const PETROL = "#191615";
 const MOSS = "#50804F";
 const MUTED = "rgba(20,17,13,0.6)";

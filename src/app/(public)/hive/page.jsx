@@ -51,7 +51,7 @@ const reasonLabel = (r) => {
 };
 
 // Katalog-Tokens (wie öffentliche Seiten)
-const K = { ink: "#191615", sand: "#F5F6F8", paper: "#FFFFFF", honey: "#F4C03F", petrol: "#0B5E5C", moss: "#50804F" };
+const K = { ink: "#191615", sand: "#F5F6F8", paper: "#FFFFFF", honey: "#F8CA51", petrol: "#0B5E5C", moss: "#50804F" };
 const MONO = "'Manrope', sans-serif";
 const HEAD = "'General Sans','Manrope',sans-serif";
 
@@ -258,7 +258,7 @@ export default function HivePage() {
             )}
             {convertMsg && <span role="status" style={{ fontSize: 12.5, fontWeight: 800, color: "#3D6B3C" }}>{convertMsg}</span>}
           </div>
-          <div className="hv-stand" style={{ "--hv-streifen": "#F4C03F" }}>
+          <div className="hv-stand" style={{ "--hv-streifen": "#F8CA51" }}>
             <span className="hv-standkopf"><Droplets size={16} /> Nektar</span>
             <b className="hv-standzahl">{zahl(nektar)}</b>
             <span className="hv-standtext">Gibt es für Challenges. Damit holst du dir Boosts und Abzeichen.</span>

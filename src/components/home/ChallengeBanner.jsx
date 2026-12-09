@@ -12,7 +12,7 @@ import BeeIcon from "@/components/shared/BeeIcon";
 const INK = "#191615";
 const SAND = "#F5F6F8";
 const PAPER = "#FFFFFF";
-const HONEY = "#F4C03F";
+const HONEY = "#F8CA51";
 const PETROL = "#191615";
 const MONO = "'Manrope', sans-serif";
 
@@ -55,11 +55,11 @@ export function ChallengeBanner() {
     <section className="home-band" style={{ background: PAPER, padding: "56px 24px 40px", marginTop: 48 }}>
       <style>{`
         .chw { position: relative; max-width: 1080px; margin: 0 auto; display: flex; align-items: stretch; background: #fff; border: 1px solid #E5E8EC; border-radius: 18px; box-shadow: 0 10px 30px rgba(25,22,21,.07); }
-        .chw-feld { position: relative; flex: 0 0 250px; border-radius: 17px 0 0 17px; background: #F4C03F; min-height: 210px; }
+        .chw-feld { position: relative; flex: 0 0 250px; border-radius: 17px 0 0 17px; background: #F8CA51; min-height: 210px; }
         .chw-bee { position: absolute; left: -6px; bottom: -4px; width: 270px; height: auto; max-width: none; transform-origin: 40% 60%; transform: rotate(-4deg); animation: chwWiggle 5s ease-in-out infinite; filter: drop-shadow(0 8px 10px rgba(25,22,21,.18)); }
         @keyframes chwWiggle { 0%, 84%, 100% { transform: rotate(-4deg); } 88% { transform: rotate(-11deg) scale(1.04); } 92% { transform: rotate(2deg) scale(1.04); } 96% { transform: rotate(-7deg); } }
         .chw-lohn { position: absolute; left: 14px; top: -16px; z-index: 2; display: inline-flex; align-items: baseline; gap: 5px; padding: 7px 13px 8px; border-radius: 10px; background: #191615; color: #fff; font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; transform: rotate(-5deg); box-shadow: 0 6px 14px rgba(25,22,21,.22); }
-        .chw-lohn b { font-size: 20px; font-weight: 800; letter-spacing: -.02em; color: #F4C03F; }
+        .chw-lohn b { font-size: 20px; font-weight: 800; letter-spacing: -.02em; color: #F8CA51; }
         .chw-inhalt { flex: 1; min-width: 0; padding: 26px 28px 26px 52px; display: flex; flex-direction: column; justify-content: center; }
         .chw-marke { margin: 0; font-size: 10.5px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; color: #191615; }
         .chw-titel { margin: 6px 0 0; font-size: 26px; font-weight: 800; letter-spacing: -.02em; line-height: 1.15; color: #191615; }
@@ -67,10 +67,10 @@ export function ChallengeBanner() {
         .chw-text { margin: 5px 0 0; font-size: 14.5px; line-height: 1.45; color: #5B626C; }
         .chw-felder { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 16px; }
         .chw-felder i { width: 22px; height: 22px; border-radius: 6px; background: #F1F3F5; border: 1px solid #E5E8EC; }
-        .chw-felder i.voll { background: #F4C03F; border-color: #E0AC2B; }
+        .chw-felder i.voll { background: #F8CA51; border-color: #E0AC2B; }
         .chw-felder i.fertig { background: #50804F; border-color: #50804F; }
         .chw-balken { margin-top: 16px; max-width: 360px; height: 10px; border-radius: 999px; background: #F1F3F5; overflow: hidden; }
-        .chw-balken div { height: 100%; border-radius: 999px; background: #F4C03F; transition: width .5s ease; }
+        .chw-balken div { height: 100%; border-radius: 999px; background: #F8CA51; transition: width .5s ease; }
         .chw-stand { margin: 7px 0 0; font-size: 12.5px; color: #5B626C; }
         .chw-seite { flex: 0 0 auto; display: flex; flex-direction: column; justify-content: center; gap: 12px; padding: 26px 28px 26px 0; min-width: 236px; }
         .chw-uhr-wort { display: block; margin-bottom: 6px; font-size: 10.5px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #5B626C; }

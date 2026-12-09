@@ -46,7 +46,7 @@ export const BEE_IMPACT_RATE = 0.20;
 // ─── Bee-Impact Levels (Gamification) ────────────────────────
 export const BEE_LEVELS = [
   { key: "starter",      label: "Bee Starter",   min: 0,   max: 10,  color: "#B3B9C1", maxListings: 5,  benefits: ["5 aktive Inserate"] },
-  { key: "busy_bee",     label: "Busy Bee",      min: 10,  max: 50,  color: "#F4C03F", maxListings: 10, benefits: ["10 aktive Inserate", "Bee-Badge im Profil"] },
+  { key: "busy_bee",     label: "Busy Bee",      min: 10,  max: 50,  color: "#F8CA51", maxListings: 10, benefits: ["10 aktive Inserate", "Bee-Badge im Profil"] },
   { key: "hive_builder", label: "Hive Builder",  min: 50,  max: 150, color: "#E5922E", maxListings: 25, benefits: ["25 aktive Inserate", "Verified-Badge", "Inserate werden höher angezeigt"] },
   { key: "queen",        label: "Queen Bee",     min: 150, max: 500, color: "#50804F", maxListings: 50, benefits: ["50 aktive Inserate", "Priority Support", "Profil-Highlight"] },
   { key: "legend",       label: "Bee Legend",    min: 500, max: Infinity, color: "#5B626C", maxListings: -1, benefits: ["Unbegrenzte Inserate", "Early Access", "Community-Legende"] },

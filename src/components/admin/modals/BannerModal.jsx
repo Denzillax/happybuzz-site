@@ -48,7 +48,7 @@ export function BannerModal({ admin }) {
         </div>
         <div style={{ display: "flex", gap: 8, padding: "12px 18px", borderTop: "1px solid #EEF0F3" }}>
           <button onClick={() => setAnnOpen(false)} style={{ flex: 1, fontSize: 13, fontWeight: 600, color: colors.muted, background: colors.cream, border: "none", borderRadius: 8, padding: "10px 0", cursor: "pointer", fontFamily: fonts.body }}>Abbrechen</button>
-          <button onClick={saveAnnouncement} style={{ flex: 1, fontSize: 13, fontWeight: 700, color: "#191615", background: "#F4C03F", border: "none", borderRadius: 8, padding: "10px 0", cursor: "pointer", fontFamily: fonts.body }}>Speichern</button>
+          <button onClick={saveAnnouncement} style={{ flex: 1, fontSize: 13, fontWeight: 700, color: "#191615", background: "#F8CA51", border: "none", borderRadius: 8, padding: "10px 0", cursor: "pointer", fontFamily: fonts.body }}>Speichern</button>
         </div>
       </div>
     </div>

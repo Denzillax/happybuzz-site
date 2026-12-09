@@ -54,7 +54,7 @@ const CATEGORIES = [
     icon: Tag,
     title: "Verkaufen",
     desc: "Inserate erstellen, Versand & Gebühren",
-    color: "#F4C03F",
+    color: "#F8CA51",
     faqs: [
       { q: "Wie erstelle ich ein Inserat?", a: "Klicke auf «+ Inserieren» und fülle das Formular aus: Fotos, Titel, Beschreibung, Kategorie, Preis, Zustand und Versandoptionen. Du wählst zwischen Festpreis, Auktion, Miete, Service und Gratis. Vor der Veröffentlichung läuft eine kurze automatische Prüfung." },
       { q: "Wer prüft mein Inserat und wie schnell ist es online?", a: "Eine automatische Prüfung schaut sich Text und Bilder an. Unauffällige Inserate gehen sofort online, meist in unter einer Minute. Verbotenes, Betrugsmuster, Fälschungen und auffällige Inserate neuer Konten gehen an uns zur Prüfung von Hand. Automatisch abgelehnt wird nie." },

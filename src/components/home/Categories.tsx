@@ -10,7 +10,7 @@ import { FEE_FREE_BELOW } from '@/lib/constants'
 const BODY = fonts.body
 const INK = '#191615'
 const CHIP = '#F1F3F5'
-const HONEY = '#F4C03F'
+const HONEY = '#F8CA51'
 
 // Schnelleinstiege nach Preis und Anlass (19.09.2026, Anregung marko.ch). Sie stehen IN
 // der Kategorie-Reihe, nicht als eigene Reihe: eine zweite, kurze Reihe liess die rechte

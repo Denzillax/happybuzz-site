@@ -1040,7 +1040,7 @@ export default function ListingForm({
               {img.isCover && (
                 <div style={{
                   position: "absolute", top: 4, left: 4,
-                  background: "#F4C03F", color: "#191615",
+                  background: "#F8CA51", color: "#191615",
                   fontSize: 8, fontWeight: 800, fontFamily: fonts.body,
                   padding: "2px 5px", borderRadius: 8,
                   textTransform: "uppercase", letterSpacing: ".04em",
@@ -1983,7 +1983,7 @@ export default function ListingForm({
                       )}
                       <div style={{ display: "flex", justifyContent: "flex-end", gap: 8, marginTop: 16 }}>
                         <button onClick={() => set("_shipStep", "")} style={{ padding: "8px 20px", borderRadius: 8, border: `1.5px solid ${colors.border}`, background: "transparent", fontSize: 13, fontWeight: 700, cursor: "pointer", fontFamily: fonts.body }}>Zurück</button>
-                        <button onClick={() => { set("_shipStep", ""); set("_shipModal", false); }} style={{ padding: "8px 20px", borderRadius: 8, border: "none", background: "#F4C03F", color: "#191615", fontSize: 13, fontWeight: 700, cursor: "pointer", fontFamily: fonts.body }}>Speichern</button>
+                        <button onClick={() => { set("_shipStep", ""); set("_shipModal", false); }} style={{ padding: "8px 20px", borderRadius: 8, border: "none", background: "#F8CA51", color: "#191615", fontSize: 13, fontWeight: 700, cursor: "pointer", fontFamily: fonts.body }}>Speichern</button>
                       </div>
                     </>
                   ) : (
@@ -2087,7 +2087,7 @@ export default function ListingForm({
                       })()}
                       <div style={{ display: "flex", justifyContent: "flex-end", gap: 8, marginTop: 16 }}>
                         <button onClick={() => set("_shipStep", "")} style={{ padding: "8px 20px", borderRadius: 8, border: `1.5px solid ${colors.border}`, background: "transparent", fontSize: 13, fontWeight: 700, cursor: "pointer", fontFamily: fonts.body }}>Zurück</button>
-                        <button onClick={() => { set("_shipStep", ""); set("_shipModal", false); }} style={{ padding: "8px 20px", borderRadius: 8, border: "none", background: "#F4C03F", color: "#191615", fontSize: 13, fontWeight: 700, cursor: "pointer", fontFamily: fonts.body }}>Speichern</button>
+                        <button onClick={() => { set("_shipStep", ""); set("_shipModal", false); }} style={{ padding: "8px 20px", borderRadius: 8, border: "none", background: "#F8CA51", color: "#191615", fontSize: 13, fontWeight: 700, cursor: "pointer", fontFamily: fonts.body }}>Speichern</button>
                       </div>
                     </>
                   )}

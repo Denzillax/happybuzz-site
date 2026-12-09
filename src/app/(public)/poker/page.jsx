@@ -9,7 +9,7 @@ import { supabase } from "@/lib/supabase/supabase";
 import { colors, fonts } from "@/lib/theme";
 import { restzeit } from "@/lib/poker";
 
-const K = { ink: "#191615", sand: "#F5F6F8", honey: "#F4C03F", petrol: "#0B5E5C", hairline: "#E5E8EC", chip: "#F1F3F5" };
+const K = { ink: "#191615", sand: "#F5F6F8", honey: "#F8CA51", petrol: "#0B5E5C", hairline: "#E5E8EC", chip: "#F1F3F5" };
 const HEAD = "'General Sans','Manrope',sans-serif";
 
 export default function PokerLobby() {

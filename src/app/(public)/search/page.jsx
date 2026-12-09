@@ -261,7 +261,7 @@ function SearchPageInner() {
             <Sparkles size={13} /> KI
           </button>
           <button onClick={suchenStarten}
-            style={{ padding: "9px 18px", background: kiModus ? KI_FARBE : "#F4C03F", border: "none", borderRadius: 8, cursor: "pointer", fontWeight: 700, fontSize: 14, color: kiModus ? "#fff" : INK, fontFamily: fonts.body, flexShrink: 0 }}>
+            style={{ padding: "9px 18px", background: kiModus ? KI_FARBE : "#F8CA51", border: "none", borderRadius: 8, cursor: "pointer", fontWeight: 700, fontSize: 14, color: kiModus ? "#fff" : INK, fontFamily: fonts.body, flexShrink: 0 }}>
             Suchen
           </button>
         </div>

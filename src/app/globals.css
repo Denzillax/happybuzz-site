@@ -230,8 +230,8 @@ body {
    INPUT FOCUS — Theme Consistency
    ═══════════════════════════════════════════ */
 input:focus, textarea:focus, select:focus {
-  border-color: #F4C03F !important;
-  box-shadow: 0 0 0 3px rgba(244, 192, 63, 0.12);
+  border-color: #F8CA51 !important;
+  box-shadow: 0 0 0 3px rgba(248,202,81, 0.12);
   transition: border-color 0.15s, box-shadow 0.15s;
 }
 /* Felder, die in einer Pille mit eigenem Rand sitzen: kein zweiter Schein innen */
@@ -321,7 +321,7 @@ input:focus, textarea:focus, select:focus {
 @keyframes fadeIn { from{opacity:0;transform:translateY(12px)} to{opacity:1;transform:translateY(0)} }
 @keyframes spin { to{transform:rotate(360deg)} }
 @keyframes pulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.03)} }
-@keyframes fab-pulse { 0%{box-shadow:0 0 0 0 rgba(244,192,63,.5)} 70%{box-shadow:0 0 0 16px rgba(244,192,63,0)} 100%{box-shadow:0 0 0 0 rgba(244,192,63,0)} }
+@keyframes fab-pulse { 0%{box-shadow:0 0 0 0 rgba(248,202,81,.5)} 70%{box-shadow:0 0 0 16px rgba(248,202,81,0)} 100%{box-shadow:0 0 0 0 rgba(248,202,81,0)} }
 .fab-btn::after { content:''; position:absolute; inset:0; border-radius:inherit; animation:fab-pulse 2.4s ease-out infinite; pointer-events:none; }
 .fab-btn:hover::after { animation:none; }
 .card-enter { animation: fadeIn .4s ease-out; }
@@ -369,7 +369,7 @@ input:focus, textarea:focus, select:focus {
   .impact-content > div:first-child { justify-content: center; }
 }
 /* Brand-Button (Tailwind-Utility, gespiegelt zu theme.js Werten) */
-.btn-honey { display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:14px 28px; background:#F4C03F; color:#191615; font-weight:700; border-radius:9999px; border:none; cursor:pointer; text-decoration:none; transition:background .15s ease, transform .15s ease; }
+.btn-honey { display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:14px 28px; background:#F8CA51; color:#191615; font-weight:700; border-radius:9999px; border:none; cursor:pointer; text-decoration:none; transition:background .15s ease, transform .15s ease; }
 .btn-honey:hover { background:#D9A005; transform:translateY(-1px); }
 /* Geteilter Button-Hover/-Active für Pill-Buttons (Btn-Komponente etc.) */
 .bd-btn:hover:not(:disabled) { transform: translateY(-1px); filter: brightness(1.04); }
@@ -440,7 +440,7 @@ html.bd-chat-lock .beta-fab { bottom: 96px !important; }
   to   { background-size: 100% 100%; }
 }
 .hero-hl-sweep {
-  background-image: linear-gradient(#F4C03F, #F4C03F);
+  background-image: linear-gradient(#F8CA51, #F8CA51);
   background-repeat: no-repeat;
   background-size: 0% 100%;
   background-color: transparent !important;
@@ -452,8 +452,8 @@ html.bd-chat-lock .beta-fab { bottom: 96px !important; }
 }
 .hero-beta-float { animation: bd-float 5s ease-in-out infinite; }
 @keyframes bd-seal-pulse {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(244,192,63,.55); }
-  60%      { box-shadow: 0 0 0 12px rgba(244,192,63,0); }
+  0%, 100% { box-shadow: 0 0 0 0 rgba(248,202,81,.55); }
+  60%      { box-shadow: 0 0 0 12px rgba(248,202,81,0); }
 }
 .hero-beta-seal { animation: bd-seal-pulse 2.2s ease-out infinite; }
 @media (prefers-reduced-motion: reduce) {
@@ -811,7 +811,7 @@ textarea, select:not(.eckig) {
 @keyframes bd-fx-heart { 0% { transform: scale(1); } 35% { transform: scale(1.38); } 60% { transform: scale(.92); } 100% { transform: scale(1); } }
 .bd-fx-heart { animation: bd-fx-heart .42s cubic-bezier(.2,.7,.2,1); }
 
-@keyframes bd-fx-flash { 0% { background-color: rgba(244,192,63,.55); } 100% { background-color: rgba(244,192,63,0); } }
+@keyframes bd-fx-flash { 0% { background-color: rgba(248,202,81,.55); } 100% { background-color: rgba(248,202,81,0); } }
 .bd-fx-flash { animation: bd-fx-flash .9s ease-out; border-radius: 6px; }
 
 @keyframes bd-fx-plus { 0% { opacity: 0; transform: translate(-50%, 4px); } 20% { opacity: 1; } 100% { opacity: 0; transform: translate(-50%, -18px); } }
@@ -961,7 +961,7 @@ html.bd-fx-on .bd-fx-reveal.is-in { opacity: 1; transform: none; }
      Rand         #E5E8EC   feiner Rand #EEF0F3   kräftiger Rand #D5D9DF
      Fläche       #F5F6F8   Chip / Pille #F1F3F5
      Hero-Band    #E9F6F5   (helles Teal, einziger Farbmoment oben)
-     Honig        #F4C03F   Teal #007C7C (seit 19.09., vorher #0E9493 mit Kontrast 3.7)   Petrol #0B5E5C
+     Honig        #F8CA51   Teal #007C7C (seit 19.09., vorher #0E9493 mit Kontrast 3.7)   Petrol #0B5E5C
      Rot          #C62828 auf #FDECEA   Grün #3D6B3C auf #E7F3E4   Markengrün #50804F (seit 19.09., vorher #5B8C5A mit Kontrast 3.9; auf der Impact-Box #487848)
    ═══ */
 
@@ -1008,10 +1008,10 @@ html.bd-fx-on .bd-fx-reveal.is-in { opacity: 1; transform: none; }
 
 /* Gelbe Knoepfe ohne grauen Schleier (Denis 19.09.2026): die allgemeine Hover-Regel dunkelt um
    7 % ab, auf Honiggelb wirkt das stumpf und senfig. Gelbe Knoepfe hellen stattdessen leicht auf.
-   SSR schreibt "background:#F4C03F", im Browser gerenderte Knoepfe "background: rgb(244, 192, 63)". */
-button[style*="background:#F4C03F"]:not(:disabled):hover, a[href][style*="background:#F4C03F"]:hover,
-button[style*="background: rgb(244, 192, 63)"]:not(:disabled):hover, a[href][style*="background: rgb(244, 192, 63)"]:hover,
-button[style*="background:rgb(244, 192, 63)"]:not(:disabled):hover, a[href][style*="background:rgb(244, 192, 63)"]:hover {
+   SSR schreibt "background:#F8CA51", im Browser gerenderte Knoepfe "background: rgb(248,202,81)". */
+button[style*="background:#F8CA51"]:not(:disabled):hover, a[href][style*="background:#F8CA51"]:hover,
+button[style*="background: rgb(248,202,81)"]:not(:disabled):hover, a[href][style*="background: rgb(248,202,81)"]:hover,
+button[style*="background:rgb(248,202,81)"]:not(:disabled):hover, a[href][style*="background:rgb(248,202,81)"]:hover {
   filter: none !important; background: #F7CB57 !important;
 }
 
@@ -1040,7 +1040,7 @@ button[style*="background:rgb(244, 192, 63)"]:not(:disabled):hover, a[href][styl
 .bh-leer { display: block; width: 100%; height: 100%; }
 
 /* Beim Überfahren deckt eine Honigfläche das Foto ab: oben das Format, unten der Preis */
-.bh-deck { position: absolute; inset: 0; background: #F4C03F; color: #191615; display: flex; flex-direction: column;
+.bh-deck { position: absolute; inset: 0; background: #F8CA51; color: #191615; display: flex; flex-direction: column;
            justify-content: space-between; padding: 12px 13px; opacity: 0; transition: opacity .16s ease;
            font-size: 13px; font-weight: 700; line-height: 1.2; }
 .bh-k:hover .bh-deck, .bh-k:focus-visible .bh-deck { opacity: 1; }
@@ -1048,7 +1048,7 @@ button[style*="background:rgb(244, 192, 63)"]:not(:disabled):hover, a[href][styl
 
 .bh-text { display: flex; align-items: flex-start; padding: 13px 14px; font-family: var(--bh-font, 'General Sans', 'Manrope', sans-serif);
            font-size: 17px; font-weight: 700; line-height: 1.15; letter-spacing: -.01em; }
-.bh-honig { background: var(--bh-k1-bg, #F4C03F); color: var(--bh-k1-fg, #191615); }
+.bh-honig { background: var(--bh-k1-bg, #F8CA51); color: var(--bh-k1-fg, #191615); }
 .bh-teal { background: var(--bh-k2-bg, #191615); color: var(--bh-k2-fg, #fff); }
 
 .bh-feld { flex: 1; min-width: 0; border-radius: 8px; background: var(--bh-feld, #E9F6F5); border: 1px solid var(--bh-feld-rand, transparent); display: flex; flex-direction: column;
@@ -1061,16 +1061,16 @@ button[style*="background:rgb(244, 192, 63)"]:not(:disabled):hover, a[href][styl
            letter-spacing: -.02em; line-height: 1.08; color: var(--bh-text, #191615); margin: 0; }
 .bh-unter { font-size: 14.5px; color: var(--bh-unter, #5B626C); margin: 6px 0 14px; max-width: 520px; }
 .bh-suche { display: flex; align-items: center; width: 100%; max-width: 520px; height: 50px; background: #fff;
-            border: 2px solid #F4C03F; border-radius: 8px; overflow: hidden; }
+            border: 2px solid #F8CA51; border-radius: 8px; overflow: hidden; }
 .bh-lupe { margin-left: 16px; color: #7D848E; flex-shrink: 0; }
 .bh-suche input { flex: 1; min-width: 0; height: 100%; border: none !important; outline: none; background: transparent;
                   padding: 0 12px; font-size: 15px; font-family: inherit; color: #191615; }
-.bh-los { align-self: stretch; padding: 0 22px; border: none; background: #F4C03F; color: #191615; font-weight: 800;
+.bh-los { align-self: stretch; padding: 0 22px; border: none; background: #F8CA51; color: #191615; font-weight: 800;
           font-size: 14.5px; font-family: inherit; cursor: pointer; }
 .bh-knoepfe { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 14px; }
 .bh-cta { display: inline-flex; align-items: center; gap: 7px; border-radius: 8px; padding: 10px 18px; font-size: 14px;
           font-weight: 700; text-decoration: none; color: #191615; }
-.bh-cta-honig { background: #F4C03F; }
+.bh-cta-honig { background: #F8CA51; }
 .bh-cta-hell { background: #fff; }
 
 @keyframes bh-x { from { transform: translateX(0); } to { transform: translateX(-50%); } }
@@ -1132,7 +1132,7 @@ button[style*="background:rgb(244, 192, 63)"]:not(:disabled):hover, a[href][styl
 .sl[data-grund=weiss] { --sl-grund: #FFFFFF; --sl-linie: rgba(18,18,18,.14); --sl-hover-bg: var(--sl-gelb); --sl-hover-fg: var(--sl-ink);
       --sl-band-bg: var(--sl-gelb); --sl-band-fg: var(--sl-ink); --sl-marke: var(--sl-gelb); }
 /* Gelbton zum Vergleichen: Zitrone aus der Vorlage oder das bisherige BEEDARO-Honig */
-.sl[data-gelb=honig] { --sl-gelb: #F4C03F; }
+.sl[data-gelb=honig] { --sl-gelb: #F8CA51; }
 .sl a { color: inherit; text-decoration: none; }
 /* Denis 19.09.: breiter und ohne die seitlichen Rahmenlinien. Ab 1500 px fünf Karten pro Reihe. */
 .sl-rahmen { max-width: 1720px; margin: 0 auto; min-height: 100vh; }
@@ -1665,26 +1665,26 @@ body:has(.wl) { background: #0A0A0A; }
    (Streak, Blüten, Nektar). Balken sind gelb auf Grau, Erfolge sind Waben. Gelb gehört hier dem Fortschritt. */
 .hv-buehne { background: #191615; color: #fff; border-radius: 8px; padding: 28px 28px 22px; margin-bottom: 16px; }
 .hv-kopf { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; }
-.hv-eyebrow { margin: 0 0 6px; font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #F4C03F; }
+.hv-eyebrow { margin: 0 0 6px; font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #F8CA51; }
 .hv-level { margin: 0; font-size: clamp(32px, 5.4vw, 52px); font-weight: 800; letter-spacing: -.03em; line-height: 1; color: #fff; }
 .hv-naechst { margin: 10px 0 0; font-size: 15px; color: rgba(255,255,255,.72); }
 .hv-naechst b { color: #fff; }
 .hv-pollen { text-align: right; flex-shrink: 0; }
-.hv-pollen b { display: block; font-size: clamp(28px, 4.4vw, 44px); font-weight: 800; letter-spacing: -.03em; line-height: 1; color: #F4C03F; font-variant-numeric: tabular-nums; }
+.hv-pollen b { display: block; font-size: clamp(28px, 4.4vw, 44px); font-weight: 800; letter-spacing: -.03em; line-height: 1; color: #F8CA51; font-variant-numeric: tabular-nums; }
 .hv-pollen span { font-size: 13px; font-weight: 600; color: rgba(255,255,255,.72); }
 .hv-pfad { list-style: none; margin: 30px 0 0; padding: 0; display: flex; }
 .hv-stufe { position: relative; flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 3px; text-align: center; }
 .hv-linie { position: absolute; top: 24px; right: 50%; width: 100%; height: 4px; background: rgba(255,255,255,.14); }
-.hv-linie span { display: block; height: 100%; background: #F4C03F; }
+.hv-linie span { display: block; height: 100%; background: #F8CA51; }
 .hv-wabe { position: relative; z-index: 1; width: 46px; height: 52px; margin-bottom: 5px; display: flex; align-items: center; justify-content: center; clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); background: #3A3532; color: rgba(255,255,255,.5); }
-.hv-stufe.erreicht .hv-wabe { background: #F4C03F; color: #191615; }
-.hv-stufe.jetzt .hv-wabe { width: 58px; height: 66px; margin-top: -7px; margin-bottom: -2px; background: #F4C03F; color: #191615; }
+.hv-stufe.erreicht .hv-wabe { background: #F8CA51; color: #191615; }
+.hv-stufe.jetzt .hv-wabe { width: 58px; height: 66px; margin-top: -7px; margin-bottom: -2px; background: #F8CA51; color: #191615; }
 .hv-stufenname { font-size: 13px; font-weight: 700; color: rgba(255,255,255,.6); }
 .hv-stufe.erreicht .hv-stufenname, .hv-stufe.jetzt .hv-stufenname { color: #fff; }
 .hv-stufe.jetzt .hv-stufenname { font-weight: 800; }
 .hv-ab { font-size: 11.5px; color: rgba(255,255,255,.5); font-variant-numeric: tabular-nums; }
 .hv-perk { display: flex; align-items: center; gap: 8px; margin: 22px 0 0; padding-top: 16px; border-top: 1px solid rgba(255,255,255,.14); font-size: 13.5px; color: rgba(255,255,255,.8); }
-.hv-perk svg { color: #F4C03F; flex-shrink: 0; }
+.hv-perk svg { color: #F8CA51; flex-shrink: 0; }
 
 .hv-drei { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 12px; }
 .hv-stand { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; background: #fff; border: 1px solid #E5E8EC; border-radius: 8px; padding: 22px 18px 16px; box-shadow: inset 0 6px 0 var(--hv-streifen); }
@@ -1705,7 +1705,7 @@ body:has(.wl) { background: #0A0A0A; }
 .hv-rechts { display: inline-flex; align-items: center; gap: 5px; font-size: 12.5px; font-weight: 600; color: #5B616B; }
 .hv-rechts.stark { font-weight: 800; color: #191615; }
 .hv-balken { height: 10px; border-radius: 999px; background: #ECEEF1; overflow: hidden; }
-.hv-balken span { display: block; height: 100%; border-radius: 999px; background: #F4C03F; transition: width .6s ease-out; }
+.hv-balken span { display: block; height: 100%; border-radius: 999px; background: #F8CA51; transition: width .6s ease-out; }
 .hv-balken.duenn { height: 6px; }
 .hv-raster2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .hv-raster3 { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
@@ -1716,14 +1716,14 @@ body:has(.wl) { background: #0A0A0A; }
 .hv-lohnkarte { display: flex; flex-direction: column; gap: 5px; border: 1px solid #E5E8EC; border-radius: 8px; padding: 14px 16px; background: #fff; }
 .hv-lohnkarte.drin { border-color: #191615; box-shadow: 0 0 0 1px #191615; }
 .hv-gruppe { font-size: 11.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #5B616B; }
-.hv-einloesen { margin-top: 6px; padding: 10px 0; border: none; border-radius: 8px; background: #F4C03F; color: #191615; font-family: inherit; font-size: 13.5px; font-weight: 800; cursor: pointer; }
+.hv-einloesen { margin-top: 6px; padding: 10px 0; border: none; border-radius: 8px; background: #F8CA51; color: #191615; font-family: inherit; font-size: 13.5px; font-weight: 800; cursor: pointer; }
 .hv-einloesen:hover { background: #EBB42E; }
 .hv-lohnkarte .hv-balken { margin-top: 6px; }
 
 .hv-erfolge { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 14px 16px; }
 .hv-erfolg { display: flex; gap: 12px; align-items: flex-start; }
 .hv-wabe.klein { width: 38px; height: 43px; margin: 0; flex-shrink: 0; background: #ECEEF1; color: #8A909A; }
-.hv-erfolg.offen .hv-wabe.klein { background: #F4C03F; color: #191615; }
+.hv-erfolg.offen .hv-wabe.klein { background: #F8CA51; color: #191615; }
 .hv-erfolg:not(.offen) p:first-child { color: #5B616B; }
 
 .hv-zwei { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 16px; align-items: start; margin-bottom: 16px; }

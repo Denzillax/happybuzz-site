@@ -115,7 +115,7 @@ export function UserProfile({ admin }) {
       <div style={{ background: "#fff", border: `1px solid ${colors.border}`, borderRadius: radius.lg, padding: "12px 14px", marginBottom: 14 }}>
         <div style={{ fontSize: 11, fontWeight: 700, textTransform: "uppercase", letterSpacing: ".05em", color: colors.muted, marginBottom: 6 }}>Admin-Notiz <span style={{ textTransform: "none", fontWeight: 400 }}>· nur für dich sichtbar</span></div>
         <textarea value={note} onChange={e => setNote(e.target.value)} rows={3} placeholder="Interne Notiz zu diesem Nutzer…" style={{ width: "100%", border: `1px solid ${colors.border}`, borderRadius: 8, padding: "8px 10px", fontSize: 13, fontFamily: fonts.body, resize: "vertical", outline: "none", boxSizing: "border-box" }} />
-        <button onClick={() => saveUserNote(u.id, note)} style={{ marginTop: 8, padding: "7px 16px", borderRadius: 8, border: "none", background: "#F4C03F", color: "#191615", fontSize: 12, fontWeight: 700, cursor: "pointer", fontFamily: fonts.body }}>Speichern</button>
+        <button onClick={() => saveUserNote(u.id, note)} style={{ marginTop: 8, padding: "7px 16px", borderRadius: 8, border: "none", background: "#F8CA51", color: "#191615", fontSize: 12, fontWeight: 700, cursor: "pointer", fontFamily: fonts.body }}>Speichern</button>
       </div>
 
       {/* Aktions-/Sperrhistorie */}
@@ -261,7 +261,7 @@ export function UserProfile({ admin }) {
               const dir = r.rater_id === u.id ? `an ${r.revieweeName}` : `von ${r.reviewerName}`;
               return (
                 <div key={r.id} style={{ display: "flex", alignItems: "center", gap: 8, padding: "7px 0", borderBottom: `1px solid ${colors.borderLt}` }}>
-                  <span style={{ display: "inline-flex", gap: 1, minWidth: 70 }}>{[1, 2, 3, 4, 5].map(n => <Star key={n} size={11} color="#F4C03F" fill={n <= (r.rating || 0) ? "#F4C03F" : "none"} />)}</span>
+                  <span style={{ display: "inline-flex", gap: 1, minWidth: 70 }}>{[1, 2, 3, 4, 5].map(n => <Star key={n} size={11} color="#F8CA51" fill={n <= (r.rating || 0) ? "#F8CA51" : "none"} />)}</span>
                   <span style={{ fontSize: 11, color: colors.muted, minWidth: 80 }}>{dir}</span>
                   <span style={{ flex: 1, fontSize: 11, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{r.comment || r.text || "—"}</span>
                   <span style={{ fontSize: 10, color: colors.muted }}>{fmtDate(r.created_at)}</span>

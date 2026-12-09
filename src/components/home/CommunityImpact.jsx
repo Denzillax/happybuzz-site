@@ -111,7 +111,7 @@ export function CommunityImpact() {
             </div>
             <div className="ciw-balken" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(paidPct)}>
               <div style={{ width: `${paidPct}%`, background: MOSS }} />
-              <div style={{ width: `${wegPct}%`, background: "repeating-linear-gradient(45deg,#F4C03F,#F4C03F 5px,#F7E3A8 5px,#F7E3A8 10px)" }} />
+              <div style={{ width: `${wegPct}%`, background: "repeating-linear-gradient(45deg,#F8CA51,#F8CA51 5px,#F7E3A8 5px,#F7E3A8 10px)" }} />
             </div>
             <p className="ciw-text">
               {ms.reached

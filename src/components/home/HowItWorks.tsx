@@ -28,7 +28,7 @@ const MONO = "'Manrope', sans-serif"
 const INK = '#191615'
 const SAND = '#F5F6F8'
 const PAPER = '#FFFFFF'
-const HONEY = '#F4C03F'
+const HONEY = '#F8CA51'
 const PETROL = '#191615'
 
 export function HowItWorks() {

@@ -7,7 +7,7 @@
 
 export const colors = {
   // Brand (Gold = nur Marke, Logo, Featured) — Werte gemäß Brand-Spec (CLAUDE.md)
-  yellow:     "#F4C03F",
+  yellow:     "#F8CA51",
   yellowSoft: "#FFF5D8",
   yellowHover:"#D9A005",
   yellowLight:"#FFF5D8",

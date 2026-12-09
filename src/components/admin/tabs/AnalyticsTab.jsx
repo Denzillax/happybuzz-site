@@ -46,7 +46,7 @@ export function AnalyticsTab({ admin }) {
               {(() => {
                 const maxT = Math.max(1, ...analytics.byType.map(t => t.count));
                 const lbl = { sell: "Festpreis", auction: "Auktion", rent: "Miete", free: "Gratis", service: "Service" };
-                const col = { sell: "#F4C03F", auction: "#5B626C", rent: "#8B6DB0", free: "#50804F", service: "#8A5A00" };
+                const col = { sell: "#F8CA51", auction: "#5B626C", rent: "#8B6DB0", free: "#50804F", service: "#8A5A00" };
                 return analytics.byType.map(t => (
                   <div key={t.type} style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 11 }}>
                     <span style={{ width: 62, color: "#3a3a3a" }}>{lbl[t.type]}</span>

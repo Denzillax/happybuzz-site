@@ -38,7 +38,7 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor: '#F4C03F',
+  themeColor: '#F8CA51',
 }
 
 // Organisations- und Website-Daten fuer Google und KI-Assistenten:

@@ -6,7 +6,7 @@ import { supabase } from '@/lib/supabase/supabase'
 import { Home, Search, Plus, User } from 'lucide-react'
 import { HerzIcon as Heart } from '@/components/shared/HerzIcon'
 
-const YELLOW = '#F4C03F'
+const YELLOW = '#F8CA51'
 const DARK = '#191615'
 
 export function BottomNav() {
@@ -65,7 +65,7 @@ export function BottomNav() {
                 width: 50, height: 50, borderRadius: '50%',
                 background: YELLOW, border: '3px solid #fff', cursor: 'pointer',
                 display: 'flex', alignItems: 'center', justifyContent: 'center',
-                boxShadow: '0 4px 16px rgba(244,192,63,0.45)',
+                boxShadow: '0 4px 16px rgba(248,202,81,0.45)',
                 transform: 'translateY(-8px)',
                 transition: 'transform 0.15s, box-shadow 0.15s',
               }}>

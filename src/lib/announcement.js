@@ -3,7 +3,7 @@ import { supabase } from "@/lib/supabase/supabase";
 // Brand-Presets (Hintergrund + lesbare Textfarbe).
 export const ANNOUNCEMENT_PRESETS = [
   { name: "Teal", bg: "#191615", text: "#FFFFFF" },
-  { name: "Gelb", bg: "#F4C03F", text: "#191615" },
+  { name: "Gelb", bg: "#F8CA51", text: "#191615" },
   { name: "Grün", bg: "#50804F", text: "#FFFFFF" },
   { name: "Dark", bg: "#191615", text: "#FFFFFF" },
   { name: "Rot",  bg: "#C62828", text: "#FFFFFF" },

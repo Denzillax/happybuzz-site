@@ -69,14 +69,14 @@ export function Hero() {
         .ht-unter { margin: 0 0 28px; max-width: 25em; font-size: clamp(16px, 1.5vw, 18.5px); line-height: 1.5; font-weight: 500; color: #4A433B; animation: htAuf .8s cubic-bezier(.2,.7,.2,1) .2s both; }
         .ht-knoepfe { display: flex; gap: 10px; flex-wrap: wrap; animation: htAuf .8s cubic-bezier(.2,.7,.2,1) .3s both; }
         .ht-knopf { display: inline-flex; align-items: center; gap: 8px; padding: 15px 26px; border-radius: 8px; font-size: 15.5px; font-weight: 800; text-decoration: none; color: #191615; background: #fff; border: 1px solid rgba(25,22,21,.12); }
-        .ht-knopf.haupt { background: #F4C03F; border-color: #F4C03F; }
+        .ht-knopf.haupt { background: #F8CA51; border-color: #F8CA51; }
         .ht-zeile { display: flex; align-items: center; gap: 8px 22px; flex-wrap: wrap; margin: 22px 0 0; font-size: 13px; font-weight: 600; color: #4A433B; animation: htAuf .8s cubic-bezier(.2,.7,.2,1) .4s both; }
         .ht-live { display: inline-flex; align-items: center; gap: 8px; }
         .ht-punkt { width: 8px; height: 8px; border-radius: 50%; background: #3D6B3C; flex-shrink: 0; }
         @keyframes htAuf { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
         /* Bühne: Scheibe, Biene und Zettel. Alle Masse in Prozent der Bühne (Entwurf 870 x 470) */
         .hb { position: relative; flex: 1 1 0; min-width: 0; max-width: 800px; aspect-ratio: 870 / 470; container-type: inline-size; margin-right: -24px; }
-        .hb-scheibe { position: absolute; left: 3.4%; top: 6.4%; width: 49.4%; aspect-ratio: 1; border-radius: 50%; background: #F4C03F; }
+        .hb-scheibe { position: absolute; left: 3.4%; top: 6.4%; width: 49.4%; aspect-ratio: 1; border-radius: 50%; background: #F8CA51; }
         .hb-biene { position: absolute; left: 0; top: 2.1%; width: 52.9%; height: auto; display: block; pointer-events: none; user-select: none; animation: hbRuf 3.2s ease-in-out 1.4s infinite; transform-origin: 40% 60%; }
         .hb-zettel { position: absolute; display: block; background: #fff; border: 1px solid #191615; border-radius: 3px; padding: .65em .95em .7em 1.1em; font-size: max(11.5px, 1.72cqw); font-weight: 800; line-height: 1.25; color: #191615; text-decoration: none; white-space: nowrap; overflow: hidden; animation: hbRaus .55s cubic-bezier(.2,1.3,.4,1) both; }
         .hb-zettel:hover { background: #F6F4EF; }

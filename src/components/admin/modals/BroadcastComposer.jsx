@@ -85,7 +85,7 @@ export function BroadcastForm({ admin, embedded = false }) {
         </div>
       </div>
       {embedded && (
-        <button onClick={sendBroadcast} disabled={disabled} style={{ fontSize: 13, fontWeight: 700, color: "#191615", background: "#F4C03F", border: "none", borderRadius: 8, padding: "11px 0", cursor: disabled ? "default" : "pointer", fontFamily: fonts.body, opacity: disabled ? 0.5 : 1 }}>
+        <button onClick={sendBroadcast} disabled={disabled} style={{ fontSize: 13, fontWeight: 700, color: "#191615", background: "#F8CA51", border: "none", borderRadius: 8, padding: "11px 0", cursor: disabled ? "default" : "pointer", fontFamily: fonts.body, opacity: disabled ? 0.5 : 1 }}>
           {bcSending ? "Sende…" : `An ${bcEffectiveTargets.length} senden${bcEmail || bcPush ? ` (${["Glocke", bcEmail && "Mail", bcPush && "Push"].filter(Boolean).join("+")})` : ""}`}
         </button>
       )}
@@ -109,7 +109,7 @@ export function BroadcastComposer({ admin }) {
         </div>
         <div style={{ display: "flex", gap: 8, padding: "13px 18px", borderTop: `1px solid ${colors.borderLt}` }}>
           <button onClick={() => setBroadcastOpen(false)} style={{ flex: 1, fontSize: 13, fontWeight: 600, color: colors.muted, background: colors.cream, border: "none", borderRadius: 8, padding: "10px 0", cursor: "pointer", fontFamily: fonts.body }}>Abbrechen</button>
-          <button onClick={sendBroadcast} disabled={disabled} style={{ flex: 1, fontSize: 13, fontWeight: 700, color: "#191615", background: "#F4C03F", border: "none", borderRadius: 8, padding: "10px 0", cursor: disabled ? "default" : "pointer", fontFamily: fonts.body, opacity: disabled ? 0.5 : 1 }}>{bcSending ? "Sende…" : `An ${bcEffectiveTargets.length} senden${bcEmail || bcPush ? ` (${["Glocke", bcEmail && "Mail", bcPush && "Push"].filter(Boolean).join("+")})` : ""}`}</button>
+          <button onClick={sendBroadcast} disabled={disabled} style={{ flex: 1, fontSize: 13, fontWeight: 700, color: "#191615", background: "#F8CA51", border: "none", borderRadius: 8, padding: "10px 0", cursor: disabled ? "default" : "pointer", fontFamily: fonts.body, opacity: disabled ? 0.5 : 1 }}>{bcSending ? "Sende…" : `An ${bcEffectiveTargets.length} senden${bcEmail || bcPush ? ` (${["Glocke", bcEmail && "Mail", bcPush && "Push"].filter(Boolean).join("+")})` : ""}`}</button>
         </div>
       </div>
     </div>

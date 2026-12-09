@@ -12,7 +12,7 @@ import { TypeBadge } from "@/components/shared/Badge";
 import { TYP_STREIFEN } from "@/lib/constants";
 
 // Katalog-Tokens (wie öffentliche Seiten)
-const K = { ink: "#191615", sand: "#F5F6F8", paper: "#FFFFFF", honey: "#F4C03F", petrol: "#191615", moss: "#50804F" };
+const K = { ink: "#191615", sand: "#F5F6F8", paper: "#FFFFFF", honey: "#F8CA51", petrol: "#191615", moss: "#50804F" };
 const MONO = "'Manrope', sans-serif";
 
 const STATUS_CONFIG = {

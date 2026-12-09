@@ -527,7 +527,7 @@ export function useAdminData() {
   };
 
   // Grosse Laufschrift (Ticker): eigenes Element, Tab Kommunikation
-  const [ticker, setTicker] = useState({ enabled: false, message: "", bg_color: "#191615", text_color: "#F4C03F", placement: "home", speed: "normal" });
+  const [ticker, setTicker] = useState({ enabled: false, message: "", bg_color: "#191615", text_color: "#F8CA51", placement: "home", speed: "normal" });
   const saveTicker = async () => {
     const { error } = await supabase.from("site_ticker").update({
       enabled: ticker.enabled, message: ticker.message.trim(), bg_color: ticker.bg_color,

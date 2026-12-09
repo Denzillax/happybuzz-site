@@ -7,7 +7,7 @@ import { SectionHeader } from './SectionHeader'
 
 const MONO = "'Manrope', sans-serif"
 const INK = '#191615'
-const HONEY = '#F4C03F'
+const HONEY = '#F8CA51'
 
 // Laufende Auktionen mit tickendem Countdown: der Grund, heute wiederzukommen.
 // Erscheint nur, wenn tatsaechlich Auktionen laufen.

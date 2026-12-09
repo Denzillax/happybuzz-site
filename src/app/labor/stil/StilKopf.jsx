@@ -11,7 +11,7 @@ const SCHRIFT = "https://fonts.googleapis.com/css2?family=Funnel+Sans:wght@400;5
 export function useStil() {
   // "weiss" = weisser Grund mit gelben Akzenten, "gelb" = vollflächig gelb. Steht auch in der Adresse (?grund=).
   const [grund, setGrund] = useState("weiss");
-  // Gelbton: "zitrone" = #FFF55B aus der Vorlage, "honig" = das bisherige BEEDARO-Gelb #F4C03F (?gelb=)
+  // Gelbton: "zitrone" = #FFF55B aus der Vorlage, "honig" = das bisherige BEEDARO-Gelb #F8CA51 (?gelb=)
   const [gelb, setGelb] = useState("zitrone");
   useEffect(() => {
     const link = document.createElement("link");

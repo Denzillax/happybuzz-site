@@ -8,7 +8,7 @@ import { IMPORT_SOURCES } from "@/lib/importListing";
 
 const INK = "#191615";
 const PAPER = "#FFFFFF";
-const HONEY = "#F4C03F";
+const HONEY = "#F8CA51";
 const MUTED = "rgba(20,17,13,0.6)";
 const HEAD = "'General Sans', sans-serif";
 const BODY = "'Manrope', sans-serif";

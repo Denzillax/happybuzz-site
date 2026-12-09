@@ -8,7 +8,7 @@ import { FEE_TIERS, DEFAULT_FEE_TIER, FEE_FREE_BELOW , FEE_CAP } from "@/lib/con
 const INK = "#191615";
 const SAND = "#F5F6F8";
 const PAPER = "#FFFFFF";
-const HONEY = "#F4C03F";
+const HONEY = "#F8CA51";
 const PETROL = "#191615";
 const MOSS = "#50804F";
 const MUTED = "rgba(20,17,13,0.6)";

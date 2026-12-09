@@ -13,7 +13,7 @@ export const K = {
   ink: "#191615",
   sand: "#F5F6F8",
   paper: "#FFFFFF",
-  honey: "#F4C03F",
+  honey: "#F8CA51",
   petrol: "#191615",
   moss: "#50804F",
   muted: "rgba(20,17,13,0.6)",

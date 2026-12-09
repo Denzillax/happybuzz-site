@@ -125,7 +125,7 @@ export function KommunikationTab({ admin }) {
       if (row) setAnn({ enabled: !!row.enabled, message: row.message || "", bg_color: row.bg_color || "#191615", text_color: row.text_color || "#FFFFFF", effect: row.effect || "none" });
     });
     getTicker().then(row => {
-      if (row) setTicker({ enabled: !!row.enabled, message: row.message || "", bg_color: row.bg_color || "#191615", text_color: row.text_color || "#F4C03F", placement: row.placement || "home", speed: row.speed || "normal" });
+      if (row) setTicker({ enabled: !!row.enabled, message: row.message || "", bg_color: row.bg_color || "#191615", text_color: row.text_color || "#F8CA51", placement: row.placement || "home", speed: row.speed || "normal" });
     });
   }, [setAnn, setTicker]);
 

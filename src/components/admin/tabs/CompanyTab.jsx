@@ -33,7 +33,7 @@ export function CompanyTab({ admin }) {
           </div>
         </div>
       ))}
-      <button onClick={() => saveCompany({ ...form, iban: ibanClean })} style={{ padding: "10px 22px", borderRadius: 8, border: "none", background: "#F4C03F", color: "#191615", fontSize: 13, fontWeight: 700, cursor: "pointer", fontFamily: fonts.body }}>Speichern</button>
+      <button onClick={() => saveCompany({ ...form, iban: ibanClean })} style={{ padding: "10px 22px", borderRadius: 8, border: "none", background: "#F8CA51", color: "#191615", fontSize: 13, fontWeight: 700, cursor: "pointer", fontFamily: fonts.body }}>Speichern</button>
     </div>
   );
 }

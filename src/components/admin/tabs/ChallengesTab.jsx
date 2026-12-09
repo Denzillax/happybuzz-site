@@ -85,7 +85,7 @@ export function ChallengesTab({ admin }) {
         {[["aktiv", "Aktuelle"], ["vorlagen", "Vorlagen (wöchentlich)"], ["vergangene", "Vergangene"]].map(([k, l]) => (
           <button key={k} onClick={() => setFilter(k)} style={modPill(filter === k)}>{l}</button>
         ))}
-        <button onClick={() => setShowForm(s => !s)} style={{ marginLeft: "auto", display: "inline-flex", alignItems: "center", gap: 6, padding: "8px 14px", borderRadius: 8, border: "none", background: "#F4C03F", color: "#191615", fontSize: 12, fontWeight: 700, cursor: "pointer" }}>
+        <button onClick={() => setShowForm(s => !s)} style={{ marginLeft: "auto", display: "inline-flex", alignItems: "center", gap: 6, padding: "8px 14px", borderRadius: 8, border: "none", background: "#F8CA51", color: "#191615", fontSize: 12, fontWeight: 700, cursor: "pointer" }}>
           <Plus size={13} /> Neue Challenge
         </button>
       </div>
@@ -122,7 +122,7 @@ export function ChallengesTab({ admin }) {
             <div><p style={bcFieldLabel}>Bis</p><input style={bcInput} type="date" value={f.ends_at} onChange={e => set("ends_at", e.target.value)} /></div>
           </>)}
           <div style={{ gridColumn: "1 / -1" }}>
-            <button onClick={submit} style={{ padding: "9px 18px", borderRadius: 8, border: "none", background: "#F4C03F", color: "#191615", fontSize: 12.5, fontWeight: 700, cursor: "pointer" }}>
+            <button onClick={submit} style={{ padding: "9px 18px", borderRadius: 8, border: "none", background: "#F8CA51", color: "#191615", fontSize: 12.5, fontWeight: 700, cursor: "pointer" }}>
               {editId ? "Vorlage speichern" : "Anlegen"}
             </button>
           </div>

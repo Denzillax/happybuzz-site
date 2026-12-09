@@ -2,7 +2,7 @@
 import BeeIcon from "@/components/shared/BeeIcon";
 import { fonts } from "@/lib/theme";
 
-const HONEY = "#F4C03F";
+const HONEY = "#F8CA51";
 const HONEY_SOFT = "#FBF1D2";
 const INK = "#191615";
 

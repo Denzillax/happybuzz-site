@@ -7,7 +7,7 @@ import { AccountBadge } from '@/components/shared/AccountBadge'
 import { SectionHeader } from './SectionHeader'
 
 const MUTED = '#686E78'
-const YELLOW = '#F4C03F'
+const YELLOW = '#F8CA51'
 const INK = '#191615'
 const SAND = '#F5F6F8'
 const PETROL = '#191615'

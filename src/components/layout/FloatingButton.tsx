@@ -4,7 +4,7 @@ import { useState } from 'react'
 import { useRouter, usePathname } from 'next/navigation'
 import { Plus } from 'lucide-react'
 
-const YELLOW = '#F4C03F'
+const YELLOW = '#F8CA51'
 const DARK = '#191615'
 
 export function FloatingButton() {
@@ -29,8 +29,8 @@ export function FloatingButton() {
         display: 'flex', alignItems: 'center', justifyContent: 'center',
         gap: hover ? 8 : 0, padding: 0, whiteSpace: 'nowrap',
         boxShadow: hover
-          ? '0 8px 28px rgba(244,192,63,0.5)'
-          : '0 4px 16px rgba(244,192,63,0.35)',
+          ? '0 8px 28px rgba(248,202,81,0.5)'
+          : '0 4px 16px rgba(248,202,81,0.35)',
         transition: 'width 0.28s cubic-bezier(.34,1.56,.64,1), gap 0.28s ease, box-shadow 0.28s ease',
       }}
     >

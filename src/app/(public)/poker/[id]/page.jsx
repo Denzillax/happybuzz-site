@@ -10,13 +10,13 @@ import { supabase } from "@/lib/supabase/supabase";
 import { colors, fonts } from "@/lib/theme";
 import { karte, PHASEN, aktionText, restzeit } from "@/lib/poker";
 
-const K = { ink: "#191615", sand: "#F5F6F8", honey: "#F4C03F", petrol: "#0B5E5C", hairline: "#E5E8EC", chip: "#F1F3F5", filz: "#0B5E5C" };
+const K = { ink: "#191615", sand: "#F5F6F8", honey: "#F8CA51", petrol: "#0B5E5C", hairline: "#E5E8EC", chip: "#F1F3F5", filz: "#0B5E5C" };
 const HEAD = "'General Sans','Manrope',sans-serif";
 
 function Karte({ c, gross, verdeckt }) {
   const k = karte(c);
   const w = gross ? 52 : 38, h = gross ? 72 : 52;
-  if (verdeckt || !k) return <div style={{ width: w, height: h, borderRadius: 7, background: "repeating-linear-gradient(45deg, #F4C03F 0 4px, #E8B227 4px 8px)", border: "2px solid #fff", boxShadow: "0 2px 6px rgba(0,0,0,.25)", flexShrink: 0 }} />;
+  if (verdeckt || !k) return <div style={{ width: w, height: h, borderRadius: 7, background: "repeating-linear-gradient(45deg, #F8CA51 0 4px, #E8B227 4px 8px)", border: "2px solid #fff", boxShadow: "0 2px 6px rgba(0,0,0,.25)", flexShrink: 0 }} />;
   return (
     <div style={{ width: w, height: h, borderRadius: 7, background: "#fff", border: "1px solid #D5D9DF", boxShadow: "0 2px 6px rgba(0,0,0,.2)", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", color: k.rot ? "#C62828" : K.ink, fontFamily: HEAD, fontWeight: 700, lineHeight: 1, flexShrink: 0 }}>
       <span style={{ fontSize: gross ? 22 : 16 }}>{k.rang}</span>
@@ -122,7 +122,7 @@ export default function PokerTisch() {
           {/* Plaetze */}
           <div style={{ display: "grid", gridTemplateColumns: `repeat(${Math.min(tisch.max_seats, 3)}, minmax(0, 1fr))`, gap: 10, marginBottom: 16 }}>
             {leer.map((p, i) => p ? (
-              <div key={i} style={{ background: p.am_zug ? "rgba(244,192,63,.22)" : "rgba(255,255,255,.08)", border: `1.5px solid ${p.am_zug ? K.honey : p.ich ? "rgba(255,255,255,.55)" : "rgba(255,255,255,.15)"}`, borderRadius: 12, padding: "9px 11px", opacity: p.gefoldet ? .5 : 1 }}>
+              <div key={i} style={{ background: p.am_zug ? "rgba(248,202,81,.22)" : "rgba(255,255,255,.08)", border: `1.5px solid ${p.am_zug ? K.honey : p.ich ? "rgba(255,255,255,.55)" : "rgba(255,255,255,.15)"}`, borderRadius: 12, padding: "9px 11px", opacity: p.gefoldet ? .5 : 1 }}>
                 <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
                   {p.dealer && <span title="Dealer" style={{ width: 18, height: 18, borderRadius: "50%", background: "#fff", color: K.ink, fontSize: 10, fontWeight: 900, display: "inline-flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>D</span>}
                   <span style={{ fontSize: 13, fontWeight: 800, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", flex: 1 }}>{p.ich ? "Du" : p.name}</span>

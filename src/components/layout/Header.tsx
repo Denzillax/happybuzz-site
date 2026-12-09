@@ -13,7 +13,7 @@ import { MegaMenu } from '@/components/shared/MegaMenu'
 import { getMyRole } from '@/lib/staff'
 
 
-const YELLOW = '#F4C03F'
+const YELLOW = '#F8CA51'
 const PETROL = '#191615'
 const KI_FARBE = '#191615' // KI-Modus im Suchfeld: helleres Teal (Denis 17.09.)
 const KI_KEY = 'beedaro_ki_suche'
@@ -211,7 +211,7 @@ export function Header() {
           .hdr-wrap { padding-left: 12px !important; padding-right: 12px !important; }
           .hdr-logo { margin-right: 8px !important; }
           .hdr-logo .bd-logo { width: auto !important; }
-          .hdr-logo .bd-logo svg { width: 108px; height: auto; }
+          .hdr-logo .bd-logo svg { width: 96px; height: auto; }
           .hdr-mobile-only { gap: 3px !important; }
           .hdr-mobile-search { display: flex !important; }
           .hdr-top { border-bottom: 1px solid #E5E8EC; }
@@ -225,7 +225,7 @@ export function Header() {
           {/* Logo verlinkt selbst auf "/" (Logo.tsx) - hier NICHT nochmal in
               einen Link wickeln, sonst <a> in <a> = Hydration-Fehler. */}
           <span className="hdr-logo" style={{ flexShrink: 0, marginRight: 16, display: 'inline-flex' }}>
-            <Logo width={150} />
+            <Logo width={128} />
           </span>
 
           {/* ── Desktop: Kategorien + Search + Icons + Avatar ── */}

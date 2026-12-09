@@ -11,7 +11,7 @@ import { useEffect, useRef } from "react";
 
 const TEAL = "#191615";
 // Farben umgekehrt (Denis 19.09.): Figur in Honig, Streifen und Augen in Ink
-const BIENENFARBE = { H: "#191615", K: "#F4C03F", W: "#F4C03F", w: "#F4C03F", E: "#191615", A: "#F4C03F" };
+const BIENENFARBE = { H: "#191615", K: "#F8CA51", W: "#F8CA51", w: "#F8CA51", E: "#191615", A: "#F8CA51" };
 // Biene als Punktbild, von vorn (dritte Fassung, 17 x 13, nach Denis' Vorlage vom 19.09.2026):
 // Ink-Silhouette mit runden Flügeln, Kugelfühlern, zwei Honigstreifen und Stachel.
 // K Körper, H Streifen, W Flügel, w Flügelrand (verschwindet beim Flügelschlag), E Auge, A Fühler.

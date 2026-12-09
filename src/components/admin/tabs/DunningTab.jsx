@@ -27,7 +27,7 @@ export function DunningTab({ admin }) {
       <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 16, flexWrap: "wrap" }}>
         <span style={{ fontSize: 12, fontWeight: 700, color: overdueInvoices.length ? "#C62828" : colors.muted, background: overdueInvoices.length ? "#FDECEA" : colors.cream, padding: "5px 12px", borderRadius: 999 }}>{overdueInvoices.length} überfällig · CHF {fmtCHF(overdueSum)} offen</span>
         {dunningDue.length > 0 && <span style={{ fontSize: 12, fontWeight: 700, color: "#8A5A00", background: "#FFF4D6", padding: "5px 12px", borderRadius: 999 }}>{dunningDue.length} fällig</span>}
-        {dunningDue.length > 0 && <button onClick={bulkSendDue} style={{ marginLeft: "auto", fontSize: 12, fontWeight: 700, color: "#191615", background: "#F4C03F", border: "none", borderRadius: 8, padding: "8px 16px", cursor: "pointer", fontFamily: fonts.body }}>Alle fälligen senden ({dunningDue.length})</button>}
+        {dunningDue.length > 0 && <button onClick={bulkSendDue} style={{ marginLeft: "auto", fontSize: 12, fontWeight: 700, color: "#191615", background: "#F8CA51", border: "none", borderRadius: 8, padding: "8px 16px", cursor: "pointer", fontFamily: fonts.body }}>Alle fälligen senden ({dunningDue.length})</button>}
       </div>
       {overdueInvoices.length === 0 ? (
         <div style={{ display: "flex", alignItems: "center", gap: 12, background: "#fff", border: `1px solid ${colors.border}`, borderRadius: radius.lg, padding: "20px 22px" }}>

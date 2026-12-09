@@ -14,7 +14,7 @@ import { BeeLevelCard } from "@/components/shared/BeeLevel";
 const C = colors; // Alias for brevity in this file
 
 // Katalog-Tokens (wie öffentliche Seiten)
-const K = { ink: "#191615", sand: "#F5F6F8", paper: "#FFFFFF", honey: "#F4C03F", petrol: "#191615", moss: "#50804F" };
+const K = { ink: "#191615", sand: "#F5F6F8", paper: "#FFFFFF", honey: "#F8CA51", petrol: "#191615", moss: "#50804F" };
 const MONO = "'Manrope', sans-serif";
 
 import FeeModel from "@/components/listings/FeeModel";
@@ -1393,7 +1393,7 @@ export default function SettingsPage() {
             position: "fixed", bottom: 24, left: "50%", transform: "translateX(-50%)",
             background: K.ink, color: "#fff", padding: "12px 24px",
             borderRadius: 8, fontSize: 14, fontWeight: 600, zIndex: 2000,
-            boxShadow: "0 0 0 3px rgba(244,192,63,.35)",
+            boxShadow: "0 0 0 3px rgba(248,202,81,.35)",
             animation: "toastIn .25s ease",
             display: "flex", alignItems: "center", gap: 8,
           }}>
