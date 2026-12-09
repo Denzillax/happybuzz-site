@@ -20,7 +20,7 @@ export function FloatingButton() {
       onClick={() => router.push('/listings/new')}
       onMouseEnter={() => setHover(true)}
       onMouseLeave={() => setHover(false)}
-      className="fab-btn"
+      className="fab-btn rund"
       aria-label="Inserieren"
       style={{
         position: 'fixed', bottom: 28, right: 28, zIndex: 40,

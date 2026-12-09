@@ -78,7 +78,7 @@ export function ChallengeBanner() {
         .chw-ziffer { display: flex; flex-direction: column; align-items: center; padding: 9px 4px 7px; border-radius: 10px; background: #F5F6F8; border: 1px solid #E5E8EC; }
         .chw-ziffer b { font-size: 25px; font-weight: 800; letter-spacing: -.02em; line-height: 1; color: #191615; font-variant-numeric: tabular-nums; }
         .chw-ziffer em { font-style: normal; margin-top: 3px; font-size: 9.5px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #5B626C; }
-        .chw-knopf { display: block; padding: 13px 22px; border-radius: 999px; background: #191615; color: #fff; font-size: 14px; font-weight: 800; text-align: center; text-decoration: none; }
+        .chw-knopf { display: block; padding: 13px 22px; border-radius: 8px; background: #191615; color: #fff; font-size: 14px; font-weight: 800; text-align: center; text-decoration: none; }
         .chw-link { display: inline-flex; align-items: center; justify-content: center; gap: 5px; font-size: 12px; color: #0B5E5C; text-decoration: underline; text-underline-offset: 3px; }
         @media (max-width: 860px) {
           .chw { flex-direction: column; }

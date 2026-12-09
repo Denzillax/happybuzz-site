@@ -60,7 +60,7 @@ export function UspGrid() {
               key={i}
               href={usp.href}
               style={{
-                background: '#fff', borderRadius: 12, border: "1px solid #E5E8EC",
+                background: '#fff', borderRadius: 8, border: "1px solid #E5E8EC",
                 padding: '28px 22px', transition: 'all 0.18s ease',
                 textDecoration: 'none', color: 'inherit', display: 'block',
               }}
@@ -79,7 +79,7 @@ export function UspGrid() {
             >
               {/* Icon-Tafel */}
               <div style={{
-                width: 52, height: 52, borderRadius: 12, background: usp.tint, border: "1px solid #E5E8EC",
+                width: 52, height: 52, borderRadius: 8, background: usp.tint, border: "1px solid #E5E8EC",
                 display: 'flex', alignItems: 'center', justifyContent: 'center',
                 color: usp.accent, marginBottom: 18,
               }}>

@@ -1,10 +1,11 @@
 import { colors, fonts } from "@/lib/theme";
+import { TYP_FARBEN } from "@/lib/constants";
 
 export function Badge({ children, bg = colors.warm, color = colors.muted, style = {} }) {
   return (
     <span style={{
       display: "inline-flex", alignItems: "center", gap: 4,
-      padding: "3px 10px", borderRadius: 12,
+      padding: "3px 10px", borderRadius: 999,
       background: bg, color, fontSize: 11, fontWeight: 700,
       fontFamily: fonts.body, letterSpacing: ".03em",
       lineHeight: 1.4, whiteSpace: "nowrap", ...style,
@@ -14,16 +15,20 @@ export function Badge({ children, bg = colors.warm, color = colors.muted, style 
   );
 }
 
-export function TypeBadge({ type }) {
-  const config = {
-    sell:    { bg: "#E8F5E9", color: "#2E7D32", label: "Festpreis" },
-    auction: { bg: "#EDE7F6", color: "#5E35B1", label: "Auktion" },
-    rent:    { bg: "#E3F2FD", color: "#1565C0", label: "Mieten" },
-    service: { bg: "#FFF0E6", color: "#E67E22", label: "Service" },
-    free:    { bg: "#FFF3E0", color: "#CD3800", label: "Gratis" },
-  };
-  const c = config[type] || config.sell;
-  return <Badge bg={c.bg} color={c.color}>{c.label}</Badge>;
+// Format-Schild, app-weit dasselbe (Denis 09.12.2026): helle Formatfarbe, dunkle Schrift, Grossbuchstaben, 3px Ecken.
+// Farben aus TYP_FARBEN (constants.js), dieselben wie Streifen und Inseratkarte. Kantig = Format, rund = Zustand.
+const TYP_NAME = { sell: "Festpreis", auction: "Auktion", rent: "Miete", free: "Gratis", service: "Service" };
+export function TypeBadge({ type, style = {} }) {
+  const f = TYP_FARBEN[type] || TYP_FARBEN.sell;
+  return (
+    <span style={{
+      display: "inline-flex", alignItems: "center", padding: "3px 8px", borderRadius: 3,
+      background: f.bg, color: f.fg, fontSize: 10.5, fontWeight: 800, fontFamily: fonts.body,
+      letterSpacing: ".06em", textTransform: "uppercase", lineHeight: 1.4, whiteSpace: "nowrap", flexShrink: 0, ...style,
+    }}>
+      {TYP_NAME[type] || TYP_NAME.sell}
+    </span>
+  );
 }
 
 export function StatusBadge({ status }) {

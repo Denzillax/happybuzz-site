@@ -6,6 +6,8 @@ import { toast } from "sonner";
 import { getMyRentalRequests, getMyBookings, updateBookingStatus, openBookingChat, markAsReturned } from "@/lib/listings";
 import { bookingState, sortBookings, mahnText } from "@/lib/bookingStatus";
 import Link from "next/link";
+import { TypeBadge } from "@/components/shared/Badge";
+import { TYP_STREIFEN } from "@/lib/constants";
 import { CalendarDays, Package, CheckCircle, XCircle, Clock, User, Wrench, Home, AlertTriangle, ChevronDown, RotateCcw, MessageCircle } from "lucide-react";
 import { colors, fonts } from "@/lib/theme";
 
@@ -17,7 +19,7 @@ const K = { ink: "#191615", sand: "#F5F6F8", paper: "#FFFFFF", honey: "#F4C03F",
 const MONO = "'Manrope', sans-serif";
 const HEAD = "'General Sans','Manrope',sans-serif";
 const F = {
-  radius: 12, rand: "1px solid #E5E8EC", randFein: "1px solid #EEF0F3",
+  radius: 8, rand: "1px solid #E5E8EC", randFein: "1px solid #EEF0F3",
   rot: "#C62828", rotGrund: "#FDECEA", rotZeile: "#FFF6F5",
   warn: "#8a6d0a", warnGrund: "#FFF6D6",
   gruen: "#2E7D32", gruenGrund: "#E8F5E9",
@@ -146,7 +148,7 @@ export default function BookingsPage() {
     const klasse = "bk-row" + (s.ueberfaellig > 0 ? " bk-ueber" : "") + (!s.offen ? " bk-zu" : "");
     const wer = isOwner ? b.renter?.display_name : b.owner?.display_name;
     return (
-      <div key={b.id} className={klasse} style={{ borderBottom: F.randFein, background: s.ueberfaellig > 0 ? F.rotZeile : undefined }}>
+      <div key={b.id} className={klasse + " fmt-zeile"} style={{ "--fmt": TYP_STREIFEN[service ? "service" : "rent"], borderBottom: F.randFein, background: s.ueberfaellig > 0 ? F.rotZeile : undefined }}>
         <div className="bk-head">
           <div style={{ width: 64, height: 64, borderRadius: F.radius, border: F.rand, background: colors.warm, overflow: "hidden", flexShrink: 0, display: "flex", alignItems: "center", justifyContent: "center" }}>
             {cover ? <img src={cover} alt="" style={{ width: "100%", height: "100%", objectFit: "cover" }} /> : <Package size={22} color={colors.mutedLt} />}
@@ -154,9 +156,7 @@ export default function BookingsPage() {
           <div style={{ flex: 1, minWidth: 0 }}>
             <div style={{ display: "flex", alignItems: "center", gap: 8, minWidth: 0 }}>
               <Link href={`/listing/${b.listing_id}`} style={{ fontSize: 14.5, fontWeight: 700, color: K.ink, textDecoration: "none", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{b.listing?.title || "Inserat"}</Link>
-              <span className="bk-typ" style={{ background: service ? F.service : F.miete, border: F.randFein, color: K.ink }}>
-                {service ? <Wrench size={11} /> : <Home size={11} />} {service ? "Service" : "Miete"}
-              </span>
+              <TypeBadge type={service ? "service" : "rent"} />
             </div>
             <div style={{ fontSize: 12.5, color: colors.muted, marginTop: 3 }}>
               {service

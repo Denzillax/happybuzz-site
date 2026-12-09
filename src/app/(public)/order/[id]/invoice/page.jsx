@@ -105,7 +105,7 @@ export default function InvoicePage() {
       {/* Druckknopf ohne grauen Balken (Denis, 16.09.): rechtsbuendig in der
           Rechnungsbreite, als Pille im Klar-Look; im Druck ausgeblendet */}
       <div className="no-print" style={{ maxWidth: 660, margin: "0 auto", padding: "18px 36px 0", display: "flex", justifyContent: "flex-end" }}>
-        <button onClick={() => window.print()} className="cta-pill" style={{ display: "inline-flex", alignItems: "center", gap: 8, padding: "10px 20px", borderRadius: 999, border: "none", background: isDeposit ? "#50804F" : colors.yellow, color: isDeposit ? "#fff" : "#191615", fontSize: 14, fontWeight: 700, cursor: "pointer", fontFamily: f }}>
+        <button onClick={() => window.print()} className="cta-pill" style={{ display: "inline-flex", alignItems: "center", gap: 8, padding: "10px 20px", borderRadius: 8, border: "none", background: isDeposit ? "#50804F" : colors.yellow, color: isDeposit ? "#fff" : "#191615", fontSize: 14, fontWeight: 700, cursor: "pointer", fontFamily: f }}>
           <Printer size={16} /> Drucken / PDF
         </button>
       </div>

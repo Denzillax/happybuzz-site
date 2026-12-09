@@ -61,7 +61,7 @@ function ConvRow({ c, isBuyer, active, timeLabel, onHide, onRestore, hiddenView,
         >
           {/* Inserat-Thumbnail + Avatar-Overlay */}
           <div style={{ position: "relative", flexShrink: 0, opacity: grau ? 0.55 : 1 }}>
-            <div style={{ width: 48, height: 48, borderRadius: 12, background: colors.warm, overflow: "hidden", display: "flex", alignItems: "center", justifyContent: "center" }}>
+            <div style={{ width: 48, height: 48, borderRadius: 8, background: colors.warm, overflow: "hidden", display: "flex", alignItems: "center", justifyContent: "center" }}>
               {c.listingImage ? <img src={c.listingImage} alt="" style={{ width: "100%", height: "100%", objectFit: "cover", filter: grau ? "grayscale(1)" : "none" }} /> : <Package size={18} color={colors.mutedLt} />}
             </div>
             <div style={{ position: "absolute", bottom: -4, right: -4, width: 22, height: 22, borderRadius: "50%", background: colors.yellowSoft, border: "2px solid #fff", overflow: "hidden", display: "flex", alignItems: "center", justifyContent: "center" }}>
@@ -275,7 +275,7 @@ export default function ChatLayout({ children }) {
 
   return (
     <div ref={backdropRef} className="chat-backdrop" style={{ height: "calc(100dvh - 64px)", background: "#fff", padding: "16px 24px", display: "flex", justifyContent: "center", fontFamily: fonts.body, color: colors.dark }}>
-      <div className="chat-shell" style={{ display: "flex", background: colors.surface, width: "100%", maxWidth: 1232, height: "100%", overflow: "hidden", borderRadius: 12, border: `1px solid ${colors.border}` }}>
+      <div className="chat-shell" style={{ display: "flex", background: colors.surface, width: "100%", maxWidth: 1232, height: "100%", overflow: "hidden", borderRadius: 8, border: `1px solid ${colors.border}` }}>
 
       {/* ── Sidebar: Gesprächsliste ── */}
       <aside className={`chat-sidebar${onThread ? " is-hidden-mobile" : ""}`} style={{ width: 320, flexShrink: 0, borderRight: `1px solid ${colors.borderLt}`, display: "flex", flexDirection: "column", minWidth: 0 }}>

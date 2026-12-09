@@ -179,7 +179,7 @@ export function Header() {
     { href: '/favorites?tab=searches', icon: Search, label: 'Suchen' },
   ]
 
-  const dropdownStyle = { position: 'absolute' as const, right: 0, top: 'calc(100% + 8px)', background: '#fff', borderRadius: 12, boxShadow: '0 8px 30px rgba(0,0,0,.12)', border: '1px solid #E5E8EC', zIndex: 100 }
+  const dropdownStyle = { position: 'absolute' as const, right: 0, top: 'calc(100% + 8px)', background: '#fff', borderRadius: 8, boxShadow: '0 8px 30px rgba(0,0,0,.12)', border: '1px solid #E5E8EC', zIndex: 100 }
   const menuItemStyle = { display: 'flex', alignItems: 'center', gap: 10, padding: '10px 16px', fontSize: 14, fontWeight: 500, color: '#444', textDecoration: 'none', transition: 'all 0.12s', cursor: 'pointer', border: 'none', background: 'none', width: '100%', fontFamily: 'inherit' }
 
   return (
@@ -236,7 +236,7 @@ export function Header() {
             <button className="hdr-menu-btn" aria-expanded={megaMenuOpen} onClick={() => setMegaMenuOpen(!megaMenuOpen)} style={{
               display: 'flex', alignItems: 'center', gap: 6, padding: '8px 14px',
               border: '1px solid #E5E8EC',
-              borderRadius: 999, background: megaMenuOpen ? '#F5F6F8' : '#fff',
+              borderRadius: 8, background: megaMenuOpen ? '#F5F6F8' : '#fff',
               cursor: 'pointer', fontSize: 13, fontWeight: 600, fontFamily: 'inherit',
               color: INK, transition: 'all .15s', whiteSpace: 'nowrap', flexShrink: 0,
             }}>
@@ -274,7 +274,7 @@ export function Header() {
                       className={menu.honey ? 'cta-pill' : 'hdr-menu-btn'}
                       aria-expanded={open}
                       style={menu.honey
-                        ? { display: 'inline-flex', alignItems: 'center', gap: 6, background: YELLOW, color: DARK, fontWeight: 700, fontSize: 13.5, padding: '9px 14px', borderRadius: 999, border: 'none', cursor: 'pointer', fontFamily: 'inherit', whiteSpace: 'nowrap', marginRight: 4 }
+                        ? { display: 'inline-flex', alignItems: 'center', gap: 6, background: YELLOW, color: DARK, fontWeight: 700, fontSize: 13.5, padding: '9px 14px', borderRadius: 8, border: 'none', cursor: 'pointer', fontFamily: 'inherit', whiteSpace: 'nowrap', marginRight: 4 }
                         : { display: 'inline-flex', alignItems: 'center', gap: 6, background: open ? '#F5F6F8' : 'transparent', color: INK, fontWeight: 600, fontSize: 13.5, padding: '8px 10px', borderRadius: 8, border: 'none', cursor: 'pointer', fontFamily: 'inherit', whiteSpace: 'nowrap' }}
                     >
                       <MenuIcon size={16} strokeWidth={menu.honey ? 2.4 : 2} />
@@ -302,7 +302,7 @@ export function Header() {
               <button className="hdr-icon-btn" aria-current={pathname?.startsWith('/chat') ? 'page' : undefined} onClick={() => { if (!user) { router.push('/login'); return; } router.push('/chat') }} style={{ width: 38, height: 38, borderRadius: '50%', border: 'none', background: 'transparent', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#5B626C', transition: 'all 0.15s', position: 'relative' }}>
                 <MessageCircle size={20} />
                 {unreadCount > 0 && (
-                  <span style={{ position: 'absolute', top: 2, right: 2, minWidth: 16, height: 16, borderRadius: 12, background: '#c62828', color: '#fff', fontSize: 10, fontWeight: 800, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '0 4px', border: '2px solid #fff' }}>{unreadCount > 99 ? '99+' : unreadCount}</span>
+                  <span style={{ position: 'absolute', top: 2, right: 2, minWidth: 16, height: 16, borderRadius: 8, background: '#c62828', color: '#fff', fontSize: 10, fontWeight: 800, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '0 4px', border: '2px solid #fff' }}>{unreadCount > 99 ? '99+' : unreadCount}</span>
                 )}
               </button>
 
@@ -315,7 +315,7 @@ export function Header() {
                     onClick={() => setOpenMenu(openMenu === 'profil' ? null : 'profil')}
                     className="hdr-menu-btn"
                     aria-expanded={openMenu === 'profil'}
-                    style={{ display: 'inline-flex', alignItems: 'center', gap: 8, background: openMenu === 'profil' ? '#F5F6F8' : 'transparent', color: INK, fontWeight: 600, fontSize: 13.5, padding: '4px 10px 4px 4px', borderRadius: 999, border: 'none', cursor: 'pointer', fontFamily: 'inherit', whiteSpace: 'nowrap' }}
+                    style={{ display: 'inline-flex', alignItems: 'center', gap: 8, background: openMenu === 'profil' ? '#F5F6F8' : 'transparent', color: INK, fontWeight: 600, fontSize: 13.5, padding: '4px 10px 4px 4px', borderRadius: 8, border: 'none', cursor: 'pointer', fontFamily: 'inherit', whiteSpace: 'nowrap' }}
                   >
                     <span style={{ width: 32, height: 32, borderRadius: '50%', background: YELLOW, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontSize: 12.5, fontWeight: 800, color: DARK }}>{getInitials()}</span>
                     {displayName.split(' ')[0]}
@@ -340,7 +340,7 @@ export function Header() {
                   )}
                 </div>
               ) : (
-                <Link href="/login" className="hdr-menu-btn" style={{ display: 'inline-flex', alignItems: 'center', gap: 6, color: INK, fontWeight: 600, fontSize: 13.5, padding: '8px 10px', borderRadius: 999, textDecoration: 'none', whiteSpace: 'nowrap' }}>
+                <Link href="/login" className="hdr-menu-btn" style={{ display: 'inline-flex', alignItems: 'center', gap: 6, color: INK, fontWeight: 600, fontSize: 13.5, padding: '8px 10px', borderRadius: 8, textDecoration: 'none', whiteSpace: 'nowrap' }}>
                   <User size={16} /> Anmelden
                 </Link>
               )}
@@ -358,7 +358,7 @@ export function Header() {
               </button>
             )}
             <button onClick={() => setMobileOpen(!mobileOpen)}
-              style={{ width: 40, height: 40, borderRadius: 12, border: 'none', background: 'transparent', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#5B626C' }}>
+              style={{ width: 40, height: 40, borderRadius: 8, border: 'none', background: 'transparent', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#5B626C' }}>
               {mobileOpen ? <X size={22} /> : <Menu size={22} />}
             </button>
           </div>
@@ -366,7 +366,7 @@ export function Header() {
         {/* Mobile Suchpille: fuehrt zur Suchseite; Sparkles rechts oeffnet dort
             direkt das KI-Panel (getrennte Links, KEIN Link im Link) */}
         {pathname !== '/search' && (
-          <div className="hdr-mobile-search" style={{ display: 'none', alignItems: 'center', background: '#F1F3F5', borderRadius: 999, margin: '0 0 10px' }}>
+          <div className="hdr-mobile-search" style={{ display: 'none', alignItems: 'center', background: '#F1F3F5', borderRadius: 8, margin: '0 0 10px' }}>
             <Link href="/search" style={{ flex: 1, minWidth: 0, display: 'flex', alignItems: 'center', gap: 8, padding: '9px 14px', textDecoration: 'none', color: '#686E78', fontSize: 14, fontWeight: 500 }}>
               <Search size={16} style={{ flexShrink: 0 }} /> Was suchst du?
             </Link>
@@ -399,7 +399,7 @@ export function Header() {
               { href: '/how-it-works', icon: Star, label: 'So funktionierts' },
             ].map(link => (
               <Link key={link.href} href={link.href} onClick={() => setMobileOpen(false)}
-                style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '13px 16px', fontSize: 15, fontWeight: 600, color: '#333', textDecoration: 'none', borderRadius: 12 }}>
+                style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '13px 16px', fontSize: 15, fontWeight: 600, color: '#333', textDecoration: 'none', borderRadius: 8 }}>
                 <link.icon size={18} style={{ color: '#686E78' }} />
                 {link.label}
               </Link>
@@ -422,7 +422,7 @@ export function Header() {
                 ...(canAdmin ? [{ href: '/admin', icon: ShieldCheck, label: 'Admin Dashboard' }] : []),
               ].map(link => (
                 <Link key={link.href} href={link.href} onClick={() => setMobileOpen(false)}
-                  style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '13px 16px', fontSize: 15, fontWeight: 600, color: '#333', textDecoration: 'none', borderRadius: 12 }}>
+                  style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '13px 16px', fontSize: 15, fontWeight: 600, color: '#333', textDecoration: 'none', borderRadius: 8 }}>
                   <link.icon size={18} style={{ color: '#686E78' }} />
                   {link.label}
                 </Link>
@@ -432,12 +432,12 @@ export function Header() {
           <div style={{ padding: '12px 24px 20px', display: 'flex', flexDirection: 'column', gap: 10 }}>
             {user ? (
               <button onClick={() => { handleLogout(); setMobileOpen(false); }}
-                style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, padding: '13px 20px', background: 'transparent', border: '1.5px solid #E5E8EC', color: '#686E78', fontWeight: 600, fontSize: 14, borderRadius: 12, cursor: 'pointer', fontFamily: 'inherit' }}>
+                style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, padding: '13px 20px', background: 'transparent', border: '1.5px solid #E5E8EC', color: '#686E78', fontWeight: 600, fontSize: 14, borderRadius: 8, cursor: 'pointer', fontFamily: 'inherit' }}>
                 <LogOut size={16} /> Abmelden
               </button>
             ) : (
               <Link href="/login" onClick={() => setMobileOpen(false)}
-                style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, padding: '13px 20px', background: '#fff', border: '1.5px solid #E5E8EC', color: DARK, fontWeight: 600, fontSize: 14, borderRadius: 12, textDecoration: 'none' }}>
+                style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, padding: '13px 20px', background: '#fff', border: '1.5px solid #E5E8EC', color: DARK, fontWeight: 600, fontSize: 14, borderRadius: 8, textDecoration: 'none' }}>
                 <User size={16} /> Anmelden
               </Link>
             )}
@@ -451,7 +451,7 @@ export function Header() {
         <div style={{ maxWidth: 1280, margin: '0 auto', padding: '4px 24px 10px', width: '100%', boxSizing: 'border-box' }}>
             {/* Klar-Look Suchleiste: runde Chip-Pille, Honey-Knopf innen */}
             <div style={{ flex: 1, position: 'relative', minWidth: 0 }}>
-              <div style={{ display: 'flex', alignItems: 'stretch', background: '#fff', border: `2px solid ${kiModus ? KI_FARBE : YELLOW}`, borderRadius: 999, overflow: 'hidden', height: 48, transition: 'border-color .15s' }}>
+              <div style={{ display: 'flex', alignItems: 'stretch', background: '#fff', border: `2px solid ${kiModus ? KI_FARBE : YELLOW}`, borderRadius: 8, overflow: 'hidden', height: 48, transition: 'border-color .15s' }}>
                 <Search size={18} style={{ marginLeft: 18, alignSelf: 'center', color: '#686E78', flexShrink: 0 }} />
                 <input
                   ref={searchInputRef}
@@ -471,7 +471,7 @@ export function Header() {
                   onClick={toggleKi}
                   aria-pressed={kiModus}
                   title={kiModus ? 'KI-Suche an: Enter sucht nach der Bedeutung' : 'KI-Suche aus: Enter sucht nach Wörtern'}
-                  style={{ alignSelf: 'center', marginRight: 8, display: 'inline-flex', alignItems: 'center', gap: 5, height: 30, padding: '0 11px', borderRadius: 999, border: `1.5px solid ${kiModus ? KI_FARBE : '#D5D9DF'}`, background: kiModus ? KI_FARBE : '#fff', color: kiModus ? '#fff' : '#5B626C', fontSize: 12.5, fontWeight: 800, fontFamily: 'inherit', cursor: 'pointer', flexShrink: 0, transition: 'all .15s' }}
+                  style={{ alignSelf: 'center', marginRight: 8, display: 'inline-flex', alignItems: 'center', gap: 5, height: 30, padding: '0 11px', borderRadius: 8, border: `1.5px solid ${kiModus ? KI_FARBE : '#D5D9DF'}`, background: kiModus ? KI_FARBE : '#fff', color: kiModus ? '#fff' : '#5B626C', fontSize: 12.5, fontWeight: 800, fontFamily: 'inherit', cursor: 'pointer', flexShrink: 0, transition: 'all .15s' }}
                 >
                   <Sparkles size={14} /> KI {kiModus ? 'an' : 'aus'}
                 </button>
@@ -482,7 +482,7 @@ export function Header() {
 
               {/* Autocomplete */}
               {showSuggestions && suggestions.length > 0 && (
-                <div style={{ position: 'absolute', top: '100%', left: 0, right: 0, zIndex: 999, background: '#fff', border: '1px solid #E5E8EC', borderRadius: 12, boxShadow: '0 6px 20px rgba(0,0,0,.08)', marginTop: 6, overflow: 'hidden' }}>
+                <div style={{ position: 'absolute', top: '100%', left: 0, right: 0, zIndex: 999, background: '#fff', border: '1px solid #E5E8EC', borderRadius: 8, boxShadow: '0 6px 20px rgba(0,0,0,.08)', marginTop: 6, overflow: 'hidden' }}>
                   <div style={{ padding: '6px 14px', fontSize: 11, fontWeight: 600, color: '#686E78', textTransform: 'uppercase', letterSpacing: '.04em' }}>Kategorien</div>
                   {suggestions.map(cat => (
                     <button key={cat.id}

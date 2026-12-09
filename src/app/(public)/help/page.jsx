@@ -209,7 +209,7 @@ export default function HelpPage() {
               onChange={e => { setSearch(e.target.value); setOpenCat(null); setOpenFaq(null); }}
               placeholder="Suchbegriff eingeben..."
               style={{
-                width: "100%", padding: "13px 16px 13px 42px", borderRadius: 12,
+                width: "100%", padding: "13px 16px 13px 42px", borderRadius: 8,
                 border: "1px solid #E5E8EC", background: "#fff",
                 fontSize: 15, fontFamily: fonts.body, color: INK, outline: "none",
                 boxSizing: "border-box",
@@ -240,7 +240,7 @@ export default function HelpPage() {
                 <h3 style={{ fontSize: 14, fontWeight: 700, color: colors.dark, margin: "0 0 8px", display: "flex", alignItems: "center", gap: 6 }}>
                   <cat.icon size={16} color={cat.color} /> {cat.title}
                 </h3>
-                <div style={{ borderRadius: 12, border: "1px solid #E5E8EC", overflow: "hidden", background: "#fff" }}>
+                <div style={{ borderRadius: 8, border: "1px solid #E5E8EC", overflow: "hidden", background: "#fff" }}>
                   {cat.faqs.map((f, i) => (
                     <FaqItem key={i} q={f.q} a={f.a} open={openFaq === `${cat.id}-${i}`}
                       onClick={() => setOpenFaq(openFaq === `${cat.id}-${i}` ? null : `${cat.id}-${i}`)} />
@@ -264,7 +264,7 @@ export default function HelpPage() {
                     key={cat.id}
                     onClick={() => { setOpenCat(isOpen ? null : cat.id); setOpenFaq(null); }}
                     style={{
-                      padding: "20px", borderRadius: 12, cursor: "pointer",
+                      padding: "20px", borderRadius: 8, cursor: "pointer",
                       background: "#fff", border: "1px solid #E5E8EC",
                       boxShadow: isOpen ? `0 10px 24px rgba(20,17,13,.12)` : "none",
                       transition: "all .2s",
@@ -274,7 +274,7 @@ export default function HelpPage() {
                   >
                     <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
                       <div style={{
-                        width: 40, height: 40, borderRadius: 12, display: "flex",
+                        width: 40, height: 40, borderRadius: 8, display: "flex",
                         alignItems: "center", justifyContent: "center",
                         background: SAND, border: "1px solid #E5E8EC",
                       }}>
@@ -305,7 +305,7 @@ export default function HelpPage() {
                     <h2 style={{ fontSize: 18, fontWeight: 800, margin: 0, color: colors.dark }}>{cat.title}</h2>
                     <span style={{ fontSize: 12, color: colors.muted }}>· {cat.faqs.length} Artikel</span>
                   </div>
-                  <div style={{ borderRadius: 12, border: "1px solid #E5E8EC", overflow: "hidden", background: "#fff" }}>
+                  <div style={{ borderRadius: 8, border: "1px solid #E5E8EC", overflow: "hidden", background: "#fff" }}>
                     {cat.faqs.map((f, i) => (
                       <FaqItem key={i} q={f.q} a={f.a} open={openFaq === `${cat.id}-${i}`}
                         onClick={() => setOpenFaq(openFaq === `${cat.id}-${i}` ? null : `${cat.id}-${i}`)} />
@@ -319,7 +319,7 @@ export default function HelpPage() {
 
         {/* ── Contact Box ── */}
         <div style={{
-          padding: 28, borderRadius: 12, background: "#fff",
+          padding: 28, borderRadius: 8, background: "#fff",
           border: "1px solid #E5E8EC", textAlign: "center",
         }}>
           <Mail size={26} color={PETROL} style={{ marginBottom: 8 }} />
@@ -329,7 +329,7 @@ export default function HelpPage() {
           </p>
           <a href="mailto:support@beedaro.ch" className="bd-btn" style={{
             display: "inline-flex", alignItems: "center", gap: 8,
-            padding: "12px 26px", borderRadius: 999, background: INK,
+            padding: "12px 26px", borderRadius: 8, background: INK,
             color: PAPER, fontSize: 14, fontWeight: 700, textDecoration: "none",
             fontFamily: fonts.body, border: "1px solid #E5E8EC",
           }}>

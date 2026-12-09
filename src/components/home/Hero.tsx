@@ -54,14 +54,14 @@ export function Hero() {
         .hb-licht { position: absolute; right: -8%; top: -30%; width: 62%; aspect-ratio: 1 / 1; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,255,255,.55), rgba(255,255,255,0) 72%); transform: translate(calc(var(--mx) * -18px), calc(var(--my) * -12px)); transition: transform .9s ease-out; pointer-events: none; }
         .hb-reihe { position: relative; max-width: 1280px; margin: 0 auto; padding: clamp(32px, 4vw, 52px) 24px clamp(32px, 4vw, 48px); box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: center; }
         .hb-text { display: flex; flex-direction: column; align-items: flex-start; }
-        .hb-zweck { display: inline-flex; align-items: center; gap: 7px; margin-bottom: 22px; padding: 6px 13px; border-radius: 999px; background: rgba(255,255,255,.72); border: 1px solid rgba(25,22,21,.1); color: #191615; font-size: 12px; font-weight: 700; letter-spacing: .02em; text-decoration: none; animation: hbAuf .7s cubic-bezier(.2,.7,.2,1) both; }
+        .hb-zweck { display: inline-flex; align-items: center; gap: 7px; margin-bottom: 22px; padding: 6px 13px; border-radius: 8px; background: rgba(255,255,255,.72); border: 1px solid rgba(25,22,21,.1); color: #191615; font-size: 12px; font-weight: 700; letter-spacing: .02em; text-decoration: none; animation: hbAuf .7s cubic-bezier(.2,.7,.2,1) both; }
         .hb-titel { margin: 0 0 20px; font-size: clamp(36px, 4.6vw, 64px); font-weight: 800; letter-spacing: -.035em; line-height: 1.02; color: #191615; }
         .hb-titel .z1, .hb-titel .z2 { display: block; animation: hbAuf .8s cubic-bezier(.2,.7,.2,1) both; }
         .hb-titel .z2 { animation-delay: .12s; }
         .hb-marker { background: linear-gradient(transparent 64%, rgba(255,255,255,.85) 64%, rgba(255,255,255,.85) 94%, transparent 94%); padding: 0 .06em; margin: 0 -.06em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
         .hb-unter { margin: 0 0 30px; max-width: 26em; font-size: clamp(16px, 1.6vw, 19px); line-height: 1.5; font-weight: 500; color: #3F3A37; animation: hbAuf .8s cubic-bezier(.2,.7,.2,1) .22s both; }
         .hb-knoepfe { display: flex; gap: 10px; flex-wrap: wrap; animation: hbAuf .8s cubic-bezier(.2,.7,.2,1) .32s both; }
-        .hb-knopf { display: inline-flex; align-items: center; gap: 8px; padding: 15px 26px; border-radius: 999px; font-size: 15.5px; font-weight: 800; text-decoration: none; }
+        .hb-knopf { display: inline-flex; align-items: center; gap: 8px; padding: 15px 26px; border-radius: 8px; font-size: 15.5px; font-weight: 800; text-decoration: none; }
         .hb-knopf.dunkel { background: #191615; color: #fff; }
         .hb-knopf.hell { background: #fff; color: #191615; }
         .hb-zeile { display: flex; align-items: center; gap: 8px 22px; flex-wrap: wrap; margin: 24px 0 0; font-size: 13px; font-weight: 600; color: #3F3A37; animation: hbAuf .8s cubic-bezier(.2,.7,.2,1) .42s both; }
@@ -81,7 +81,7 @@ export function Hero() {
         .hb-bild { display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: contain; filter: drop-shadow(0 26px 28px rgba(25,22,21,.24)); transition: transform .5s cubic-bezier(.2,.7,.2,1), filter .5s ease; }
         .hb-ding:hover .hb-bild { transform: scale(1.05) translateY(-4px); filter: drop-shadow(0 36px 34px rgba(25,22,21,.28)); }
         /* Das Schild: weiss, leicht gedreht, hängt unten am Ding. Ein Link auf die Suche nach diesem Format. */
-        .hb-schild { position: absolute; left: 50%; bottom: -4%; transform: translateX(-50%) rotate(calc(var(--dreh) * -.5deg)); display: inline-flex; align-items: baseline; gap: 7px; padding: 8px 14px 9px; border-radius: 999px; background: #fff; color: #191615; box-shadow: 0 10px 24px rgba(25,22,21,.16); white-space: nowrap; text-decoration: none; font-size: 13px; font-weight: 800; transition: transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s ease; }
+        .hb-schild { position: absolute; left: 50%; bottom: -4%; transform: translateX(-50%) rotate(calc(var(--dreh) * -.5deg)); display: inline-flex; align-items: baseline; gap: 7px; padding: 8px 14px 9px; border-radius: 8px; background: #fff; color: #191615; box-shadow: 0 10px 24px rgba(25,22,21,.16); white-space: nowrap; text-decoration: none; font-size: 13px; font-weight: 800; transition: transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s ease; }
         .hb-schild small { font-size: 12px; font-weight: 600; color: #5B626C; }
         .hb-ding:hover .hb-schild { transform: translateX(-50%) rotate(0) scale(1.06); box-shadow: 0 14px 28px rgba(25,22,21,.22); }
         .hb-schild:focus-visible { outline: 2px solid #191615; outline-offset: 3px; }

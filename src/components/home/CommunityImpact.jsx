@@ -77,7 +77,7 @@ export function CommunityImpact() {
         .ciw-balken { display: flex; height: 14px; margin-top: 10px; border-radius: 999px; background: #F1F3F5; border: 1px solid #E5E8EC; overflow: hidden; }
         .ciw-text { margin: 9px 0 0; font-size: 13px; color: #5B626C; }
         .ciw-fuss { display: flex; align-items: center; justify-content: space-between; gap: 14px 20px; flex-wrap: wrap; margin-top: 22px; }
-        .ciw-knopf { display: inline-flex; align-items: center; gap: 8px; padding: 13px 22px; border-radius: 999px; background: #191615; color: #fff; font-size: 14px; font-weight: 800; text-decoration: none; }
+        .ciw-knopf { display: inline-flex; align-items: center; gap: 8px; padding: 13px 22px; border-radius: 8px; background: #191615; color: #fff; font-size: 14px; font-weight: 800; text-decoration: none; }
         @media (max-width: 860px) {
           .ciw { flex-direction: column; }
           .ciw-foto { flex: 0 0 auto; min-height: 0; aspect-ratio: 16 / 9; }

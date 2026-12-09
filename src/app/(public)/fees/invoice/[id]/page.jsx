@@ -77,7 +77,7 @@ export default function FeeInvoicePage() {
   return (
     <div style={{ fontFamily: f, background: "#fff", minHeight: "100vh", color: "#191615" }}>
       <div className="no-print" style={{ display: "flex", justifyContent: "center", padding: 16, background: colors.cream }}>
-        <button onClick={() => window.print()} style={{ display: "flex", alignItems: "center", gap: 8, padding: "10px 24px", borderRadius: 999, border: "none", background: colors.yellow, color: "#191615", fontSize: 14, fontWeight: 700, cursor: "pointer", fontFamily: f }}>
+        <button onClick={() => window.print()} style={{ display: "flex", alignItems: "center", gap: 8, padding: "10px 24px", borderRadius: 8, border: "none", background: colors.yellow, color: "#191615", fontSize: 14, fontWeight: 700, cursor: "pointer", fontFamily: f }}>
           <Printer size={16} /> Drucken / PDF
         </button>
       </div>
@@ -158,7 +158,7 @@ export default function FeeInvoicePage() {
         </p>
 
         {/* Zahlung + QR */}
-        <div className="inv-pay" style={{ display: "grid", gridTemplateColumns: "1fr auto", gap: 16, padding: "14px 18px", border: "1px solid #E5E8EC", borderRadius: 12, marginBottom: 16 }}>
+        <div className="inv-pay" style={{ display: "grid", gridTemplateColumns: "1fr auto", gap: 16, padding: "14px 18px", border: "1px solid #E5E8EC", borderRadius: 8, marginBottom: 16 }}>
           <div style={{ fontFamily: f }}>
             <p style={{ ...lbl, marginBottom: 8 }}>Zahlungsinformationen</p>
             {[

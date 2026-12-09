@@ -61,9 +61,9 @@ export const fonts = {
 // full bleibt fuer Kreise (Avatare, Punkte) erhalten.
 export const radius = {
   sm: 8,
-  md: 12,   // Karten und Boxen einheitlich 12 (Denis 17.09.)
-  lg: 12,
-  xl: 12,
+  md: 8,   // Karten, Boxen, Knöpfe und Felder einheitlich 8 (Denis 09.12.2026, vorher 12)
+  lg: 8,
+  xl: 8,
   full: 9999,
 };
 

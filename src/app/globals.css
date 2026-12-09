@@ -176,8 +176,8 @@ html.raster-kompakt .listing-grid, html.raster-kompakt .search-results-grid { gr
 }
 .listing-grid > div { display: flex; flex-direction: column; }
 .listing-grid > div > a { flex: 1; background: transparent; padding: 0; box-shadow: none; border: none; }
-.raster-umschalter { display: inline-flex; gap: 2px; background: #F1F3F5; border-radius: 999px; padding: 3px; flex-shrink: 0; }
-.raster-umschalter button { width: 30px; height: 26px; border: none; border-radius: 999px; background: transparent; color: #686E78; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+.raster-umschalter { display: inline-flex; gap: 2px; background: #F1F3F5; border-radius: 8px; padding: 3px; flex-shrink: 0; }
+.raster-umschalter button { width: 30px; height: 26px; border: none; border-radius: 8px; background: transparent; color: #686E78; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
 .raster-umschalter button.on { background: #fff; color: #191615; box-shadow: 0 1px 3px rgba(0,0,0,.12); }
 @media (max-width: 1024px) {
   .listing-grid, .search-results-grid,
@@ -562,13 +562,15 @@ html.bd-chat-lock .beta-fab { bottom: 96px !important; }
 /* ── BUCHUNGEN (bk-*), seit 24.09.2026: Gruppen Überfällig / Offen / Abgeschlossen, Zustandsschild rechts, Typ-Chip
    (Miete/Service) am Titel. Farben stehen inline auf der Seite, hier nur Aufbau. */
 .bk-row { display: flex; gap: 16px; padding: 18px 20px; align-items: center; }
+/* Format-Streifen links an Listenzeilen (Buchungen, Käufe, Verkäufe, Meine Inserate), Farbe inline aus TYP_STREIFEN */
+.fmt-zeile { box-shadow: inset 4px 0 0 var(--fmt, transparent); }
 .bk-row.bk-zu { opacity: .72; }
 .bk-row.bk-zu:hover { opacity: 1; }
 .bk-head { display: flex; gap: 14px; align-items: center; flex: 1; min-width: 0; }
 .bk-side { text-align: right; flex-shrink: 0; display: flex; flex-direction: column; align-items: flex-end; }
 .bk-actions { display: flex; flex-direction: column; gap: 6px; margin-left: 8px; flex-shrink: 0; }
 .bk-status { display: inline-flex; align-items: center; gap: 5px; margin-top: 6px; padding: 4px 10px 5px; border-radius: 999px; font-size: 12px; font-weight: 700; white-space: nowrap; }
-.bk-typ { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px 3px; border-radius: 999px; font-size: 11px; font-weight: 700; flex-shrink: 0; }
+.bk-typ { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px 3px; border-radius: 8px; font-size: 11px; font-weight: 700; flex-shrink: 0; }
 .bk-gruppe { display: flex; align-items: center; gap: 8px; width: 100%; padding: 11px 20px; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; text-align: left; }
 button.bk-klapp { border: none; border-radius: 0 !important; font-family: inherit; cursor: pointer; filter: none !important; }
 button.bk-klapp:hover { background: #F5F6F8 !important; }
@@ -774,21 +776,22 @@ button[style*="background:rgb(11, 94, 92)"]:not(:disabled):hover, button[style*=
 
 /* ═══════════════════════════════════════════
    PILLEN-REGEL (Denis 17.09.2026)
-   Alles, was man drueckt, ist eine Pille: Buttons, Chips, Filter, Tabs.
-   Alles, was Inhalt haelt, hat 12px Ecken: Eingabefelder, Karten, Boxen.
+   Seit 09.12.2026 (Denis: eckiger, einheitlich): alles hat 8px Ecken, Knoepfe, Felder, Karten, Boxen.
+   Format-Schilder 3px. Rund bleiben nur Avatar, der Plus-Knopf (Klasse .rund oder border-radius 50%) und Zustands-Schilder.
    Ausnahmen: Zeilen-Buttons (linksbuendig, z. B. Menues und Listen im
    Dropdown), die Bottom-Navigation und alles mit der Klasse .eckig.
    ═══════════════════════════════════════════ */
 /* React schreibt Inline-Styles ohne Leerzeichen (text-align:left), darum beide Schreibweisen */
-button:not(.eckig):not([style*="text-align:left"]):not([style*="text-align: left"]) {
-  border-radius: 999px !important;
+button:not(.eckig):not(.rund):not([style*="border-radius:50%"]):not([style*="border-radius: 50%"]):not([style*="text-align:left"]):not([style*="text-align: left"]) {
+  border-radius: 8px !important;
 }
+button.rund { border-radius: 999px !important; }
 /* Bottom-Navigation: Reiter bleiben eckig-rund, der Plus-Knopf ein Kreis */
-.bottom-nav button:not([style*="border-radius:50%"]):not([style*="border-radius: 50%"]) { border-radius: 12px !important; }
+.bottom-nav button:not([style*="border-radius:50%"]):not([style*="border-radius: 50%"]) { border-radius: 8px !important; }
 .bottom-nav button[style*="border-radius:50%"] { border-radius: 50% !important; }
 input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not(.pille-input):not([style*="border-radius:999px"]):not([style*="border-radius: 999px"]),
 textarea, select:not(.eckig) {
-  border-radius: 12px !important;
+  border-radius: 8px !important;
 }
 
 /* ═══════════════════════════════════════════
@@ -1011,7 +1014,7 @@ button[style*="background:rgb(244, 192, 63)"]:not(:disabled):hover, a[href][styl
    Schleife bei genau -50 % nahtlos schliesst.
    ═══════════════════════════════════════════ */
 .bh { --bh-k: 132px; --bh-l: 8px; max-width: 1280px; margin: 0 auto; padding: 16px 24px 0; }
-.bh-band { overflow: hidden; border-radius: 12px; }
+.bh-band { overflow: hidden; border-radius: 8px; }
 .bh-waag { width: 100%; height: var(--bh-k); }
 .bh-senk { width: var(--bh-k); min-height: calc(var(--bh-k) * 2 + var(--bh-l)); align-self: stretch; position: relative; flex-shrink: 0; }
 /* Das Feld in der Mitte bestimmt die Höhe, die senkrechten Bänder füllen sie aus */
@@ -1021,7 +1024,7 @@ button[style*="background:rgb(244, 192, 63)"]:not(:disabled):hover, a[href][styl
 .bh-mitte { display: flex; gap: var(--bh-l); margin: var(--bh-l) 0; align-items: stretch; }
 
 .bh-k { position: relative; display: block; width: var(--bh-k); height: var(--bh-k); flex: 0 0 auto; margin-right: var(--bh-l);
-        border-radius: 12px; overflow: hidden; background: #F1F3F5; text-decoration: none; }
+        border-radius: 8px; overflow: hidden; background: #F1F3F5; text-decoration: none; }
 .bh-senk .bh-k { margin-right: 0; margin-bottom: var(--bh-l); }
 .bh-k img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .bh-k:hover { filter: none !important; }
@@ -1039,7 +1042,7 @@ button[style*="background:rgb(244, 192, 63)"]:not(:disabled):hover, a[href][styl
 .bh-honig { background: var(--bh-k1-bg, #F4C03F); color: var(--bh-k1-fg, #191615); }
 .bh-teal { background: var(--bh-k2-bg, #007C7C); color: var(--bh-k2-fg, #fff); }
 
-.bh-feld { flex: 1; min-width: 0; border-radius: 12px; background: var(--bh-feld, #E9F6F5); border: 1px solid var(--bh-feld-rand, transparent); display: flex; flex-direction: column;
+.bh-feld { flex: 1; min-width: 0; border-radius: 8px; background: var(--bh-feld, #E9F6F5); border: 1px solid var(--bh-feld-rand, transparent); display: flex; flex-direction: column;
            align-items: center; justify-content: center; text-align: center; padding: 20px 28px; }
 /* Punkt-Schriftzug über dem Hauptsatz (PunktSchriftzug.jsx). Der Satz ist darum kleiner als
    in der ersten Fassung: die Marke trägt jetzt der Schriftzug. */
@@ -1049,14 +1052,14 @@ button[style*="background:rgb(244, 192, 63)"]:not(:disabled):hover, a[href][styl
            letter-spacing: -.02em; line-height: 1.08; color: var(--bh-text, #191615); margin: 0; }
 .bh-unter { font-size: 14.5px; color: var(--bh-unter, #5B626C); margin: 6px 0 14px; max-width: 520px; }
 .bh-suche { display: flex; align-items: center; width: 100%; max-width: 520px; height: 50px; background: #fff;
-            border: 2px solid #F4C03F; border-radius: 999px; overflow: hidden; }
+            border: 2px solid #F4C03F; border-radius: 8px; overflow: hidden; }
 .bh-lupe { margin-left: 16px; color: #7D848E; flex-shrink: 0; }
 .bh-suche input { flex: 1; min-width: 0; height: 100%; border: none !important; outline: none; background: transparent;
                   padding: 0 12px; font-size: 15px; font-family: inherit; color: #191615; }
 .bh-los { align-self: stretch; padding: 0 22px; border: none; background: #F4C03F; color: #191615; font-weight: 800;
           font-size: 14.5px; font-family: inherit; cursor: pointer; }
 .bh-knoepfe { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 14px; }
-.bh-cta { display: inline-flex; align-items: center; gap: 7px; border-radius: 999px; padding: 10px 18px; font-size: 14px;
+.bh-cta { display: inline-flex; align-items: center; gap: 7px; border-radius: 8px; padding: 10px 18px; font-size: 14px;
           font-weight: 700; text-decoration: none; color: #191615; }
 .bh-cta-honig { background: #F4C03F; }
 .bh-cta-hell { background: #fff; }
@@ -1568,11 +1571,11 @@ body:has(.wl) { background: #0A0A0A; }
 .sf { margin-bottom: 20px; font-family: 'Manrope', system-ui, sans-serif; }
 .sf-reihe { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .sf-pille-wrap { position: relative; }
-.sf-pille { display: inline-flex; align-items: center; gap: 6px; min-height: 38px; padding: 0 14px; border: 1.5px solid #d8d4cd; border-radius: 12px !important; background: #fff; color: #191615; font: inherit; font-size: 13px; font-weight: 600; white-space: nowrap; cursor: pointer; transition: border-color .15s ease, background .15s ease; }
+.sf-pille { display: inline-flex; align-items: center; gap: 6px; min-height: 38px; padding: 0 14px; border: 1.5px solid #d8d4cd; border-radius: 8px !important; background: #fff; color: #191615; font: inherit; font-size: 13px; font-weight: 600; white-space: nowrap; cursor: pointer; transition: border-color .15s ease, background .15s ease; }
 .sf-pille:hover { border-color: #191615; filter: none !important; }
 .sf-pille.an { border-color: #007C7C; background: #E6F5F5; color: #0B5E5C; font-weight: 700; }
 .sf-pille svg { flex-shrink: 0; }
-.sf-menue { position: absolute; top: calc(100% + 6px); left: 0; z-index: 120; min-width: 200px; max-height: 300px; overflow-y: auto; padding: 6px; border: 1px solid #E5E8EC; border-radius: 12px; background: #fff; box-shadow: 0 8px 30px rgba(20,17,13,.14); }
+.sf-menue { position: absolute; top: calc(100% + 6px); left: 0; z-index: 120; min-width: 200px; max-height: 300px; overflow-y: auto; padding: 6px; border: 1px solid #E5E8EC; border-radius: 8px; background: #fff; box-shadow: 0 8px 30px rgba(20,17,13,.14); }
 .sf-menue-punkt { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; padding: 9px 12px; border: none; border-radius: 8px !important; background: transparent; color: #191615; font: inherit; font-size: 13px; text-align: left; cursor: pointer; }
 .sf-menue-punkt:hover { background: #F5F6F8; filter: none !important; }
 .sf-menue-punkt.an { background: #F0FAFA; color: #0B5E5C; font-weight: 700; }
@@ -1581,18 +1584,18 @@ body:has(.wl) { background: #0A0A0A; }
 .sf-preis label { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #5B626C; }
 .sf-preis input { width: 100%; min-height: 40px; padding: 0 12px; border: 1.5px solid #d8d4cd !important; border-radius: 10px !important; background: #fff; color: #191615; font: inherit; font-size: 14px; outline: none; box-shadow: none !important; }
 .sf-preis input:focus { border-color: #007C7C !important; }
-.sf-knopf-gelb { display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 44px; margin-top: 12px; padding: 0 18px; border: none; border-radius: 12px !important; background: #007C7C; color: #fff; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; transition: background .2s ease; }
+.sf-knopf-gelb { display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 44px; margin-top: 12px; padding: 0 18px; border: none; border-radius: 8px !important; background: #007C7C; color: #fff; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; transition: background .2s ease; }
 .sf-knopf-gelb:hover { background: #0B5E5C; filter: none !important; }
 .sf-reset { display: inline-flex; align-items: center; gap: 5px; padding: 6px 4px; border: none; background: none; color: #007C7C; font: inherit; font-size: 13px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .sf-reset:disabled { opacity: .4; cursor: default; }
 .sf-handy { display: none; }
 .sf-chips { display: flex; flex-wrap: wrap; gap: 8px; }
-.sf-chip { display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px; border: 1.5px solid #d8d4cd; border-radius: 12px !important; background: #fff; color: #191615; font: inherit; font-size: 13px; font-weight: 600; white-space: nowrap; cursor: pointer; }
+.sf-chip { display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px; border: 1.5px solid #d8d4cd; border-radius: 8px !important; background: #fff; color: #191615; font: inherit; font-size: 13px; font-weight: 600; white-space: nowrap; cursor: pointer; }
 .sf-chip.an { border-color: #007C7C; background: #E6F5F5; color: #0B5E5C; font-weight: 700; }
 .sf-chip:hover { filter: none !important; border-color: #191615; }
 .sf-wisch { display: flex; gap: 8px; overflow-x: auto; margin: 0 -16px 10px; padding: 2px 16px 6px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
 .sf-wisch::-webkit-scrollbar { display: none; }
-.sf-oeffnen { display: flex; align-items: center; justify-content: center; gap: 9px; width: 100%; min-height: 48px; padding: 0 18px; border: 1.5px solid #191615; border-radius: 12px !important; background: #fff; color: #191615; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; }
+.sf-oeffnen { display: flex; align-items: center; justify-content: center; gap: 9px; width: 100%; min-height: 48px; padding: 0 18px; border: 1.5px solid #191615; border-radius: 8px !important; background: #fff; color: #191615; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; }
 .sf-zahl { display: inline-flex; align-items: center; justify-content: center; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 999px; background: #007C7C; color: #fff; font-size: 12px; font-weight: 700; }
 .sf-schleier { position: fixed; inset: 0; z-index: 200; background: rgba(20,17,13,.4); animation: sf-ein .2s ease both; }
 .sf-leiste { position: absolute; top: 0; right: 0; bottom: 0; width: min(420px, 100%); display: flex; flex-direction: column; background: #fff; box-shadow: -8px 0 30px rgba(20,17,13,.14); animation: sf-rein .28s cubic-bezier(.2,.8,.2,1) both; }

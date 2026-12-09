@@ -92,7 +92,7 @@ export function Categories() {
               display: 'inline-flex', alignItems: 'center', gap: 7,
               background: '#fff', color: INK, textDecoration: 'none', border: '1px solid #E5E8EC',
               fontFamily: BODY, fontSize: 13, fontWeight: 600,
-              padding: '7px 13px', borderRadius: 999, whiteSpace: 'nowrap', flexShrink: 0,
+              padding: '7px 13px', borderRadius: 8, whiteSpace: 'nowrap', flexShrink: 0,
               transition: 'background .15s ease',
             }}>
               <Icon size={15} />
@@ -106,7 +106,7 @@ export function Categories() {
             display: 'inline-flex', alignItems: 'center', gap: 7,
             background: CHIP, color: INK, textDecoration: 'none',
             fontFamily: BODY, fontSize: 13, fontWeight: 600,
-            padding: '8px 14px', borderRadius: 999, whiteSpace: 'nowrap', flexShrink: 0,
+            padding: '8px 14px', borderRadius: 8, whiteSpace: 'nowrap', flexShrink: 0,
             transition: 'background .15s ease',
           }}>
             <CategoryIcon name={cat.icon || 'Package'} size={15} />
@@ -117,7 +117,7 @@ export function Categories() {
           display: 'inline-flex', alignItems: 'center',
           background: '#fff', color: INK, textDecoration: 'none',
           fontFamily: BODY, fontSize: 13, fontWeight: 600,
-          padding: '8px 14px', borderRadius: 999, whiteSpace: 'nowrap', flexShrink: 0,
+          padding: '8px 14px', borderRadius: 8, whiteSpace: 'nowrap', flexShrink: 0,
           border: '1px solid #E5E8EC',
         }}>
           Alle Kategorien
