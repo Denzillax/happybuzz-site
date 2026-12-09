@@ -90,15 +90,25 @@ export function Hero() {
         @keyframes hbRaus { from { opacity: 0; transform: translateX(-60px) scale(.5); } to { opacity: 1; transform: none; } }
         @keyframes hbRuf { 0%, 100% { transform: none; } 6% { transform: rotate(-2deg); } 12% { transform: rotate(1.2deg); } 18% { transform: none; } }
         /* Unter 1024 px: Text oben, Biene darunter, Zettel als umbrechende Reihe */
+        /* Unter 1024: Text links, Biene rechts daneben, die Zettel als eine wischbare Reihe darunter.
+           Unter 640: alles untereinander, die Biene kleiner. */
         @media (max-width: 1023px) {
-          .ht-reihe { display: block; min-height: 0; padding: 0 16px; }
-          .ht-text { max-width: 560px; padding: 26px 0 8px; }
-          .hb { aspect-ratio: auto; max-width: 520px; margin: 0 auto; padding: 6px 0 26px; display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
-          .hb-kopf { position: relative; flex: 0 0 100%; aspect-ratio: 1.12; }
+          .ht-reihe { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 42%); align-items: center; gap: 0 12px; min-height: 0; padding: 0 16px; }
+          .ht-text { padding: 26px 0 18px; }
+          .hb { display: contents; }
+          .hb-kopf { position: relative; grid-column: 2; grid-row: 1; aspect-ratio: 1.12; }
           .hb-scheibe { left: 14%; top: 6%; width: 72%; }
           .hb-biene { left: 8%; top: 0; width: 80%; }
-          .hb-zettel, .hb-zettel.n1, .hb-zettel.n2, .hb-zettel.n3, .hb-zettel.n4, .hb-zettel.n5 { position: relative; left: auto; top: auto; rotate: none; font-size: 12.5px; max-width: 100%; }
+          .hb-zettel-reihe { grid-column: 1 / -1; display: flex; gap: 8px; overflow-x: auto; margin: 0 -16px; padding: 2px 16px 24px; scrollbar-width: none; scroll-snap-type: x proximity; }
+          .hb-zettel-reihe::-webkit-scrollbar { display: none; }
+          .hb-zettel, .hb-zettel.n1, .hb-zettel.n2, .hb-zettel.n3, .hb-zettel.n4, .hb-zettel.n5 { position: relative; left: auto; top: auto; rotate: none; flex: 0 0 auto; font-size: 12.5px; max-width: 230px; scroll-snap-align: start; animation: none; }
         }
+        @media (max-width: 639px) {
+          .ht-reihe { grid-template-columns: minmax(0, 1fr); }
+          .ht-text { padding: 24px 0 4px; }
+          .hb-kopf { grid-column: 1; grid-row: 2; width: 100%; max-width: 290px; margin: 0 auto 10px; }
+        }
+        @media (min-width: 1024px) { .hb-zettel-reihe { display: contents; } }
         @media (min-width: 1024px) { .hb-kopf { position: static; } }
         @media (prefers-reduced-motion: reduce) { .hb-zettel, .hb-biene { animation: none; } }
         @media (prefers-reduced-motion: reduce) { .ht-zweck, .ht-titel .z1, .ht-titel .z2, .ht-unter, .ht-knoepfe, .ht-zeile { animation: none; } }
@@ -124,13 +134,15 @@ export function Hero() {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img className="hb-biene" src="/bee-megafon-foto.webp" width={1254} height={1254} alt="Eine Biene ruft durch ein Megafon." />
           </div>
-          {zettel.map((z, i) => (
-            <Link key={z.typ} href={z.href} className={`hb-zettel eckig n${i + 1}`}>
-              <span className="hb-streifen" style={{ background: (TYP_STREIFEN as Record<string, string>)[z.typ] }} />
-              {z.titel}
-              <span className="hb-klein">{z.zeile}</span>
-            </Link>
-          ))}
+          <div className="hb-zettel-reihe">
+            {zettel.map((z, i) => (
+              <Link key={z.typ} href={z.href} className={`hb-zettel eckig n${i + 1}`}>
+                <span className="hb-streifen" style={{ background: (TYP_STREIFEN as Record<string, string>)[z.typ] }} />
+                {z.titel}
+                <span className="hb-klein">{z.zeile}</span>
+              </Link>
+            ))}
+          </div>
         </div>
       </div>
     </section>
