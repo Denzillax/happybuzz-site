@@ -130,12 +130,12 @@ export default function SalesPage() {
                         {fmtCHF(s.price)}
                       </td>
                       <td style={{ padding: "14px 10px", verticalAlign: "middle" }}>
-                        <div style={{ display: "inline-flex", alignItems: "center", gap: 5, color: st.color, fontSize: 12, fontWeight: 600 }}>
+                        <div style={{ display: "inline-flex", alignItems: "center", gap: 5, color: st.color, background: st.bg, padding: "4px 10px 5px", borderRadius: 999, fontSize: 12, fontWeight: 700, whiteSpace: "nowrap" }}>
                           <StIcon size={14} /> {st.label}
                         </div>
                       </td>
                       <td style={{ padding: "14px 10px", verticalAlign: "middle", textAlign: "center" }}>
-                        <Link href={`/order/${s.id}`} style={{ color: K.petrol, fontSize: 13, fontWeight: 700, textDecoration: "underline", textUnderlineOffset: 3 }}>Details</Link>
+                        <Link href={`/order/${s.id}`} style={{ display: "inline-flex", padding: "8px 14px", borderRadius: 8, background: "#F5F6F8", color: K.ink, fontSize: 13, fontWeight: 700, textDecoration: "none" }}>Details</Link>
                       </td>
                     </tr>
                   );
@@ -165,7 +165,7 @@ export default function SalesPage() {
                     </div>
                     <div style={{ textAlign: "right", flexShrink: 0 }}>
                       <p style={{ margin: "0 0 4px", fontSize: 14, fontWeight: 800 }}>CHF {fmtCHF(s.price)}</p>
-                      <span style={{ display: "inline-flex", alignItems: "center", gap: 4, color: st.color, fontSize: 11, fontWeight: 700 }}><StIcon size={12} /> {st.label}</span>
+                      <span style={{ display: "inline-flex", alignItems: "center", gap: 4, color: st.color, background: st.bg, padding: "3px 9px 4px", borderRadius: 999, fontSize: 11, fontWeight: 700, whiteSpace: "nowrap" }}><StIcon size={12} /> {st.label}</span>
                     </div>
                   </div>
                 </Link>

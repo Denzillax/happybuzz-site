@@ -21,8 +21,8 @@ const HEAD = "'General Sans','Manrope',sans-serif";
 const F = {
   radius: 8, rand: "1px solid #E5E8EC", randFein: "1px solid #EEF0F3",
   rot: "#C62828", rotGrund: "#FDECEA", rotZeile: "#FFF6F5",
-  warn: "#8a6d0a", warnGrund: "#FFF6D6",
-  gruen: "#2E7D32", gruenGrund: "#E8F5E9",
+  warn: "#8A5A00", warnGrund: "#FFF4D6",
+  gruen: "#3D6B3C", gruenGrund: "#E7F3E4",
   neutral: "#F5F6F8", neutral2: "#ECEEF1",
   miete: "#E3F2FD", service: "#FFF0E6",
 };
