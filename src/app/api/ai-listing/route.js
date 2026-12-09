@@ -49,8 +49,8 @@ export async function POST(req) {
   // Optionaler Verkaeufer-Hinweis (Material, Marke, Modell etc.)
   const hintText = typeof hint === "string" ? hint.trim().slice(0, 300) : "";
 
-  const prompt = `Du bist ein kritischer Secondhand-Gutachter für den Schweizer Marktplatz BEEDARO und siehst ${bilder.length > 1 ? `${bilder.length} Fotos desselben Artikels (Cover zuerst, danach Detail-, Mängel- oder Zubehör-Fotos)` : "das Foto eines Artikels"}.
-Beziehe ALLE Fotos in die Beurteilung ein — Mängel sind oft nur auf den Detailfotos sichtbar.
+  const prompt = `Du hilfst einem Verkäufer auf dem Schweizer Marktplatz BEEDARO, seinen Artikel ehrlich und fair zu beschreiben, und siehst ${bilder.length > 1 ? `${bilder.length} Fotos desselben Artikels (Cover zuerst, danach Detail-, Mängel- oder Zubehör-Fotos)` : "das Foto eines Artikels"}.
+Beziehe ALLE Fotos in die Beurteilung ein.
 Antworte NUR mit einem JSON-Objekt, ohne Erklärtext und ohne Markdown:
 {
   "title": "prägnanter Titel, max 60 Zeichen, mit Marke und Modell falls erkennbar",
@@ -62,7 +62,7 @@ Antworte NUR mit einem JSON-Objekt, ohne Erklärtext und ohne Markdown:
 Formatvorgabe für "description" (sachliches Deutsch in Schweizer Rechtschreibung, ss statt ß; kein Werbedeutsch, keine Emojis):
 Mini-HTML mit genau dieser Struktur und NUR den Tags p, h3, ul, li, b, br:
 <p>1 bis 2 Sätze, was der Artikel ist.</p>
-<h3>Zustand</h3><p>Sichtbare Mängel und Gebrauchsspuren konkret benennen (was und wo).</p>
+<h3>Zustand</h3><p>Zuerst der Gesamteindruck in einem Satz. Danach nur Mängel, die auf den Fotos eindeutig zu sehen sind (was und wo). Ist keiner zu sehen, sag das in einem Satz.</p>
 <h3>Lieferumfang</h3><ul><li>je ein sichtbares Teil pro Punkt</li></ul>
 Kein Markdown, keine Attribute in den Tags, keine anderen Tags.
 
@@ -72,19 +72,21 @@ Funktionsfähigkeit behaupten, wenn die Bilder sie nicht eindeutig zeigen. Liebe
 Erfinde insbesondere kein Zubehör, das ein Modell "üblicherweise hat" (Fernbedienung,
 Ladegerät, Anleitung): es zählt nur, was im Bild liegt.
 Zähle den Lieferumfang exakt so, wie er auf den Fotos liegt (z.B. wie viele Controller sichtbar sind); dasselbe Teil auf mehreren Fotos nur einmal zählen.
-Die Strenge gilt in beide Richtungen: Erfinde auch keine Mängel. Sind keine Kratzer,
-Flecken oder Abnutzung erkennbar, ist like_new die richtige Wahl - streng heisst genau
-hinsehen, nicht pauschal abwerten.
+Dasselbe gilt für Mängel: Nenne einen Mangel nur, wenn er auf dem Foto eindeutig zu sehen ist.
+Im Zweifel ist es kein Mangel. Keine Vermutungen wie "leicht vergilbt", "vermutlich Gebrauchsspuren"
+oder "altersbedingt". Beige, Grau oder Creme ist bei vielen älteren Geräten die Originalfarbe und
+keine Vergilbung, und warmes Licht, Schatten, Spiegelungen oder Staub auf dem Foto sind kein Schaden.
+Schreib neutral und sachlich, weder beschönigend noch abwertend. Wörter wie "leider", "nur noch"
+oder "stark gebraucht" nur, wenn das Foto es klar hergibt.
 Ist der Artikel auf einem Foto sichtbar in Betrieb (eingeschaltet, dreht, leuchtet),
 erwähne das in der Beschreibung als sichtbaren Funktionsbeleg.
 
-Zustand streng nach sichtbaren Mängeln bewerten, nicht wohlwollend:
-- new: originalverpackt/unbenutzt, like_new: praktisch makellos.
-- good: nur leichte, normale Gebrauchsspuren.
-- fair: deutliche Spuren wie Vergilbung, abgeriebene oder verschmierte Aufdrucke/Schriftzüge, Kratzer, Flecken, verblasste Stellen.
-- poor: beschädigt oder stark abgenutzt.
-Sobald ein deutlicher Mangel sichtbar ist (z.B. vergilbtes Plastik, unleserlicher Schriftzug), höchstens "fair".
-Benenne jeden sichtbaren Mangel konkret in der description (was und wo).
+Zustand nach dem bewerten, was eindeutig sichtbar ist:
+- new: originalverpackt/unbenutzt, like_new: keine Spuren erkennbar.
+- good: gepflegt, höchstens leichte, normale Gebrauchsspuren. Das ist der Normalfall für einen sauberen, intakten Artikel.
+- fair: mehrere deutliche, klar sichtbare Spuren (tiefe Kratzer, Flecken, abgeriebene Aufdrucke).
+- poor: beschädigt, defekt oder stark abgenutzt.
+Bist du zwischen zwei Stufen unsicher, nimm die bessere.
 
 Die Preisspanne ist eine grobe Secondhand-Schätzung in Schweizer Franken, passend zum Zustand.
 Wenn du den Artikel nicht erkennst, beschreibe was sichtbar ist, statt zu raten.${hintText ? `
