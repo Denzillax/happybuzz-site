@@ -30,7 +30,8 @@ export function Hero() {
         .ht-titel { margin: 0 0 18px; font-size: clamp(34px, 4.4vw, 62px); font-weight: 800; letter-spacing: -.035em; line-height: 1.03; color: #191615; }
         .ht-titel .z1, .ht-titel .z2 { display: block; animation: htAuf .8s cubic-bezier(.2,.7,.2,1) both; }
         .ht-titel .z2 { animation-delay: .1s; }
-        .ht-marker { background: linear-gradient(transparent 62%, #F4C03F 62%, #F4C03F 94%, transparent 94%); padding: 0 .06em; margin: 0 -.06em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+        /* Betonung über das Gewicht statt über einen gelben Strich (Denis 09.12.2026): erste Zeile leicht, zweite fett */
+        .ht-titel .z1 { font-weight: 500; color: #4A433B; }
         .ht-unter { margin: 0 0 28px; max-width: 25em; font-size: clamp(16px, 1.5vw, 18.5px); line-height: 1.5; font-weight: 500; color: #4A433B; animation: htAuf .8s cubic-bezier(.2,.7,.2,1) .2s both; }
         .ht-knoepfe { display: flex; gap: 10px; flex-wrap: wrap; animation: htAuf .8s cubic-bezier(.2,.7,.2,1) .3s both; }
         .ht-knopf { display: inline-flex; align-items: center; gap: 8px; padding: 15px 26px; border-radius: 8px; font-size: 15.5px; font-weight: 800; text-decoration: none; color: #191615; background: #fff; border: 1px solid rgba(25,22,21,.12); }
@@ -57,7 +58,7 @@ export function Hero() {
             <Flower2 size={14} color="#3D6B3C" /> 20% jeder Gebühr fliessen in den Bienenschutz
             <ArrowRight size={13} strokeWidth={2.4} />
           </Link>
-          <h1 className="ht-titel"><span className="z1">Was du suchst,</span><span className="z2"><span className="ht-marker">hat schon jemand.</span></span></h1>
+          <h1 className="ht-titel"><span className="z1">Was du suchst,</span><span className="z2">hat schon jemand.</span></h1>
           <p className="ht-unter">Kaufen, bieten, mieten oder gratis mitnehmen. Die Gebühr wählst du selbst, ab 3 Prozent. Ein Fünftel davon geht an die Bienen.</p>
           <div className="ht-knoepfe">
             <Link href="/listings/new" className="ht-knopf haupt cta-pill"><Plus size={17} strokeWidth={2.4} /> Inserieren</Link>
