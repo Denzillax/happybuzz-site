@@ -564,6 +564,9 @@ html.bd-chat-lock .beta-fab { bottom: 96px !important; }
 .bk-row { display: flex; gap: 16px; padding: 18px 20px; align-items: center; }
 /* Format-Streifen links an Listenzeilen (Buchungen, Käufe, Verkäufe, Meine Inserate), Farbe inline aus TYP_STREIFEN */
 .fmt-zeile { box-shadow: inset 4px 0 0 var(--fmt, transparent); }
+/* Luft zwischen Streifen und Inhalt (Denis 09.12.2026: der Streifen klebte am Bild). Tabellenkopf rückt mit ein. */
+tr.fmt-zeile > td:first-child, table:has(tr.fmt-zeile) thead th:first-child { padding-left: 26px !important; }
+a.fmt-zeile, div.fmt-zeile { padding-left: 24px !important; }
 .bk-row.bk-zu { opacity: .72; }
 .bk-row.bk-zu:hover { opacity: 1; }
 .bk-head { display: flex; gap: 14px; align-items: center; flex: 1; min-width: 0; }
